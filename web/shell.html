@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Procurement Workbench · PoC</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span class="mark">P</span><span>Procurement Workbench</span></div>
+      <nav class="side-nav" aria-label="Session workspace">
+        <button class="active" data-view="chat" type="button"><span class="nav-icon">⌂</span>Chat</button>
+        <button data-view="agents" type="button"><span class="nav-icon">◈</span>Agent Hub</button>
+        <button data-view="settings" type="button"><span class="nav-icon">⚙</span>Model settings</button>
+        <button data-view="history" type="button"><span class="nav-icon">◷</span>History</button>
+      </nav>
+      <div class="side-note">Saved progress is local. Configured model and research services receive request content.</div>
+    </aside>
+    <main>
+      <header>
+        <div><h1>Agentic Procurement Workbench</h1><div class="subtitle">From your requirements to reviewed supplier information and an RFP.</div></div>
+        <button class="sample" id="new-conversation" type="button">New conversation</button>
+      </header>
+      <section id="chat-view" class="view-panel">
+        <div class="notice">Demo workspace · Sample supplier data. No emails or orders are sent. Use non-sensitive information; this demo has no sign-in or file upload.</div>
+        <div id="recovery-status" class="recovery-banner" role="status" hidden></div>
+        <section id="chat" aria-label="Procurement conversation">
+          <div class="welcome" id="welcome"><span class="welcome-mark">✳</span><h2>What outcome do you need?</h2><p>Tell me what you need to buy. I’ll prepare a plan, compare available suppliers, and ask for your approval at each decision.</p></div>
+        </section>
+        <form class="composer" id="chat-form">
+          <textarea id="message-input" aria-label="Your procurement request" placeholder="What do you need, how many, and by when?" required></textarea>
+          <details class="advanced">
+            <summary>Advanced · structured details</summary>
+            <div class="advanced-grid">
+              <label>Extra details (JSON)<small class="field-help">Most users can leave this blank and describe their needs in chat. Use it for structured values such as quantity or delivery locations. This field does not upload files.</small><textarea id="context-input" placeholder='{"quantity":500,"locations":["Hyderabad","Bengaluru"]}'></textarea></label>
+            </div>
+          </details>
+          <div class="composer-tools"><div class="left-tools"><span>Enter to send · Shift+Enter for a new line</span></div><button class="send" id="send-button" type="submit">Send request ↑</button></div>
+        </form>
+      </section>
+      <section id="agents-view" class="view-panel" hidden>
+        <section id="agent-list-page">
+          <div class="workspace-heading"><div><h2>Agent Hub</h2><p>Explore agents by role. Select a card to review its full configuration. Prototype agents are visible here but excluded from workflow planning.</p></div><span class="hub-source" id="agent-source">Loading catalog…</span></div>
+          <div class="agent-card-grid" id="agent-list" role="region" aria-label="Available agents"><div class="agent-card-empty history-empty">Loading agent catalog…</div></div>
+        </section>
+        <section id="agent-detail-page" hidden>
+          <nav class="agent-breadcrumbs" aria-label="Breadcrumb"><button type="button" id="agent-hub-back">Agent Hub</button><span aria-hidden="true">›</span><span id="agent-detail-breadcrumb">Agent details</span></nav>
+          <section class="hub-agent-detail" id="agent-detail"><div class="history-empty">Loading agent configuration…</div></section>
+        </section>
+      </section>
+      <section id="settings-view" class="view-panel" hidden>
+        <div class="workspace-heading"><div><h2>Model settings</h2><p>Configure the model used by the workflow planner and response synthesizer for this workspace.</p></div></div>
+        <section id="settings-panel">
+        <strong>Workflow model configuration</strong>
+        <div class="settings-grid" style="margin-top:10px">
+          <label>Provider<select id="model-provider"></select></label>
+          <label>Model name<input id="model-name" placeholder="Provider model ID"></label>
+          <label>Base URL<input id="model-base-url" placeholder="Optional provider or OpenAI-compatible endpoint"></label>
+          <label>Credential environment variable<input id="model-key-env" placeholder="e.g. OPENAI_API_KEY"></label>
+          <label>Temperature<input id="model-temperature" type="number" min="0" max="2" step="0.1" value="0"></label>
+          <label>Input rate (USD / 1M tokens)<input id="model-input-rate" type="number" min="0" step="0.0001" placeholder="Optional"></label>
+          <label>Output rate (USD / 1M tokens)<input id="model-output-rate" type="number" min="0" step="0.0001" placeholder="Optional"></label>
+          <label>Cached input rate (USD / 1M tokens)<input id="model-cached-rate" type="number" min="0" step="0.0001" placeholder="Optional"></label>
+          <label>Provider-specific options (JSON)<textarea id="model-options" placeholder='{"api_version":"...", "region_name":"..."}'></textarea></label>
+        </div>
+        <div class="settings-note">Provider, model, endpoint, token rates, options, and credential variable name are saved in local SQLite. Token rates are optional USD estimates per million tokens; add your provider's current rates to show estimated cost. The API key stays in the server environment. Planning uses structured output, so the selected model must support structured responses.</div>
+        <div class="settings-actions"><button class="send" id="save-model" type="button">Save and test</button><span id="model-status" class="notice"></span></div>
+        <p id="research-status" class="notice">Public research configuration loads with model settings.</p>
+        </section>
+      </section>
+      <section id="history-view" class="history-view" hidden>
+        <div class="history-heading"><div><h2>Request history</h2><p>Reopen a saved request or inspect its technical activity.</p></div><button class="sample" id="history-refresh" type="button">Refresh</button></div>
+        <div class="notice">Trace payloads may contain procurement requests and vendor data. This PoC stores them locally in the configured SQLite database.</div>
+        <div class="history-toolbar"><label>Conversation<select id="history-conversation"><option value="">Loading conversations…</option></select></label><span id="history-status" class="notice"></span></div>
+        <div class="history-layout"><div class="history-runs" id="history-runs"><div class="history-empty">Select a conversation to see its runs.</div></div><section class="history-detail" id="history-detail"><div class="history-empty">Select a run to inspect its trace events.</div></section></div>
+      </section>
+    </main>
+  </div>
+  <script defer src="/workspace.js"></script>
+  <script defer src="/requirements-form.js"></script>
+  <script defer src="/buyer-experience.js"></script>
+  <script defer src="/research-review.js"></script>
+  <script defer src="/structured-input.js"></script>
+  <script defer src="/supplier-selection.js"></script>
+  <script defer src="/history.js"></script>
+  <script defer src="/workflow-view.js"></script>
+  <script defer src="/chat-results.js"></script>
+  <script defer src="/chat-api.js"></script>
+  <script defer src="/workspace-settings.js"></script>
+  <script defer src="/app.js"></script>
+</body>
+</html>

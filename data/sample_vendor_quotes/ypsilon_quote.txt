@@ -1,0 +1,13 @@
+Ypsilon Devices — quote YP-44-B — issued 19-Nov-2026
+Supplier ID: VND-202
+Commercial summary copied from Annex C:
+Unit Price: ₹1,01,500 each
+Tax Treatment: GST included in the displayed price
+GST Rate: 18%
+Delivery SLA: 26 calendar days after PO
+Warranty term: three years onsite
+Freight: included
+Memory: 32GB
+Storage: 1 TB
+Sub-supplier: Micron Singapore Pte Ltd (SSD NAND)
+This quote applies to deliveries at both Hyderabad and Bengaluru offices.

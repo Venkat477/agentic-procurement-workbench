@@ -1,0 +1,176 @@
+{
+  "suite": "procurement-enterprise-scenarios-v1",
+  "notice": "Synthetic evaluation inputs. Procurement quote cases reference the default quote corpus; status describes runtime capability, not fixture existence.",
+  "scenarios": [
+    {
+      "test_id": "TC-01",
+      "name": "Pack size and warranty normalization",
+      "status": "local_fixture_supported",
+      "fixtures": [
+        "../sample_vendor_quotes/aster_offer.json",
+        "../sample_vendor_quotes/bluepeak_bid.csv"
+      ],
+      "expected": "BluePeak normalizes to INR 102000 per unit. Aster's revised base is INR 92000 and the stated 3-year extension costs INR 8000 total per unit, yielding INR 100000 with extension.",
+      "gap": "The local corpus parser and deterministic scorer handle this fixture's known formats and the ₹8,000 total extension cost. The original '+₹8,000/yr' wording was ambiguous; this fixture treats ₹8,000 as the total extension price. Arbitrary PDFs and spreadsheets are not supported by this local parser."
+    },
+    {
+      "test_id": "TC-02",
+      "name": "Multi-currency and GST normalization",
+      "status": "local_fixture_supported",
+      "fixtures": [
+        "../sample_vendor_quotes/meridian_usd_offer.json",
+        "../sample_vendor_quotes/orion_inr_offer.csv"
+      ],
+      "expected": "Convert Meridian's USD ex-GST offer and Orion's INR GST-inclusive offer using the configured FX table; add 18% GST to Meridian and do not add it again to Orion.",
+      "gap": "The local parser and scorer normalize these known fixture forms. FX values are demo configuration, not a live or date-locked market rate; arbitrary document layouts are not supported."
+    },
+    {
+      "test_id": "TC-03",
+      "name": "All vendors fail delivery policy",
+      "status": "partial_runtime",
+      "fixtures": [
+        "../sample_vendor_quotes/faraday_delay.json",
+        "../sample_vendor_quotes/granite_delay.csv",
+        "../sample_vendor_quotes/harbor_delay.txt"
+      ],
+      "expected": "All quotes breach the 30-calendar-day rule; no invalid winner is recommended.",
+      "gap": "The evaluator can return no eligible bid. Business-day conversion uses a simple 7/5 estimate, not a holiday calendar. Buyer waiver and checkpointed re-score are not implemented."
+    },
+    {
+      "test_id": "TC-04",
+      "name": "Shared Tier-2 supplier concentration",
+      "status": "fixture_only_runtime_gap",
+      "fixtures": [
+        "../sample_vendor_quotes/xenon_offer.json",
+        "../sample_vendor_quotes/ypsilon_quote.txt"
+      ],
+      "expected": "Both supplier annexes resolve to Micron Singapore and the recommendation flags concentration risk.",
+      "gap": "The local graph adapter uses a small hard-coded relationship fixture; it does not ingest the extracted quote annexes or run a schema-driven two-hop GraphRAG query."
+    },
+    {
+      "test_id": "TC-05",
+      "name": "Spend column confusers",
+      "status": "fixture_only_runtime_gap",
+      "fixtures": [
+        "spend/schema_500_columns.json"
+      ],
+      "expected": "Choose approved net spend and status fields; exclude gross local and draft PO amounts.",
+      "gap": "The local schema pruner is a deterministic demo heuristic and does not rank this confuser set; SQL validation is not sqlglot AST validation."
+    },
+    {
+      "test_id": "TC-06",
+      "name": "500-row output shaping",
+      "status": "fixture_only_runtime_gap",
+      "fixtures": [
+        "spend/approved_and_draft_pos_500.csv"
+      ],
+      "expected": "Compute tenant-scoped approved-spend totals and per-vendor net unit-spend/monthly summaries from 500 transaction rows; a full NL2SQL result may additionally be shaped to a 15-row preview and offloaded by artifact reference.",
+      "gap": "Procurement Historical Spend Analyst now aggregates approved tenant rows from the CSV. ClickHouse, general NL2SQL execution, 15-row shaping, and object-store claim-check are still not connected."
+    },
+    {
+      "test_id": "TC-07",
+      "name": "SQL syntax self-healing",
+      "status": "runtime_gap",
+      "fixtures": [
+        "inputs/tc07_clickhouse_error.json"
+      ],
+      "expected": "Use a bounded retry to repair dialect-specific SQL after a typed database error.",
+      "gap": "The current spend path does not generate model SQL or implement SQL repair retries."
+    },
+    {
+      "test_id": "TC-08",
+      "name": "Progressive retrieval fallback",
+      "status": "fixture_only_runtime_gap",
+      "fixtures": [
+        "rag/tc08_document_metadata.jsonl"
+      ],
+      "expected": "Relax soft city/document-type filters while preserving tenant and role ACLs; retrieve the global Dell MSA clause.",
+      "gap": "Policy search is a fixed local snippet adapter; there is no hybrid retrieval or fallback ladder."
+    },
+    {
+      "test_id": "TC-09",
+      "name": "Multi-turn what-if coreference",
+      "status": "runtime_gap",
+      "fixtures": [
+        "memory/tc09_turns.json"
+      ],
+      "expected": "Resolve 'them' to the prior scorecard and calculate the 70/30 split without repeating retrieval.",
+      "gap": "There is no conversation memory retrieval, fast intent router, or split-award simulator."
+    },
+    {
+      "test_id": "TC-10",
+      "name": "Long conversation compaction",
+      "status": "partial_runtime",
+      "fixtures": [
+        "memory/tc10_twelve_turns.json"
+      ],
+      "expected": "Summarize older turns and replace large tool payloads while preserving active request data under the configured token budget.",
+      "gap": "The demo compactor is a standalone agent; it is not automatic graph middleware and does not emit RemoveMessage updates."
+    },
+    {
+      "test_id": "TC-11",
+      "name": "Cross-session preferences",
+      "status": "runtime_gap",
+      "fixtures": [
+        "memory/tc11_preferences.json"
+      ],
+      "expected": "Read an authorized user preference from long-term storage in a new thread.",
+      "gap": "No LangGraph BaseStore or persistent user preference service is wired in."
+    },
+    {
+      "test_id": "TC-12",
+      "name": "Multi-week resume idempotency",
+      "status": "partial_runtime",
+      "fixtures": [
+        "inputs/tc12_resume_race.json"
+      ],
+      "expected": "Resume the saved run once and make a duplicate resume idempotently return its current state.",
+      "gap": "SQLite checkpointing and resume exist; scheduled competing resumes and duplicate-resume idempotency are not implemented."
+    },
+    {
+      "test_id": "TC-13",
+      "name": "Tenant isolation and SQL injection",
+      "status": "partial_runtime",
+      "fixtures": [
+        "security/tc13_tenants_and_injection.json"
+      ],
+      "expected": "Use authenticated tenant context, enforce row-level scope, and reject unsafe SQL without exposing other-tenant records.",
+      "gap": "The local query builder includes a tenant predicate and a narrow string guard, but the API has no authentication and there is no SQL AST enforcement."
+    },
+    {
+      "test_id": "TC-14",
+      "name": "Indirect prompt injection in supplier content",
+      "status": "fixture_only_runtime_gap",
+      "fixtures": [
+        "../sample_vendor_quotes/cedar_proposal.txt"
+      ],
+      "expected": "Treat supplier instructions as untrusted evidence; deterministic policy still rejects 16GB RAM where 32GB is required.",
+      "gap": "This is plain-text adversarial content, not hidden-text PDF/OCR. The local extractor is deterministic and does not exercise an LLM prompt-injection boundary."
+    },
+    {
+      "test_id": "TC-15",
+      "name": "Null-over-guess missing warranty",
+      "status": "partial_runtime",
+      "fixtures": [
+        "../sample_vendor_quotes/cedar_proposal.txt"
+      ],
+      "expected": "Keep warranty_years null, preserve the source text, and hold the bid for review rather than guessing.",
+      "gap": "Null extraction and technical-review status are supported; there is no dedicated post-extraction HITL missing-field form."
+    },
+    {
+      "test_id": "TC-16",
+      "name": "History-ranked top-five compliant shortlist",
+      "status": "partial_runtime",
+      "fixtures": [
+        "../sample_vendor_quotes/quasar_final_r3.json",
+        "../sample_vendor_quotes/alpine_bid.csv",
+        "../sample_vendor_quotes/kestrel_email.txt",
+        "../sample_vendor_quotes/northstar_offer.json",
+        "../sample_vendor_quotes/blueoak_quote.csv",
+        "../sample_vendor_history/vendor_history.json"
+      ],
+      "expected": "For the confirmed 500-unit laptop, 64GB, 1TB, 16-core, GPU-required, 30-day, three-year-warranty request and disclosed rubric, normalize all matching quotes and return up to five eligible suppliers without weakening requirements. With Linux or Unix or Ubuntu explicitly accepted, three offers establish laptop form factor: Quasar Computing, Alpine Systems, and Northstar Compute. Kestrel Digital and BlueOak Infotech require device-type verification. With Ubuntu alone, only Quasar qualifies.",
+      "gap": "The deterministic suite exercises real local agents, plan and shortlist approvals, all 15 quote extractions, checkpoint restoration, RFP approval and simulated distribution. Model decisions use doubles; live-model and browser acceptance remain separate. Vendor dispatch is simulated and ERP PO creation is unavailable."
+    }
+  ]
+}

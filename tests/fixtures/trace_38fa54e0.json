@@ -1,0 +1,324 @@
+{
+  "trace_id": "38fa54e0-3d2b-49dd-80ac-cf115034cde4",
+  "note": "Recorded classification failure; the legal statements are not verified conclusions.",
+  "inputs": {
+    "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+    "brief": {
+      "category": "temperature-controlled clinical trial sample logistics",
+      "specifications": {
+        "country": "India",
+        "sample_types": [
+          "Blood samples"
+        ],
+        "temperature": "2–8 °C",
+        "sites": [
+          "Hospital A → Central lab B"
+        ],
+        "volume": "500 samples/month",
+        "term": 12,
+        "telemetry": "Real-time IoT temperature telemetry with live readings and excursion alerts",
+        "certification": "Good Distribution Practice (GDP) certification",
+        "replacement": "< 24-hour excursion replacement"
+      },
+      "original_request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+      "compliance_requirements": [
+        {
+          "requirement": "Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy.",
+          "jurisdiction": "India",
+          "applicability": "Applicable to logistics providers handling temperature-controlled clinical trial samples across hospital sites in India.",
+          "source_ids": [
+            "web_f4db3a138a90",
+            "web_471290a17744"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945 for pharmaceutical product transport and storage conditions.",
+          "jurisdiction": "India",
+          "applicability": "Mandatory for all entities involved in transport and storage of clinical trial samples in India.",
+          "source_ids": [
+            "web_f4db3a138a90"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Use of calibrated, validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions.",
+          "jurisdiction": "India",
+          "applicability": "Recommended for clinical trial sample logistics to ensure compliance with GDP and maintain sample integrity.",
+          "source_ids": [
+            "web_f4db3a138a90"
+          ],
+          "verification": "needs_review"
+        }
+      ],
+      "research_sources": [
+        {
+          "source_id": "web_471290a17744",
+          "title": "https://gdp.gmp-compliance.org/about-gdp/news/news-details/what-is-good-distribution-practice-gdp.html?utm_source=openai",
+          "url": "https://gdp.gmp-compliance.org/about-gdp/news/news-details/what-is-good-distribution-practice-gdp.html?utm_source=openai",
+          "retrieved_at": "2026-11-30T02:36:37.479248+00:00",
+          "excerpt": "What is Good Distribution Practice (GDP)? - European GDP Association 25.03.2026 What is Good Distribution Practice (GDP)? Recommendation 1/2 December 2026 The GDP Compliance Manager - Live Online Training Register now for ECA's GMP Newsletter Good Distribution Practice (GDP) is a key component of drug safety. It describes the quality requirements for the distribution and logistics of human and veterinary medicinal products, as well as the active ingredients used in them, throughout the entire legal supply chain. The aim of GDP is to ensure that the quality, safety, and efficacy of medicinal pr",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "refresh_without_text": null,
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_f4db3a138a90",
+          "title": "GDP Certification in India | Good Distribution Practice for Pharma | LegalDev",
+          "url": "https://legaldev.in/gdp-certification?utm_source=openai",
+          "retrieved_at": "2026-11-30T02:36:37.479248+00:00",
+          "excerpt": "GDP Certification in India | Good Distribution Practice for Pharma | LegalDev Startup Private Limited Company Registration One Person Company Registration Partnership Firm Registration LLP Registration Indian Subsidiary USA Company Registration Nidhi Company Registration NBFC Registration Section-8 Company Registration Company Registration Public Limited Company Registration Farmer Producer Company Registration Micro Finance Company Registration Film Producer Company Registration Society Registration Trust Registration Proprietorship Firm Registration Startup India Registration LEI Registratio",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "refresh_without_text": null,
+          "excerpt_truncated": true
+        }
+      ]
+    },
+    "recipients": [
+      {
+        "vendor_id": "candidate_5bfba897d61e",
+        "name": "Sanket Transport Pvt Ltd",
+        "email": "demo-63616e6469646174655f356266626138393764363165@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_0c6acf861053",
+        "name": "GWT Express",
+        "email": "demo-63616e6469646174655f306336616366383631303533@suppliers.example.test"
+      }
+    ]
+  },
+  "research": [
+    {
+      "query": "Research every topic below; cover each with relevant sources:\nGood Distribution Practice (GDP) requirements for temperature-controlled clinical trial sample logistics in India\nDrugs and Cosmetics Act 1940 and Drugs and Cosmetics Rules 1945 transport and storage requirements for clinical trial samples in India\nStandards and certification for IoT temperature telemetry systems used in clinical trial sample logistics in India\nList of GDP certified logistics providers for temperature-controlled clinical trial samples in India with real-time IoT telemetry and rapid excursion replacement",
+      "sources": []
+    }
+  ],
+  "initial_draft": {
+    "title": "RFP for Temperature-Controlled Clinical Trial Sample Logistics with Real-Time IoT Telemetry in India",
+    "sections": [
+      {
+        "title": "Introduction",
+        "text": "This Request for Proposals (RFP) invites qualified logistics providers to submit proposals for temperature-controlled clinical trial sample logistics services across specified hospital sites in India. The scope includes transportation of blood samples maintained at 2–8 °C from Hospital A to Central Lab B, with a monthly volume of approximately 500 samples over a 12-month contract term. The service must include real-time IoT temperature telemetry with live readings and excursion alerts, adherence to Good Distribution Practice (GDP) certification requirements, and a replacement service for any temperature excursions within 24 hours."
+      },
+      {
+        "title": "Scope of Services",
+        "text": "The supplier shall provide temperature-controlled logistics for clinical trial blood samples, maintaining a temperature range of 2–8 °C during transport from Hospital A to Central Lab B. The service shall include real-time IoT temperature telemetry capable of live temperature readings and immediate excursion alerts. The supplier must ensure rapid replacement of samples within less than 24 hours in case of temperature excursions or other quality compromises. The monthly volume is approximately 500 samples, and the contract duration is 12 months."
+      },
+      {
+        "title": "Compliance and Certification Requirements",
+        "text": "The supplier must comply with the following mandatory legal and regulatory requirements applicable in India:\n\n- Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy. This includes quality management, risk assessment, supplier qualification, documentation, continuous monitoring, and full traceability of logistics processes. (Sources: web_f4db3a138a90, web_471290a17744)\n\n- Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945, which govern the transport and storage conditions of pharmaceutical products, including clinical trial samples. (Source: web_f4db3a138a90)\n\n- Use of calibrated and validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions is recommended to ensure compliance with GDP and maintain sample integrity. Suppliers must provide evidence of calibration and validation procedures. (Source: web_f4db3a138a90; verification status: needs_review)\n\nThe supplier must hold valid GDP certification recognized in India and provide documentary evidence thereof."
+      },
+      {
+        "title": "Service Levels and Performance Monitoring",
+        "text": "- Temperature Control: Samples must be maintained strictly within 2–8 °C throughout transport.\n- Real-Time Monitoring: IoT telemetry systems must provide live temperature readings accessible to the buyer and generate immediate alerts upon temperature excursions.\n- Excursion Management: Any temperature excursion must trigger a replacement of affected samples within less than 24 hours.\n- Documentation: Complete and auditable records of temperature data, transport conditions, and incident reports must be maintained and shared with the buyer.\n- Personnel: Staff involved must be trained in GDP principles and handling of temperature-sensitive clinical trial samples."
+      },
+      {
+        "title": "Verification and Reporting",
+        "text": "Suppliers must submit:\n\n- GDP certification documents.\n- Calibration and validation certificates for IoT temperature telemetry equipment.\n- Standard Operating Procedures (SOPs) for temperature-controlled logistics and excursion management.\n- Monthly reports detailing temperature telemetry data, excursions (if any), and corrective actions taken.\n\nThe buyer reserves the right to audit supplier compliance and request additional documentation or site visits as necessary."
+      },
+      {
+        "title": "Pricing Structure",
+        "text": "Proposals must include:\n\n- Pricing per sample or per shipment, clearly indicating all costs including IoT telemetry, monitoring, and replacement services.\n- Any volume discounts or additional charges.\n- Terms of payment and invoicing schedules."
+      },
+      {
+        "title": "Proposal Submission Instructions",
+        "text": "Interested suppliers should submit their proposals electronically to the designated buyer contacts by the specified deadline. Proposals must include:\n\n- Company profile and relevant experience.\n- Evidence of GDP certification and compliance with Indian regulatory requirements.\n- Details of IoT telemetry systems, including calibration and validation.\n- Service level commitments and escalation procedures.\n- Pricing details as specified.\n\nLate or incomplete proposals may be rejected."
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to logistics providers handling temperature-controlled clinical trial samples across hospital sites in India.",
+        "source_ids": [
+          "web_f4db3a138a90",
+          "web_471290a17744"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945 for pharmaceutical product transport and storage conditions.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all entities involved in transport and storage of clinical trial samples in India.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Use of calibrated, validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions.",
+        "jurisdiction": "India",
+        "applicability": "Recommended for clinical trial sample logistics to ensure compliance with GDP and maintain sample integrity.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "needs_review"
+      }
+    ],
+    "unresolved_issues": [],
+    "compliance_research_complete": true,
+    "compliance_assessment": "The compliance research is complete with sourced obligations for GDP adherence and Drugs and Cosmetics Act compliance. The requirement for calibrated and validated IoT telemetry systems is recommended but verification of specific Indian standards or certifications for such systems remains to be confirmed; however, it is included as a recommended obligation.",
+    "requirement_resolutions": [],
+    "buyer_questions": []
+  },
+  "followup_draft": {
+    "title": "RFP for Temperature-Controlled Clinical Trial Sample Logistics with Real-Time IoT Telemetry in India",
+    "sections": [
+      {
+        "title": "Introduction",
+        "text": "This Request for Proposals (RFP) invites qualified logistics providers to submit proposals for temperature-controlled clinical trial sample logistics services across specified hospital sites in India. The scope includes transportation of blood samples maintained at 2–8 °C from Hospital A to Central Lab B, with a monthly volume of approximately 500 samples over a 12-month contract term. The service must include real-time IoT temperature telemetry with live readings and excursion alerts, adherence to Good Distribution Practice (GDP) certification requirements, and a replacement service for any temperature excursions within less than 24 hours."
+      },
+      {
+        "title": "Scope of Services",
+        "text": "The supplier shall provide temperature-controlled logistics for clinical trial blood samples, maintaining a temperature range of 2–8 °C during transport from Hospital A to Central Lab B. The service shall include real-time IoT temperature telemetry capable of live temperature readings and immediate excursion alerts. The supplier must ensure rapid replacement of samples within less than 24 hours in case of temperature excursions or other quality compromises. The monthly volume is approximately 500 samples, and the contract duration is 12 months."
+      },
+      {
+        "title": "Compliance and Certification Requirements",
+        "text": "The supplier must comply with the following mandatory legal and regulatory requirements applicable in India:\n\n- Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy. This includes quality management, risk assessment, supplier qualification, documentation, continuous monitoring, and full traceability of logistics processes. (Sources: web_f4db3a138a90, web_471290a17744)\n\n- Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945, which govern the transport and storage conditions of pharmaceutical products, including clinical trial samples. (Source: web_f4db3a138a90)\n\n- Use of calibrated and validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions is recommended to ensure compliance with GDP and maintain sample integrity. Suppliers must provide evidence of calibration and validation procedures. (Source: web_f4db3a138a90; verification status: needs_review)\n\nThe supplier must hold valid GDP certification recognized in India and provide documentary evidence thereof."
+      },
+      {
+        "title": "Service Levels and Performance Monitoring",
+        "text": "- Temperature Control: Samples must be maintained strictly within 2–8 °C throughout transport.\n- Real-Time Monitoring: IoT telemetry systems must provide live temperature readings accessible to the buyer and generate immediate alerts upon temperature excursions.\n- Excursion Management: Any temperature excursion must trigger a replacement of affected samples within less than 24 hours.\n- Documentation: Complete and auditable records of temperature data, transport conditions, and incident reports must be maintained and shared with the buyer.\n- Personnel: Staff involved must be trained in GDP principles and handling of temperature-sensitive clinical trial samples."
+      },
+      {
+        "title": "Verification and Reporting",
+        "text": "Suppliers must submit:\n\n- GDP certification documents.\n- Calibration and validation certificates for IoT temperature telemetry equipment.\n- Standard Operating Procedures (SOPs) for temperature-controlled logistics and excursion management.\n- Monthly reports detailing temperature telemetry data, excursions (if any), and corrective actions taken.\n\nThe buyer reserves the right to audit supplier compliance and request additional documentation or site visits as necessary."
+      },
+      {
+        "title": "Pricing Structure",
+        "text": "Proposals must include:\n\n- Pricing per sample or per shipment, clearly indicating all costs including IoT telemetry, monitoring, and replacement services.\n- Any volume discounts or additional charges.\n- Terms of payment and invoicing schedules."
+      },
+      {
+        "title": "Proposal Submission Instructions",
+        "text": "Interested suppliers should submit their proposals electronically to the designated buyer contacts by the specified deadline. Proposals must include:\n\n- Company profile and relevant experience.\n- Evidence of GDP certification and compliance with Indian regulatory requirements.\n- Details of IoT telemetry systems, including calibration and validation.\n- Service level commitments and escalation procedures.\n- Pricing details as specified.\n\nLate or incomplete proposals may be rejected."
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to logistics providers handling temperature-controlled clinical trial samples across hospital sites in India.",
+        "source_ids": [
+          "web_f4db3a138a90",
+          "web_471290a17744"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945 for pharmaceutical product transport and storage conditions.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all entities involved in transport and storage of clinical trial samples in India.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Use of calibrated, validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions.",
+        "jurisdiction": "India",
+        "applicability": "Recommended for clinical trial sample logistics to ensure compliance with GDP and maintain sample integrity.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "needs_review"
+      }
+    ],
+    "unresolved_issues": [
+      "Verification of specific Indian standards or certifications for calibrated and validated IoT temperature telemetry systems used in clinical trial sample logistics remains unconfirmed."
+    ],
+    "compliance_research_complete": true,
+    "compliance_assessment": "The compliance research is complete with sourced obligations for GDP adherence and Drugs and Cosmetics Act compliance. The requirement for calibrated and validated IoT telemetry systems is recommended but verification of specific Indian standards or certifications for such systems remains to be confirmed; however, it is included as a recommended obligation.",
+    "requirement_resolutions": [],
+    "buyer_questions": []
+  },
+  "native_draft": {
+    "title": "Request for Proposals: Temperature-Controlled Clinical Trial Sample Logistics in India",
+    "sections": [
+      {
+        "title": "Introduction",
+        "text": "This Request for Proposals (RFP) invites qualified logistics providers to submit proposals for temperature-controlled clinical trial sample logistics services in India. The scope covers transportation of blood samples at 2–8 °C from Hospital A to Central lab B, with a monthly volume of 500 samples over a 12-month contract term. The service must include real-time IoT temperature telemetry with live readings and excursion alerts, Good Distribution Practice (GDP) certification, and a replacement service for temperature excursions within less than 24 hours."
+      },
+      {
+        "title": "Scope of Services",
+        "text": "The supplier shall provide temperature-controlled logistics for clinical trial blood samples at 2–8 °C between the specified hospital and central laboratory sites in India. The service must include real-time IoT temperature telemetry capable of live temperature readings and immediate excursion alerts to ensure sample integrity. The supplier must be GDP certified and comply with all applicable Indian regulations for pharmaceutical product transport and storage, including the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945. In the event of a temperature excursion, the supplier must provide replacement samples or corrective action within less than 24 hours."
+      },
+      {
+        "title": "Mandatory Compliance Requirements",
+        "text": "1. Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy, applicable to logistics providers handling temperature-controlled clinical trial samples across hospital sites in India. 2. Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945 for pharmaceutical product transport and storage conditions, mandatory for all entities involved in transport and storage of clinical trial samples in India."
+      },
+      {
+        "title": "Recommended Practices",
+        "text": "Use of calibrated, validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions is recommended to ensure compliance with GDP and maintain sample integrity. Suppliers are encouraged to describe their telemetry systems and validation procedures in their proposals."
+      },
+      {
+        "title": "Service Levels and Performance Monitoring",
+        "text": "- Temperature control must be maintained strictly within 2–8 °C throughout transport. - Real-time IoT telemetry must provide live temperature readings and immediate alerts for excursions. - Excursion replacement or corrective action must be completed within less than 24 hours of detection. - Suppliers must provide access to telemetry data for buyer review and audit. - Incident reporting and escalation procedures must be clearly defined."
+      },
+      {
+        "title": "Proposal Submission Requirements",
+        "text": "Suppliers must submit the following with their proposals: - Proof of Good Distribution Practice (GDP) certification valid in India. - Evidence of compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945. - Description and validation documentation of IoT temperature telemetry systems used, including calibration and alarm capabilities. - Detailed plan for excursion management and replacement within the specified timeframe. - References or case studies demonstrating experience with temperature-controlled clinical trial sample logistics in India."
+      },
+      {
+        "title": "Pricing Structure",
+        "text": "Proposals should include a detailed pricing structure covering all aspects of the service, including transportation, telemetry system provision, monitoring, incident management, and excursion replacement. Pricing must be quoted per sample or per shipment as appropriate, with clear terms for volume commitments and contract duration of 12 months."
+      },
+      {
+        "title": "Evaluation Criteria",
+        "text": "Proposals will be evaluated based on: - Compliance with mandatory legal and GDP requirements. - Capability and reliability of IoT temperature telemetry systems. - Proven experience in temperature-controlled clinical trial sample logistics in India. - Ability to meet the < 24-hour excursion replacement requirement. - Competitive pricing and value for money. - Quality of references and past performance."
+      },
+      {
+        "title": "Response Instructions",
+        "text": "Please submit your proposal electronically to the designated procurement contact by the specified deadline. Include all requested documentation and clearly address each compliance and service requirement. Questions regarding this RFP should be submitted in writing prior to the proposal deadline."
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Adherence to Good Distribution Practice (GDP) principles for storage, handling, and transport of clinical trial samples to maintain quality and efficacy.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to logistics providers handling temperature-controlled clinical trial samples across hospital sites in India.",
+        "source_ids": [
+          "web_f4db3a138a90",
+          "web_471290a17744"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [],
+        "response_evidence": "Supplier must provide valid GDP certification documentation with proposal."
+      },
+      {
+        "requirement": "Compliance with the Drugs and Cosmetics Act, 1940 and Drugs and Cosmetics Rules, 1945 for pharmaceutical product transport and storage conditions.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all entities involved in transport and storage of clinical trial samples in India.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [],
+        "response_evidence": "Supplier must provide evidence of compliance with Drugs and Cosmetics Act and Rules relevant to transport and storage."
+      },
+      {
+        "requirement": "Use of calibrated, validated IoT temperature telemetry systems capable of real-time monitoring and alarms for temperature excursions.",
+        "jurisdiction": "India",
+        "applicability": "Recommended for clinical trial sample logistics to ensure compliance with GDP and maintain sample integrity.",
+        "source_ids": [
+          "web_f4db3a138a90"
+        ],
+        "verification": "needs_review",
+        "kind": "recommendation",
+        "buyer_field_ids": [
+          "telemetry"
+        ],
+        "response_evidence": "Supplier should provide documentation of IoT telemetry system calibration, validation, and alarm capabilities."
+      }
+    ],
+    "unresolved_issues": [],
+    "compliance_research_complete": true,
+    "compliance_assessment": "All mandatory legal and GDP requirements for temperature-controlled clinical trial sample logistics in India have been identified and incorporated. The use of calibrated IoT telemetry systems is recommended but lacks explicit statutory mandate; suppliers are requested to provide validation evidence.",
+    "requirement_resolutions": [],
+    "buyer_questions": []
+  },
+  "native_draft_note": "Live gpt-4.1-mini response with recorded evidence, 2026-11-30. Demonstrates correct advisory classification but inconsistent free-form narrative. Source and legal assertions remain unverified."
+}

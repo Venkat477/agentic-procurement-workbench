@@ -1,0 +1,148 @@
+{
+  "trace_id": "6cc3bb02-8650-4e5e-95df-26a707a075aa",
+  "note": "Recorded PoC clauses, candidate claims and public queries; not verified supplier or legal facts.",
+  "specifications": {
+    "country": "India",
+    "sample_types": [
+      "Blood samples"
+    ],
+    "temperature": "2–8 °C",
+    "sites": [
+      "Hospital A → Central lab B"
+    ],
+    "volume": "500 samples/month; weekday pickups",
+    "term": 12,
+    "telemetry": "Real-time IoT temperature telemetry with live monitoring and automated excursion alerts",
+    "certification": "Good Distribution Practice (GDP) certification",
+    "replacement": "< 24-hour excursion replacement"
+  },
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "We invite qualified logistics providers to submit proposals for temperature-controlled clinical trial sample logistics services in India. The scope covers transport of blood samples from Hospital A to Central Lab B, maintaining 2–8 °C temperature control, with real-time IoT temperature telemetry, Good Distribution Practice (GDP) certification, and less than 24-hour replacement for temperature excursions. The contract term is 12 months with approximately 500 samples per month and weekday pickups."
+    },
+    {
+      "title": "Scope of Services",
+      "text": "1. Collection and transport of blood samples from Hospital A to Central Lab B within India.\n2. Maintain strict temperature control at 2–8 °C throughout the logistics chain.\n3. Provide real-time IoT temperature telemetry with live monitoring and automated excursion alerts.\n4. Ensure GDP certification compliance for all storage, handling, and transportation activities.\n5. Provide less than 24-hour replacement of samples in case of temperature excursions or other quality deviations.\n6. Maintain full traceability and documentation of samples, temperature data, and chain of custody.\n7. Provide trained personnel and validated equipment for temperature-controlled logistics.\n8. Ensure compliance with all applicable Indian regulations and international best practices for clinical trial sample logistics."
+    },
+    {
+      "title": "Service Levels and Performance Monitoring",
+      "text": "- Temperature must be maintained continuously within 2–8 °C with no deviations.\n- Real-time monitoring data must be accessible to the buyer with automated alerts for excursions.\n- Excursions must be documented, samples quarantined, and sponsors notified promptly.\n- Replacement of affected samples must occur within 24 hours of excursion detection.\n- Provide monthly reports on temperature compliance, excursions, and corrective actions.\n- Maintain a spoilage claim rate below industry standards.\n- Ensure on-time pickups and deliveries on all scheduled weekdays."
+    },
+    {
+      "title": "Compliance and Certification Requirements",
+      "text": "- Supplier must hold valid Good Distribution Practice (GDP) certification covering pharmaceutical logistics in India.\n- Use calibrated temperature sensors and data loggers for continuous temperature monitoring.\n- Maintain comprehensive documentation including batch numbers, dispatch and receipt details, temperature logs, deviation reports, and corrective actions.\n- Adhere to Indian regulatory requirements under the Central Drugs Standard Control Organisation (CDSCO) and applicable guidelines for clinical trial sample transport.\n- Follow international standards for packaging, labeling, and chain of custody for biological samples (e.g., UN3373 packaging for Category B biological substances).\n- Ensure personnel are trained in GDP, GCP, and temperature-controlled logistics protocols."
+    },
+    {
+      "title": "Proposal Submission Requirements",
+      "text": "Interested suppliers must submit the following:\n- Company profile and experience in temperature-controlled clinical trial logistics in India.\n- Proof of valid GDP certification.\n- Description of IoT temperature telemetry system, including real-time monitoring capabilities and excursion alert mechanisms.\n- Details of temperature-controlled transport and packaging solutions.\n- Sample replacement policy and demonstrated ability to meet <24-hour replacement.\n- References from similar clinical trial logistics contracts.\n- Pricing structure including per-sample transport cost, monitoring fees, and any additional charges.\n- Quality management system documentation and calibration records for temperature monitoring equipment.\n- Staffing and training details relevant to clinical trial logistics.\n- Compliance with applicable Indian regulations and international best practices."
+    },
+    {
+      "title": "Evaluation Criteria",
+      "text": "Proposals will be evaluated based on:\n- Compliance with GDP certification and regulatory requirements.\n- Capability and reliability of real-time IoT temperature telemetry and excursion management.\n- Proven track record in clinical trial sample logistics within India.\n- Ability to meet service levels including <24-hour replacement.\n- Pricing competitiveness and transparency.\n- Quality management and documentation practices.\n- Responsiveness and customer support capabilities."
+    },
+    {
+      "title": "Contract Term and Volume",
+      "text": "- Contract duration: 12 months.\n- Estimated volume: 500 blood samples per month.\n- Service days: Weekdays only.\n- Pickup location: Hospital A.\n- Delivery location: Central Lab B."
+    },
+    {
+      "title": "Response Instructions",
+      "text": "Please submit your proposal electronically to the designated buyer contact by the specified deadline. Include all requested documentation and clearly address each requirement. Late or incomplete submissions may not be considered. Questions regarding this RFP should be submitted in writing prior to the proposal deadline."
+    }
+  ],
+  "candidates": [
+    {
+      "name": "GNH India",
+      "website_source_id": "web_d0c79d73c5b0",
+      "email": null,
+      "email_source_id": null,
+      "relevance": "Provides end-to-end clinical trial supply services in India with GMP-certified warehousing, real-time temperature monitoring, and WHO-GSDP compliance. Supports cold-chain logistics and global distribution for clinical trials.",
+      "unverified_requirements": [
+        "Real-time IoT temperature telemetry with live monitoring and automated excursion alerts",
+        "Good Distribution Practice (GDP) certification",
+        "< 24-hour excursion replacement"
+      ],
+      "vendor_id": "candidate_19eff2dbb1a7",
+      "source_url": "https://www.gnhindia.com/clinical-trials-supply?utm_source=openai",
+      "qualification_status": "not_verified"
+    },
+    {
+      "name": "Tempcon Express Private Limited",
+      "website_source_id": "web_afd05886dbb0",
+      "email": null,
+      "email_source_id": null,
+      "relevance": "Indian company specializing in temperature-controlled shipment transportation for healthcare, pharmaceutical, and clinical trial industries. Offers logistics solutions with focus on compliance and quality.",
+      "unverified_requirements": [
+        "Real-time IoT temperature telemetry with live monitoring and automated excursion alerts",
+        "Good Distribution Practice (GDP) certification",
+        "< 24-hour excursion replacement"
+      ],
+      "vendor_id": "candidate_29b8c2983405",
+      "source_url": "https://nz.linkedin.com/company/tempconexpress?utm_source=openai",
+      "qualification_status": "not_verified"
+    },
+    {
+      "name": "Rovanta Logi Group",
+      "website_source_id": "web_8d91f5b0ea29",
+      "email": null,
+      "email_source_id": null,
+      "relevance": "Provides pharmaceutical cold chain logistics solutions in India, ensuring temperature-sensitive products reach destinations within specifications. Offers GDP-certified network and end-to-end compliance for clinical trial materials.",
+      "unverified_requirements": [
+        "Real-time IoT temperature telemetry with live monitoring and automated excursion alerts",
+        "Good Distribution Practice (GDP) certification",
+        "< 24-hour excursion replacement"
+      ],
+      "vendor_id": "candidate_598b147fc9b7",
+      "source_url": "https://rovantalogigroup.com/cold-chain/pharma?utm_source=openai",
+      "qualification_status": "not_verified"
+    },
+    {
+      "name": "WizIOT Telematics",
+      "website_source_id": "web_9c9c85ca1a29",
+      "email": null,
+      "email_source_id": null,
+      "relevance": "Offers continuous temperature and humidity telemetry monitoring for pharmaceuticals and biological samples in transit in India. Solutions comply with WHO GDP and US-FDA 21 CFR Part 11 standards, providing real-time IoT monitoring.",
+      "unverified_requirements": [
+        "Good Distribution Practice (GDP) certification",
+        "< 24-hour excursion replacement"
+      ],
+      "vendor_id": "candidate_633fe448e742",
+      "source_url": "https://www.wiziot.com/solutions/cold-chain?utm_source=openai",
+      "qualification_status": "not_verified"
+    },
+    {
+      "name": "Algor Supply Chain Solutions",
+      "website_source_id": "web_3c1cf2c19c27",
+      "email": null,
+      "email_source_id": null,
+      "relevance": "Specializes in logistics for time-sensitive and temperature-controlled clinical trial shipments in India. Provides real-time shipment visibility with GPS tracking and temperature monitoring.",
+      "unverified_requirements": [
+        "Good Distribution Practice (GDP) certification",
+        "< 24-hour excursion replacement"
+      ],
+      "vendor_id": "candidate_ff0f6b6a9bd2",
+      "source_url": "https://algor.in/clinical-trials/?utm_source=openai",
+      "qualification_status": "not_verified"
+    }
+  ],
+  "queries": {
+    "procurement_requirements_researcher": [
+      "regulatory requirements for temperature excursion management and replacement timelines for clinical trial samples in India",
+      "specifications for temperature-controlled logistics with real-time IoT temperature telemetry for clinical trial samples in India",
+      "leading logistics providers offering temperature-controlled clinical trial sample transport with IoT telemetry and GDP certification in India",
+      "Good Distribution Practice (GDP) certification requirements for temperature-controlled clinical trial logistics in India"
+    ],
+    "procurement_supplier_researcher": [
+      "temperature-controlled clinical trial sample logistics providers India with real-time IoT temperature telemetry and GDP certification",
+      "clinical trial sample transport regulations India temperature control and monitoring",
+      "list of GDP certified logistics companies India temperature-controlled clinical trial samples",
+      "Good Distribution Practice (GDP) certification requirements for pharmaceutical logistics India"
+    ],
+    "procurement_rfp_author": [
+      "Regulations for temperature-controlled transport of clinical trial samples in India",
+      "Standards and guidelines for real-time IoT temperature telemetry and excursion management in clinical trial sample logistics in India",
+      "Good Distribution Practice (GDP) certification requirements for pharmaceutical logistics in India",
+      "List of logistics providers in India with GDP certification and IoT temperature monitoring capabilities for clinical trial samples"
+    ]
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "trace_id": "6cd54a6c-01c0-44c0-ac20-9190427861a7",
+  "note": "Public request, typed drafts and bounded public source excerpts only. No private context, credentials, recipients or trace metadata. Evidence provenance regression, not verified legal advice.",
+  "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+  "draft": {
+    "category": "temperature-controlled clinical trial sample logistics",
+    "summary": "Procurement of temperature-controlled logistics services for clinical trial samples across hospital sites in India, requiring real-time IoT temperature telemetry, GDP certification, and replacement of samples within less than 24 hours in case of temperature excursions.",
+    "fields": [
+      {
+        "field_id": "country",
+        "question": "Service country / region",
+        "explanation": "Use the actual jurisdiction for this request.",
+        "value_type": "string",
+        "value": "India",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "sample_types",
+        "question": "Types of samples",
+        "explanation": "Specify the sample types covered by the study protocol.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "Blood samples",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Plasma samples",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Tissue samples",
+            "basis": "illustrative",
+            "source_ids": []
+          }
+        ]
+      },
+      {
+        "field_id": "temperature",
+        "question": "Required transport temperature range(s)",
+        "explanation": "Use the approved study protocol and include units. Examples are not recommended handling conditions.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "2–8 °C",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "-20 °C",
+            "basis": "illustrative",
+            "source_ids": []
+          }
+        ]
+      },
+      {
+        "field_id": "sites",
+        "question": "Pickup sites and destination labs",
+        "explanation": "List the actual sites and routes. Public hospital lists do not establish your sites or their availability.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "organization_asset",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "volume",
+        "question": "Expected volume and pickup frequency",
+        "explanation": "Include the unit and frequency so suppliers can quote the scope.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "term",
+        "question": "Contract duration (months)",
+        "explanation": "Enter the requested service period.",
+        "value_type": "integer",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "telemetry",
+        "question": "Temperature monitoring and alerts",
+        "explanation": "Keep the requested monitoring commitment; add integration details in the optional notes.",
+        "value_type": "string",
+        "value": "Real-time IoT temperature telemetry with live temperature readings and excursion alerts",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "certification",
+        "question": "Requested supplier certifications",
+        "explanation": "Keep certifications explicitly requested. Researched mandatory obligations are shown separately and cannot be removed here.",
+        "value_type": "string",
+        "value": "Good Distribution Practice (GDP) certification",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": false,
+        "options": []
+      },
+      {
+        "field_id": "replacement",
+        "question": "Excursion response / replacement commitment",
+        "explanation": "Keep the exact time limit and comparator. Define response or replacement arrangements against the study protocol.",
+        "value_type": "string",
+        "value": "Less than 24 hours replacement for temperature excursions",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "handling_notes",
+        "question": "Other handling or commercial requirements",
+        "explanation": "Optional: packaging, chain of custody, alert recipients, telemetry integration, excursion procedures or other stated constraints.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": false,
+        "options": []
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Pharmaceutical logistics providers in India should comply with Good Distribution Practice (GDP) guidelines to ensure quality and integrity of temperature-sensitive clinical trial samples during storage, handling, and transportation.",
+        "jurisdiction": "India",
+        "applicability": "Applies to all logistics providers handling temperature-controlled clinical trial samples in India.",
+        "source_ids": [
+          "web_24690ebe8edf",
+          "web_aae06f6149d3",
+          "web_f4db3a138a90",
+          "web_legaldev.in"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [],
+        "response_evidence": "Suppliers should provide valid GDP certification evidence and documentation of quality management systems, temperature control procedures, and training records."
+      },
+      {
+        "requirement": "Temperature-controlled clinical trial sample transport in India must include continuous temperature monitoring with calibrated equipment and alarms for excursions, ideally using real-time IoT telemetry to ensure compliance with GDP standards.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all temperature-controlled pharmaceutical sample transport services in India.",
+        "source_ids": [
+          "web_aae06f6149d3",
+          "web_24690ebe8edf",
+          "web_97a4610ff9ca"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [
+          "telemetry"
+        ],
+        "response_evidence": "Suppliers should submit evidence of temperature monitoring technology, calibration certificates, and real-time alert systems."
+      },
+      {
+        "requirement": "Replacement or corrective action for temperature excursions must be performed within less than 24 hours to maintain sample integrity as per clinical trial protocols and GDP guidelines.",
+        "jurisdiction": "India",
+        "applicability": "Applies to all logistics providers handling clinical trial samples requiring temperature control.",
+        "source_ids": [
+          "web_aae06f6149d3",
+          "web_24690ebe8edf"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "buyer_requirement",
+        "buyer_field_ids": [
+          "replacement"
+        ],
+        "response_evidence": "Suppliers should provide documented excursion management procedures and commitment to replacement timelines."
+      }
+    ],
+    "limitations": []
+  },
+  "repaired_draft": {
+    "category": "temperature-controlled clinical trial sample logistics",
+    "summary": "Procurement of temperature-controlled logistics services for clinical trial samples across hospital sites in India, requiring real-time IoT temperature telemetry, GDP certification, and replacement of samples within less than 24 hours in case of temperature excursions.",
+    "fields": [
+      {
+        "field_id": "country",
+        "question": "Service country / region",
+        "explanation": "Use the actual jurisdiction for this request.",
+        "value_type": "string",
+        "value": "India",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "sample_types",
+        "question": "Types of samples",
+        "explanation": "Specify the sample types covered by the study protocol.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "Blood samples",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Plasma samples",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Tissue samples",
+            "basis": "illustrative",
+            "source_ids": []
+          }
+        ]
+      },
+      {
+        "field_id": "temperature",
+        "question": "Required transport temperature range(s)",
+        "explanation": "Use the approved study protocol and include units. Examples are not recommended handling conditions.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "2–8 °C",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "-20 °C",
+            "basis": "illustrative",
+            "source_ids": []
+          }
+        ]
+      },
+      {
+        "field_id": "sites",
+        "question": "Pickup sites and destination labs",
+        "explanation": "List the actual sites and routes. Public hospital lists do not establish your sites or their availability.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "organization_asset",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "volume",
+        "question": "Expected volume and pickup frequency",
+        "explanation": "Include the unit and frequency so suppliers can quote the scope.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "term",
+        "question": "Contract duration (months)",
+        "explanation": "Enter the requested service period.",
+        "value_type": "integer",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "telemetry",
+        "question": "Temperature monitoring and alerts",
+        "explanation": "Keep the requested monitoring commitment; add integration details in the optional notes.",
+        "value_type": "string",
+        "value": "Real-time IoT temperature telemetry with live temperature readings and excursion alerts",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "certification",
+        "question": "Requested supplier certifications",
+        "explanation": "Keep certifications explicitly requested. Researched mandatory obligations are shown separately and cannot be removed here.",
+        "value_type": "string",
+        "value": "Good Distribution Practice (GDP) certification",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": false,
+        "options": []
+      },
+      {
+        "field_id": "replacement",
+        "question": "Excursion response / replacement commitment",
+        "explanation": "Keep the exact time limit and comparator. Define response or replacement arrangements against the study protocol.",
+        "value_type": "string",
+        "value": "Less than 24 hours replacement for temperature excursions",
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "handling_notes",
+        "question": "Other handling or commercial requirements",
+        "explanation": "Optional: packaging, chain of custody, alert recipients, telemetry integration, excursion procedures or other stated constraints.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": false,
+        "options": []
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Pharmaceutical logistics providers in India should comply with Good Distribution Practice (GDP) guidelines to ensure quality and integrity of temperature-sensitive clinical trial samples during storage, handling, and transportation.",
+        "jurisdiction": "India",
+        "applicability": "Applies to all logistics providers handling temperature-controlled clinical trial samples in India.",
+        "source_ids": [
+          "web_24690ebe8edf",
+          "web_aae06f6149d3",
+          "web_f4db3a138a90",
+          "web_legaldev.in"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [],
+        "response_evidence": "Suppliers should provide valid GDP certification evidence and documentation of quality management systems, temperature control procedures, and training records."
+      },
+      {
+        "requirement": "Temperature-controlled clinical trial sample transport in India must include continuous temperature monitoring with calibrated equipment and alarms for excursions, ideally using real-time IoT telemetry to ensure compliance with GDP standards.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all temperature-controlled pharmaceutical sample transport services in India.",
+        "source_ids": [
+          "web_aae06f6149d3",
+          "web_24690ebe8edf",
+          "web_97a4610ff9ca"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "legal_requirement",
+        "buyer_field_ids": [
+          "telemetry"
+        ],
+        "response_evidence": "Suppliers should submit evidence of temperature monitoring technology, calibration certificates, and real-time alert systems."
+      },
+      {
+        "requirement": "Replacement or corrective action for temperature excursions must be performed within less than 24 hours to maintain sample integrity as per clinical trial protocols and GDP guidelines.",
+        "jurisdiction": "India",
+        "applicability": "Applies to all logistics providers handling clinical trial samples requiring temperature control.",
+        "source_ids": [
+          "web_aae06f6149d3",
+          "web_24690ebe8edf"
+        ],
+        "verification": "sourced_requirement",
+        "kind": "buyer_requirement",
+        "buyer_field_ids": [
+          "replacement"
+        ],
+        "response_evidence": "Suppliers should provide documented excursion management procedures and commitment to replacement timelines."
+      }
+    ],
+    "limitations": []
+  },
+  "research": [
+    {
+      "query": "Research every topic below; cover each with relevant sources:\nGood Distribution Practice (GDP) certification requirements for temperature-controlled clinical trial logistics in India\nRegulations for temperature-controlled pharmaceutical sample transport in India including IoT temperature telemetry\nSpecifications and service levels for clinical trial sample logistics with real-time temperature monitoring in India\nMajor logistics providers offering temperature-controlled clinical trial sample transport with IoT telemetry and GDP certification in India",
+      "sources": [
+        {
+          "source_id": "web_24690ebe8edf",
+          "url": "https://www.eurotechworld.net/service/gdp-certification-good-distribution-practices/?utm_source=openai",
+          "title": "GDP Certification | Good Distribution Practice",
+          "excerpt": "GDP Certification | Good Distribution Practice Skip to main content Menu Home Services 01 System Certifications 21 02 Product Certifications 17 03 Training 16 04 Regulatory 5 05 Testing 8 06 Other Services 2 Popular CE Marking Certification AWS CWI Training All 69 services → Industries About Resources Contact Verify a Certificate Get a Quote System Certifications GDP Certification: Good Distribution Practices GDP certification demonstrates that pharmaceutical products are stored, handled and transported under controlled Good Distribution Practice requirements. Eurotech supports GDP certification covering quality systems, temperature control, warehousing, transportation, traceability and distribution processes. Accredited certificates Stage 1 + Stage 2 audit Valid 3 years Get a quote Service details Certificate validity 3 years Initial audit Stage 1 + Stage 2 Surveillance Years 1 and 2 Outcome Accredited certificate What happens after you enquire 1 We reply within one business day A specialist reads your enquiry and calls or emails you. 2 An itemised quote and timeline You see every line of the cost before you commit. 3 A clear plan from day one Who does what, and when, until the work is done. Get a quote for this service We reply within one business day. Full name * I am enquiring as * Individual Company Email * Phone * Code ▾ Select country code India (+91) Afghanistan (+93) Åland Islands (+358) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua & Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bhutan (+975) Bolivia (+591) Bosnia & Herze",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.eurotechworld.net/service/gdp-certification-good-distribution-practices/?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_97a4610ff9ca",
+          "url": "https://www.controlant.com/insights/good-distribution-practice?utm_source=openai",
+          "title": "Good Distribution Practice (GDP) Guidelines in Pharma | Controlant",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.controlant.com/insights/good-distribution-practice?utm_source=openai",
+          "retrieval_status": "unavailable",
+          "retrieval_reason": "Source exceeds the excerpt retrieval size limit",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_cdde77e19a4c",
+          "url": "https://www.controlant.com/insights/pharmaceutical-transport-guide?utm_source=openai",
+          "title": "https://www.controlant.com/insights/pharmaceutical-transport-guide?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.controlant.com/insights/pharmaceutical-transport-guide?utm_source=openai",
+          "retrieval_status": "unavailable",
+          "retrieval_reason": "Source exceeds the excerpt retrieval size limit",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_aae06f6149d3",
+          "url": "https://www.arra-group.com/en/news/good-distribution-practice?utm_source=openai",
+          "title": "Good Distribution Practice (GDP) – A Complete Guide to Pharmaceutical Logistics",
+          "excerpt": "Good Distribution Practice (GDP) – A Complete Guide to Pharmaceutical Logistics News Good Distribution Practice (GDP) – A Complete Guide to Pharmaceutical Logistics Good Distribution Practice (GDP) – A Complete Guide to Pharmaceutical Logistics At a Glance Good Distribution Practice (GDP) is the European quality standard governing the storage, handling, and transportation of medicinal products. It ensures that pharmaceuticals maintain their quality, safety, and efficacy throughout every stage of the supply chain—from the manufacturer to the final recipient. For companies operating in pharmaceutical logistics, GDP involves far more than maintaining the correct temperature. It encompasses quality management, risk assessment, supplier qualification, documentation, continuous monitoring, and full traceability of logistics processes. This guide explains the principles of GDP, outlines its role in pharmaceutical logistics, and describes the measures required to protect product integrity throughout the entire distribution process. What Is Good Distribution Practice (GDP)? Good Distribution Practice (GDP) is a set of European Union guidelines that define how medicinal products must be stored, handled, transported, and distributed to ensure they reach patients without any compromise to their quality. GDP applies to every organization involved in the pharmaceutical supply chain, including manufacturers, wholesalers, logistics providers, transport companies, and other distribution partners. Its primary objective is to ensure that medicinal products remain safe, effective, and fully compliant with regulatory requirements from the moment they leave the manufacturing site until they reach their final destination. GDP covers a wide range of quality-related activities, including: pharm",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.arra-group.com/en/news/good-distribution-practice?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_b2f431def674",
+          "url": "https://avpbusiness.org/services/good-distribution-practice-gdp-certification/?utm_source=openai",
+          "title": "https://avpbusiness.org/services/good-distribution-practice-gdp-certification/?utm_source=openai",
+          "excerpt": "GDP Certification (Good Distribution Practice): Process & Requirements SERVICES Good Distribution Practice (GDP) Certification Contact Us The Good Distribution Practice (GDP) certification is an internationally recognized quality assurance framework designed to ensure that pharmaceutical products, medical devices, and healthcare goods maintain their quality, integrity, and safety throughout the entire supply chain. GDP guidelines ensure that medicines are stored, transported, and handled under strict, controlled conditions from the manufacturer to the pharmacy or end patient. The GDP certificate indicates that a logistics provider, wholesaler, or distributor strictly adheres to the regulatory quality and safety benchmarks established by international health authorities (such as the EMA, USFDA, and CDSCO). Pharmaceutical manufacturers and healthcare networks trust GDP-certified partners to prevent product deterioration, counterfeiting, and contamination. GDP Certification Process Overview The GDP certification and auditing journey typically includes the following key steps: Gap Analysis & Readiness Assessment – The organization evaluates its existing distribution, storage, and quality management systems against established GDP guidelines to identify areas of non-compliance. Documentation & Implementation – The business drafts missing policies (e.g., Standard Operating Procedures, Quality Manuals) and implements necessary infrastructure, such as temperature monitoring and tracking systems. Employee Training – Staff members are trained on GDP regulations, correct handling protocols, and emergency/recall procedures. Internal Audit – A mock audit is conducted internally to verify that all processes and records meet GDP standards prior to the official inspection. Formal Certi",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://avpbusiness.org/services/good-distribution-practice-gdp-certification/?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_c5708612ddc0",
+          "url": "https://casrai.org/guides/pharma-cold-chain-logistics%27?utm_source=openai",
+          "title": "https://casrai.org/guides/pharma-cold-chain-logistics%27?utm_source=openai",
+          "excerpt": "Pharma Cold Chain Logistics: A Practical Guide — CASRAI Skip to main content Sponsored Shop medical supplies Medical supplies for clinics, practices, hospitals and labs, from a distributor with 75,000+ products in its online catalog. FDA registered ISO 13485 BBB Accredited A+ Shop lac.us → Request a bulk quote Shop at LAC Health Guide Laboratory Operations Pharma Cold Chain Logistics: Temperature Bands, GDP Standards, and Excursion Management How pharma cold chain logistics works in practice: the temperature bands, the WHO/USP/EU GDP regulatory framework, packaging qualification, monitoring, and temperature-excursion management, from manufacturer through receiving lab or pharmacy. Written and maintained by CASRAI Editorial Board Published 12 August 2026 · Last updated 25 August 2026 X LinkedIn Facebook Copy link On this page Pharma cold chain logistics is the set of temperature-controlled processes — packaging, transportation, warehousing, monitoring, and documentation — used to keep a pharmaceutical product within its labelled storage-and-transport temperature range from the point of manufacture to the point of use. It is distinct from general cold chain logistics (which covers food, perishables, and other temperature-sensitive freight) in one key respect: pharma cold chain sits inside a Good Distribution Practice (GDP) regulatory framework, with product-specific stability data, documented chain-of-custody, and a much lower tolerance for undocumented temperature excursions before a batch has to be quarantined or written off. For research institutions, hospitals, and labs, this matters at the receiving end as much as the shipping end: investigational products, vaccines, biologics, and many reagents classified as drug products arrive under a cold chain that a receiving s",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://casrai.org/guides/pharma-cold-chain-logistics%27?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_f2f919e49e5d",
+          "url": "https://casrai.org/guides/good-distribution-practice-gdp?utm_source=openai",
+          "title": "https://casrai.org/guides/good-distribution-practice-gdp?utm_source=openai",
+          "excerpt": "GDP Compliance: Good Distribution Practice Rules — CASRAI Skip to main content Sponsored Shop good distribution practice gdp supplies Medical supplies for clinics, practices, hospitals and labs, from a distributor with 75,000+ products in its online catalog. FDA registered ISO 13485 BBB Accredited A+ See good distribution practice gdp options → Request a bulk quote Shop at LAC Health Guide Laboratory Operations Good Distribution Practice (GDP): What It Requires and Who It Applies To What Good Distribution Practice (GDP) requires: who it applies to, the EU and US regulatory frameworks, core requirements, required SOPs, and how to qualify and audit a distributor. Written and maintained by CASRAI Editorial Board Published 12 August 2026 · Last updated 25 August 2026 X LinkedIn Facebook Copy link On this page Good Distribution Practice (GDP) is the set of regulatory requirements governing how a pharmaceutical product is stored, handled, and transported after it leaves the manufacturer and before it reaches a pharmacy, clinical site, or patient. It covers wholesale distributors, brokers, importers/exporters, and logistics providers that move medicinal products through the supply chain, and it exists to keep a product’s identity, quality, and integrity intact across every handoff — not just its temperature. For procurement and compliance staff, GDP is the framework that determines what you have to verify before you can rely on a distributor: their license status, their quality system, their ability to document chain-of-custody, and their track record on deviations. This guide covers the full GDP framework. For the temperature-control specifics of moving a product through cold chain — packaging qualification, monitoring, and excursion management — see CASRAI’s dedicated Pharma",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://casrai.org/guides/good-distribution-practice-gdp?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_995ba43c6096",
+          "url": "https://www.scgjwd.com/en/blogs/update/temperature-controlled-logistics-pharmaceuticals?utm_source=openai",
+          "title": "https://www.scgjwd.com/en/blogs/update/temperature-controlled-logistics-pharmaceuticals?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.scgjwd.com/en/blogs/update/temperature-controlled-logistics-pharmaceuticals?utm_source=openai",
+          "retrieval_status": "unavailable",
+          "retrieval_reason": "TimeoutError",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_fa38425e0a1c",
+          "url": "https://lawfuljourney.com/gdp-certification.html?utm_source=openai",
+          "title": "https://lawfuljourney.com/gdp-certification.html?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://lawfuljourney.com/gdp-certification.html?utm_source=openai",
+          "retrieval_status": "unavailable",
+          "retrieval_reason": "TimeoutError",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_f4db3a138a90",
+          "url": "https://legaldev.in/gdp-certification?utm_source=openai",
+          "title": "GDP Certification in India | Good Distribution Practice for Pharma | LegalDev",
+          "excerpt": "GDP Certification in India | Good Distribution Practice for Pharma | LegalDev Startup Private Limited Company Registration One Person Company Registration Partnership Firm Registration LLP Registration Indian Subsidiary USA Company Registration Nidhi Company Registration NBFC Registration Section-8 Company Registration Company Registration Public Limited Company Registration Farmer Producer Company Registration Micro Finance Company Registration Film Producer Company Registration Society Registration Trust Registration Proprietorship Firm Registration Startup India Registration LEI Registration Registration GST Registration MSME Registration 80 IAC Tax Exemption Digital Signature Certificate Importer Exporter Code Registration FSSAI Registration Shop and Establishments Registration ESI Registration TAN Registration PF Registration APEDA Registration GST Registration Cancellation Barcode Registration RERA Registration Trade License Spice Board Legal Documentation Property Registration Property Verification Gift Deed Sale Deed Rent Agreement Lease Deed Relinquishment Deed Memorandum Of Understanding Franchise Agreement Joint Venture Agreement Founders Agreement Term Sheet Shareholders Agreement Share Purchase Agreement Offer Letter Consultancy Agreement Freelancer Agreement Appointment Letter Resignation Letter Make A Will Will Probate Consumer Complaints Power Of Attorney Partnership Deed Account Opening Resolution Agency Agreement Non Disclosure Agreement Website Terms And Conditions Website Privacy Policy Website Disclaimer Policy Cheque Bounce Vacate Premises Court Marriage Marriage Registration Compliance Accounting & Bookkeeping Addition Of Director Annual Compliance - LLP Annual Compliance - Proprietorship Annual Compliance Of One Person Company Annual Compliances ",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://legaldev.in/gdp-certification?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_83edfc1327cd",
+          "url": "https://www.ideabytesiot.com/compliance/gdp-gmp-temperature-monitoring?utm_source=openai",
+          "title": "https://www.ideabytesiot.com/compliance/gdp-gmp-temperature-monitoring?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.ideabytesiot.com/compliance/gdp-gmp-temperature-monitoring?utm_source=openai",
+          "retrieval_status": "unavailable",
+          "retrieval_reason": "Source exceeds the excerpt retrieval size limit",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_691d8962adef",
+          "url": "https://www.ubibot.com/learn/topics/compliance/10041/pharmaceutical-temperature-monitoring-devices-usp-1079-3-2-selection-guide/?utm_source=openai",
+          "title": "https://www.ubibot.com/learn/topics/compliance/10041/pharmaceutical-temperature-monitoring-devices-usp-1079-3-2-selection-guide/?utm_source=openai",
+          "excerpt": "How to Select Pharma Temperature Monitoring Devices Under USP 1079.3 Learn Hub Explore Knowledge Academic Research In-depth Tech Share Newsletter Signup Submit Table of contents How to Select Temperature Monitoring Devices for Pharmaceutical Storage and Transport Under USP < 1079.3> Published: September 22, 2026 Update: November 10, 2026 By Kyle Anderson Quick Answer : USP <1079.3> focuses on the technologies, performance characteristics, and qualification of time, temperature, and humidity monitoring devices used in the pharmaceutical supply chain. Selecting a suitable device therefore requires more than checking a temperature range: the intended use, sensor performance, calibration evidence, data continuity, placement, communication architecture, and the ability to support excursion review all need to fit the storage or transport risk being controlled. Why Device Selection Matters in Pharmaceutical Storage and Transport Temperature monitoring in pharmaceutical storage and transport is not simply an operational convenience. The purpose of monitoring is to generate evidence that storage and distribution conditions remained suitable for the drug product, or to provide enough information for a quality assessment when conditions deviate from the intended range. A device that records a number is only useful if the measurement is appropriate for the product, the location, the duration of use, and the quality decision that may follow. USP General Chapter <1079> , Risks and Mitigation Strategies for the Storage and Transportation of Finished Drug Products, frames storage and distribution as a risk-management problem. USP <1079.3>, Monitoring Devices—Time, Temperature, and Humidity, then narrows the focus to monitoring technologies and the qualification of their performance. Th",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.ubibot.com/learn/topics/compliance/10041/pharmaceutical-temperature-monitoring-devices-usp-1079-3-2-selection-guide/?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_c524307a387a",
+          "url": "https://www.plumsense.com/cold-chain-for-pharma/?utm_source=openai",
+          "title": "https://www.plumsense.com/cold-chain-for-pharma/?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_fb784a9e9df3",
+          "url": "https://innoryx.com/blog/good-distribution-practice-gdp-pharma?utm_source=openai",
+          "title": "https://innoryx.com/blog/good-distribution-practice-gdp-pharma?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_8a8e92d5aaef",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers?utm_source=openai",
+          "title": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_549f4c2c65e6",
+          "url": "https://insights.tciexpress.in/tci-express-et-pharma-supply-chain-summit-2026?utm_source=openai",
+          "title": "https://insights.tciexpress.in/tci-express-et-pharma-supply-chain-summit-2026?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_6e8ec191ebd0",
+          "url": "https://insights.tciexpress.in/pharma-cold-chain-logistics-india?utm_source=openai",
+          "title": "https://insights.tciexpress.in/pharma-cold-chain-logistics-india?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_fe1e0debad55",
+          "url": "https://gqsindia.com/gdp-certification-in-india/?utm_source=openai",
+          "title": "https://gqsindia.com/gdp-certification-in-india/?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_da31a5ef0656",
+          "url": "https://mindlabs.cloud/cold-chain-monitoring-pharma-gdp-compliance-guide/?utm_source=openai",
+          "title": "https://mindlabs.cloud/cold-chain-monitoring-pharma-gdp-compliance-guide/?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_23a5ed3a239c",
+          "url": "https://www.pharmaindiamagazine.com/temperature-controlled-logistics-in-pharmaceuticals-risks-compliance-and-best-practices/?utm_source=openai",
+          "title": "https://www.pharmaindiamagazine.com/temperature-controlled-logistics-in-pharmaceuticals-risks-compliance-and-best-practices/?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_c509daddfae5",
+          "url": "https://www.scribd.com/document/1008961257/PDA-GDP-Guidance?utm_source=openai",
+          "title": "https://www.scribd.com/document/1008961257/PDA-GDP-Guidance?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_39da6bbceef0",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/guidelines-temperature-control-drug-products-storage-transportation-0069.html?utm_source=openai",
+          "title": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/guidelines-temperature-control-drug-products-storage-transportation-0069.html?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        },
+        {
+          "source_id": "web_9b8a54642c24",
+          "url": "https://www.coleparmer.in/industry/cold-chain?utm_source=openai",
+          "title": "https://www.coleparmer.in/industry/cold-chain?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T03:18:52.174456+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none",
+          "excerpt_truncated": false
+        }
+      ]
+    }
+  ]
+}

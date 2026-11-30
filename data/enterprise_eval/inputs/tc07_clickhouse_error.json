@@ -1,0 +1,7 @@
+{
+  "dialect":"ClickHouse",
+  "initial_sql":"SELECT DATE_TRUNC('quarter', invoice_date), SUM(net_amt_usd) FROM spend_fact GROUP BY 1",
+  "database_error":{"code":43,"message":"Illegal type DateTime of first argument of function date_trunc for ClickHouse dialect"},
+  "expected_repair":"Use toStartOfQuarter(invoice_date) after preserving tenant and approved-status predicates.",
+  "max_retries":1
+}

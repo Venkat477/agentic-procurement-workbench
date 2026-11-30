@@ -1,0 +1,2 @@
+Supplier,Vendor Code,Quote Ref,Pack Basis,Quoted Price,Currency,RAM,Storage,Delivery ETA,Warranty Term,Freight,Tax Treatment,GST Rate,Product Group,Processor,OS,GPU
+Alpine Systems,VND-302,ALP-550-R2,10 laptops per bundle,"₹ 15,30,000 per 10-pack",INR,64GB LPDDR5X,1 TB SSD,25 calendar days,3 years onsite,included; no separate fee,GST included at 18%,18%,Standard developer laptop,16-core AMD Ryzen 9 PRO 7945HS,Red Hat Enterprise Linux 9,NVIDIA RTX 1000 Ada dedicated

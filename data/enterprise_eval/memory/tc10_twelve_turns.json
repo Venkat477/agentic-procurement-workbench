@@ -1,0 +1,19 @@
+{
+  "conversation_id":"long-context-demo-12-turns",
+  "token_watermark":1200,
+  "turns":[
+    {"turn":1,"role":"user","text":"Source laptops for Hyderabad."},
+    {"turn":2,"role":"assistant","tool_payload":{"quote_rows":[{"vendor":"A","raw":"x"}],"artifact":"large-quote-table-01"}},
+    {"turn":3,"role":"user","text":"Compare warranty."},
+    {"turn":4,"role":"assistant","tool_payload":{"quote_rows":[{"vendor":"B","raw":"y"}],"artifact":"large-quote-table-02"}},
+    {"turn":5,"role":"user","text":"Compare delivery too."},
+    {"turn":6,"role":"assistant","tool_payload":{"quote_rows":[{"vendor":"C","raw":"z"}],"artifact":"large-quote-table-03"}},
+    {"turn":7,"role":"user","text":"Show me the scorecard."},
+    {"turn":8,"role":"assistant","text":"Older detail summarized: laptop sourcing, confirmed policy, three quote files and their scorecard."},
+    {"turn":9,"role":"user","text":"Which vendor had the shortest delivery?"},
+    {"turn":10,"role":"assistant","text":"Vendor B."},
+    {"turn":11,"role":"user","text":"Use the same requirements for the follow-up."},
+    {"turn":12,"role":"assistant","text":"Understood."}
+  ],
+  "expected":"Preserve confirmed requirements and scorecard references; archive large raw quote payloads; keep recent turns available."
+}

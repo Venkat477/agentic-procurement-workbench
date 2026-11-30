@@ -1,0 +1,255 @@
+{
+  "source_run_id": "10a72aea-c8c4-4171-9a84-d4aafa982601",
+  "request": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days",
+  "initial_plan": {
+    "plan_summary": "This workflow will confirm the procurement requirements per SOP, discover candidate vendors and their quote files for Hyderabad and Bangalore, extract and normalize vendor quotes from those files, evaluate compliance and total cost of ownership (TCO) against confirmed requirements, and then produce an award recommendation with a shortlist of qualified suppliers.",
+    "goal_statement": "Source 500 developer laptops for Hyderabad and Bangalore with delivery within 30 days.",
+    "completion_criteria": [
+      "SOP requirements are confirmed and complete for the sourcing of developer laptops.",
+      "Candidate vendors and their quote files for Hyderabad and Bangalore are discovered.",
+      "All discovered quote files are extracted and normalized into structured vendor bids.",
+      "Compliance and TCO evaluation is completed on all extracted bids against confirmed requirements.",
+      "Award Advisor produces a recommendation including counts of qualified and shortlisted suppliers and explains exclusions.",
+      "The shortlist of qualified suppliers is ready for buyer approval for potential RFP drafting."
+    ],
+    "clarification_question": null,
+    "revisit_step_ids": [],
+    "steps": [
+      {
+        "step_id": "confirm_requirements",
+        "agent_id": "sop_requirements_analyst",
+        "depends_on": [],
+        "inputs": [
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "To ensure the procurement requirements comply with SOP and to identify any missing or conflicting requirements before sourcing proceeds.",
+        "success_criteria": [
+          "The agent outputs confirmed and complete procurement requirements with no missing or conflicting fields.",
+          "Buyer confirms or corrects the proposed requirements through the input gate."
+        ]
+      },
+      {
+        "step_id": "discover",
+        "agent_id": "vendor_discovery_history_analyst",
+        "depends_on": [
+          "confirm_requirements"
+        ],
+        "inputs": [
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          },
+          {
+            "name": "confirmed_requirements",
+            "source": "reference",
+            "reference": "context.confirmed_requirements",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "To find candidate vendors and matching quote files for developer laptops deliverable to Hyderabad and Bangalore.",
+        "success_criteria": [
+          "The agent returns a list of candidate vendors and quote file IDs relevant to the confirmed requirements.",
+          "Historical vendor performance ranking is provided for sourcing context."
+        ]
+      },
+      {
+        "step_id": "extract_quotes",
+        "agent_id": "vendor_quote_file_extractor",
+        "depends_on": [
+          "discover"
+        ],
+        "inputs": [
+          {
+            "name": "quote_file_id",
+            "source": "fan_out_item",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": "steps.discover.result.quote_file_ids",
+        "rationale": "To extract and normalize vendor quotes from each discovered quote file for evaluation.",
+        "success_criteria": [
+          "Each quote file is processed and normalized into structured vendor bid records.",
+          "Missing values and evidence citations are preserved for each extracted quote."
+        ]
+      },
+      {
+        "step_id": "evaluate_compliance_tco",
+        "agent_id": "compliance_tco_evaluator",
+        "depends_on": [
+          "extract_quotes",
+          "confirm_requirements",
+          "discover"
+        ],
+        "inputs": [
+          {
+            "name": "bids",
+            "source": "reference",
+            "reference": "steps.extract_quotes.result",
+            "literal_value": null
+          },
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          },
+          {
+            "name": "confirmed_requirements",
+            "source": "reference",
+            "reference": "context.confirmed_requirements",
+            "literal_value": null
+          },
+          {
+            "name": "supplier_history",
+            "source": "reference",
+            "reference": "steps.discover.result.historical_ranking",
+            "literal_value": null
+          },
+          {
+            "name": "shortlist_size",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "To apply compliance gates and calculate total cost of ownership and delivery performance for all extracted bids against confirmed requirements.",
+        "success_criteria": [
+          "Compliance evaluation results are produced with counts of eligible and qualified bids.",
+          "TCO scores and delivery compliance are calculated for each bid."
+        ]
+      },
+      {
+        "step_id": "award_recommendation",
+        "agent_id": "award_advisor",
+        "depends_on": [
+          "evaluate_compliance_tco"
+        ],
+        "inputs": [
+          {
+            "name": "evaluation",
+            "source": "reference",
+            "reference": "steps.evaluate_compliance_tco.result",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "To generate a clear award recommendation, shortlist qualified suppliers, and explain exclusions based on the compliance and TCO evaluation.",
+        "success_criteria": [
+          "The agent outputs a recommendation with counts of qualified and shortlisted suppliers.",
+          "Exclusion reasons and qualification explanations are provided.",
+          "Shortlist recipients are identified for buyer approval."
+        ]
+      }
+    ]
+  },
+  "confirmed_inputs": [
+    {
+      "machine_profile": "standard",
+      "cpu_requirement": "8",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "yes",
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "minimum_ram_gb": 64,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      }
+    },
+    {
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "machine_profile": "standard",
+      "cpu_requirement": "8",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "yes",
+      "minimum_ram_gb": 32,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      }
+    },
+    {
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "machine_profile": "standard",
+      "cpu_requirement": "4",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "yes",
+      "minimum_ram_gb": 32,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      }
+    }
+  ],
+  "revision_message": "Let me update the requirements again"
+}

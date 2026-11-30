@@ -1,0 +1,1117 @@
+{
+  "dataset_version": "vendor-history-v3",
+  "notice": "Synthetic procurement history for the local PoC. These records are illustrative and are not ERP evidence.",
+  "vendors": [
+    {
+      "vendor_id": "VND-101",
+      "name": "Aster Systems",
+      "aliases": [
+        "Aster IT"
+      ],
+      "email": "sourcing@aster.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-881",
+          "date": "2025-02-14",
+          "quantity": 500,
+          "unit_price": 98000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 25,
+          "received_units": 500,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        },
+        {
+          "transaction_id": "PO-742",
+          "date": "2025-04-03",
+          "quantity": 200,
+          "unit_price": 96000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 27,
+          "received_units": 200,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 3.5
+        },
+        {
+          "transaction_id": "PO-615",
+          "date": "2025-06-21",
+          "quantity": 500,
+          "unit_price": 102000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 500,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 1.8
+        },
+        {
+          "transaction_id": "PO-412",
+          "date": "2025-08-08",
+          "quantity": 160,
+          "unit_price": 99000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 26,
+          "received_units": 160,
+          "defective_units": 4,
+          "responded_to_rfx": true,
+          "response_days": 2.5
+        },
+        {
+          "transaction_id": "PO-367",
+          "date": "2025-10-11",
+          "quantity": 300,
+          "unit_price": 97000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 300,
+          "defective_units": 2,
+          "responded_to_rfx": false,
+          "response_days": null
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-102",
+      "name": "BluePeak Devices",
+      "aliases": [
+        "BluePeak"
+      ],
+      "email": "bids@bluepeak.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-865",
+          "date": "2025-01-19",
+          "quantity": 350,
+          "unit_price": 101000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 22,
+          "received_units": 350,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 1.6
+        },
+        {
+          "transaction_id": "PO-731",
+          "date": "2025-03-28",
+          "quantity": 250,
+          "unit_price": 103000,
+          "currency": "INR",
+          "promised_days": 28,
+          "actual_days": 26,
+          "received_units": 250,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 2.1
+        },
+        {
+          "transaction_id": "PO-590",
+          "date": "2025-06-15",
+          "quantity": 180,
+          "unit_price": 99000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 31,
+          "received_units": 180,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.7
+        },
+        {
+          "transaction_id": "PO-422",
+          "date": "2025-08-30",
+          "quantity": 150,
+          "unit_price": 100000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 150,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 1.9
+        },
+        {
+          "transaction_id": "PO-311",
+          "date": "2025-11-02",
+          "quantity": 230,
+          "unit_price": 98500,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 28,
+          "received_units": 230,
+          "defective_units": 1,
+          "responded_to_rfx": false,
+          "response_days": null
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-103",
+      "name": "CedarTech Solutions",
+      "aliases": [
+        "CedarTech"
+      ],
+      "email": "tenders@cedartech.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-842",
+          "date": "2025-02-06",
+          "quantity": 300,
+          "unit_price": 94000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 38,
+          "received_units": 300,
+          "defective_units": 15,
+          "responded_to_rfx": true,
+          "response_days": 5.2
+        },
+        {
+          "transaction_id": "PO-706",
+          "date": "2025-04-25",
+          "quantity": 220,
+          "unit_price": 97000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 34,
+          "received_units": 220,
+          "defective_units": 9,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-512",
+          "date": "2025-07-13",
+          "quantity": 260,
+          "unit_price": 95000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 30,
+          "received_units": 260,
+          "defective_units": 12,
+          "responded_to_rfx": true,
+          "response_days": 4.4
+        },
+        {
+          "transaction_id": "PO-466",
+          "date": "2025-09-09",
+          "quantity": 200,
+          "unit_price": 96000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 33,
+          "received_units": 200,
+          "defective_units": 7,
+          "responded_to_rfx": true,
+          "response_days": 3.8
+        },
+        {
+          "transaction_id": "PO-390",
+          "date": "2025-11-17",
+          "quantity": 180,
+          "unit_price": 94500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 180,
+          "defective_units": 5,
+          "responded_to_rfx": true,
+          "response_days": 3.1
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-104",
+      "name": "Delta Office Systems",
+      "aliases": [
+        "Delta Systems"
+      ],
+      "email": "rfq@deltaoffice.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Bangalore",
+        "Chennai"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-813",
+          "date": "2025-01-31",
+          "quantity": 420,
+          "unit_price": 100000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 420,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.4
+        },
+        {
+          "transaction_id": "PO-688",
+          "date": "2025-04-17",
+          "quantity": 160,
+          "unit_price": 98000,
+          "currency": "INR",
+          "promised_days": 28,
+          "actual_days": 26,
+          "received_units": 160,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 3.0
+        },
+        {
+          "transaction_id": "PO-522",
+          "date": "2025-07-22",
+          "quantity": 240,
+          "unit_price": 101000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 32,
+          "received_units": 240,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 2.7
+        },
+        {
+          "transaction_id": "PO-411",
+          "date": "2025-10-04",
+          "quantity": 310,
+          "unit_price": 99500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 310,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-201",
+      "name": "Xenon Systems",
+      "aliases": [
+        "Xenon"
+      ],
+      "email": "bids@xenon.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-921",
+          "date": "2025-02-11",
+          "quantity": 240,
+          "unit_price": 103000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 240,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        },
+        {
+          "transaction_id": "PO-930",
+          "date": "2025-05-20",
+          "quantity": 180,
+          "unit_price": 104000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 24,
+          "received_units": 180,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 1.7
+        },
+        {
+          "transaction_id": "PO-935",
+          "date": "2025-08-18",
+          "quantity": 320,
+          "unit_price": 102500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 35,
+          "received_units": 320,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 2.5
+        },
+        {
+          "transaction_id": "PO-941",
+          "date": "2025-11-09",
+          "quantity": 150,
+          "unit_price": 105000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 26,
+          "received_units": 150,
+          "defective_units": 1,
+          "responded_to_rfx": false,
+          "response_days": null
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-202",
+      "name": "Ypsilon Devices",
+      "aliases": [
+        "Ypsilon"
+      ],
+      "email": "sourcing@ypsilon.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-922",
+          "date": "2025-01-24",
+          "quantity": 210,
+          "unit_price": 101500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 210,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.6
+        },
+        {
+          "transaction_id": "PO-932",
+          "date": "2025-04-29",
+          "quantity": 275,
+          "unit_price": 100500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 275,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.1
+        },
+        {
+          "transaction_id": "PO-938",
+          "date": "2025-08-03",
+          "quantity": 190,
+          "unit_price": 102000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 31,
+          "received_units": 190,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 3.3
+        },
+        {
+          "transaction_id": "PO-944",
+          "date": "2025-10-26",
+          "quantity": 340,
+          "unit_price": 99500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 340,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-203",
+      "name": "Meridian Compute",
+      "aliases": [
+        "Meridian"
+      ],
+      "email": "rfq@meridian.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-923",
+          "date": "2025-02-02",
+          "quantity": 180,
+          "unit_price": 1120,
+          "currency": "USD",
+          "promised_days": 32,
+          "actual_days": 31,
+          "received_units": 180,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.8
+        },
+        {
+          "transaction_id": "PO-933",
+          "date": "2025-05-14",
+          "quantity": 220,
+          "unit_price": 1105,
+          "currency": "USD",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 220,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 2.4
+        },
+        {
+          "transaction_id": "PO-939",
+          "date": "2025-08-27",
+          "quantity": 160,
+          "unit_price": 1140,
+          "currency": "USD",
+          "promised_days": 30,
+          "actual_days": 34,
+          "received_units": 160,
+          "defective_units": 2,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-945",
+          "date": "2025-11-12",
+          "quantity": 300,
+          "unit_price": 1115,
+          "currency": "USD",
+          "promised_days": 35,
+          "actual_days": 30,
+          "received_units": 300,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 3.0
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-204",
+      "name": "Orion Compute",
+      "aliases": [
+        "Orion"
+      ],
+      "email": "quotes@orion.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-924",
+          "date": "2025-01-17",
+          "quantity": 260,
+          "unit_price": 109000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 26,
+          "received_units": 260,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        },
+        {
+          "transaction_id": "PO-934",
+          "date": "2025-04-22",
+          "quantity": 200,
+          "unit_price": 107500,
+          "currency": "INR",
+          "promised_days": 28,
+          "actual_days": 25,
+          "received_units": 200,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        },
+        {
+          "transaction_id": "PO-940",
+          "date": "2025-08-09",
+          "quantity": 330,
+          "unit_price": 110000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 33,
+          "received_units": 330,
+          "defective_units": 4,
+          "responded_to_rfx": true,
+          "response_days": 3.2
+        },
+        {
+          "transaction_id": "PO-946",
+          "date": "2025-11-21",
+          "quantity": 175,
+          "unit_price": 108500,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 175,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.1
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-205",
+      "name": "Faraday Devices",
+      "aliases": [
+        "Faraday"
+      ],
+      "email": "sales@faraday.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-925",
+          "date": "2025-02-08",
+          "quantity": 200,
+          "unit_price": 96000,
+          "currency": "INR",
+          "promised_days": 38,
+          "actual_days": 44,
+          "received_units": 200,
+          "defective_units": 5,
+          "responded_to_rfx": true,
+          "response_days": 4.1
+        },
+        {
+          "transaction_id": "PO-950",
+          "date": "2025-05-25",
+          "quantity": 225,
+          "unit_price": 95500,
+          "currency": "INR",
+          "promised_days": 35,
+          "actual_days": 39,
+          "received_units": 225,
+          "defective_units": 4,
+          "responded_to_rfx": true,
+          "response_days": 3.8
+        },
+        {
+          "transaction_id": "PO-942",
+          "date": "2025-09-01",
+          "quantity": 180,
+          "unit_price": 97000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 36,
+          "received_units": 180,
+          "defective_units": 6,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-947",
+          "date": "2025-11-05",
+          "quantity": 260,
+          "unit_price": 94500,
+          "currency": "INR",
+          "promised_days": 40,
+          "actual_days": 41,
+          "received_units": 260,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 4.4
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-206",
+      "name": "Granite Office Systems",
+      "aliases": [
+        "Granite"
+      ],
+      "email": "bids@granite.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-926",
+          "date": "2025-01-29",
+          "quantity": 320,
+          "unit_price": 95000,
+          "currency": "INR",
+          "promised_days": 40,
+          "actual_days": 42,
+          "received_units": 320,
+          "defective_units": 4,
+          "responded_to_rfx": true,
+          "response_days": 3.7
+        },
+        {
+          "transaction_id": "PO-937",
+          "date": "2025-05-09",
+          "quantity": 210,
+          "unit_price": 94000,
+          "currency": "INR",
+          "promised_days": 35,
+          "actual_days": 37,
+          "received_units": 210,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 3.1
+        },
+        {
+          "transaction_id": "PO-943",
+          "date": "2025-08-16",
+          "quantity": 280,
+          "unit_price": 96000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 34,
+          "received_units": 280,
+          "defective_units": 5,
+          "responded_to_rfx": true,
+          "response_days": 4.0
+        },
+        {
+          "transaction_id": "PO-948",
+          "date": "2025-11-18",
+          "quantity": 150,
+          "unit_price": 93500,
+          "currency": "INR",
+          "promised_days": 35,
+          "actual_days": 32,
+          "received_units": 150,
+          "defective_units": 2,
+          "responded_to_rfx": false,
+          "response_days": null
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-207",
+      "name": "Harbor Technology Group",
+      "aliases": [
+        "Harbor Technology"
+      ],
+      "email": "procurement@harbor.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-927",
+          "date": "2025-02-19",
+          "quantity": 140,
+          "unit_price": 92500,
+          "currency": "INR",
+          "promised_days": 42,
+          "actual_days": 47,
+          "received_units": 140,
+          "defective_units": 6,
+          "responded_to_rfx": true,
+          "response_days": 4.8
+        },
+        {
+          "transaction_id": "PO-938A",
+          "date": "2025-06-02",
+          "quantity": 230,
+          "unit_price": 93000,
+          "currency": "INR",
+          "promised_days": 40,
+          "actual_days": 43,
+          "received_units": 230,
+          "defective_units": 5,
+          "responded_to_rfx": true,
+          "response_days": 4.2
+        },
+        {
+          "transaction_id": "PO-944A",
+          "date": "2025-09-14",
+          "quantity": 190,
+          "unit_price": 91500,
+          "currency": "INR",
+          "promised_days": 35,
+          "actual_days": 38,
+          "received_units": 190,
+          "defective_units": 4,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-949",
+          "date": "2025-11-25",
+          "quantity": 300,
+          "unit_price": 92000,
+          "currency": "INR",
+          "promised_days": 42,
+          "actual_days": 40,
+          "received_units": 300,
+          "defective_units": 3,
+          "responded_to_rfx": true,
+          "response_days": 3.9
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-301",
+      "name": "Quasar Computing",
+      "aliases": [
+        "Quasar"
+      ],
+      "email": "sourcing@quasar.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-3011",
+          "date": "2025-02-10",
+          "quantity": 300,
+          "unit_price": 142000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 25,
+          "received_units": 300,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 1.8
+        },
+        {
+          "transaction_id": "PO-3012",
+          "date": "2025-04-21",
+          "quantity": 420,
+          "unit_price": 145000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 420,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        },
+        {
+          "transaction_id": "PO-3013",
+          "date": "2025-08-06",
+          "quantity": 250,
+          "unit_price": 147000,
+          "currency": "INR",
+          "promised_days": 25,
+          "actual_days": 24,
+          "received_units": 250,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 1.6
+        },
+        {
+          "transaction_id": "PO-3014",
+          "date": "2025-11-14",
+          "quantity": 500,
+          "unit_price": 148000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 500,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-302",
+      "name": "Alpine Systems",
+      "aliases": [
+        "Alpine"
+      ],
+      "email": "bids@alpine.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-3021",
+          "date": "2025-01-29",
+          "quantity": 240,
+          "unit_price": 150000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 240,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.1
+        },
+        {
+          "transaction_id": "PO-3022",
+          "date": "2025-04-15",
+          "quantity": 310,
+          "unit_price": 151000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 310,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.4
+        },
+        {
+          "transaction_id": "PO-3023",
+          "date": "2025-07-18",
+          "quantity": 180,
+          "unit_price": 153000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 32,
+          "received_units": 180,
+          "defective_units": 1,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-3024",
+          "date": "2025-10-20",
+          "quantity": 380,
+          "unit_price": 152000,
+          "currency": "INR",
+          "promised_days": 28,
+          "actual_days": 26,
+          "received_units": 380,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-303",
+      "name": "Kestrel Digital",
+      "aliases": [
+        "Kestrel"
+      ],
+      "email": "rfq@kestrel.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-3031",
+          "date": "2025-02-04",
+          "quantity": 260,
+          "unit_price": 1380,
+          "currency": "USD",
+          "promised_days": 30,
+          "actual_days": 25,
+          "received_units": 260,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.0
+        },
+        {
+          "transaction_id": "PO-3032",
+          "date": "2025-05-16",
+          "quantity": 200,
+          "unit_price": 1410,
+          "currency": "USD",
+          "promised_days": 28,
+          "actual_days": 27,
+          "received_units": 200,
+          "defective_units": 0,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        },
+        {
+          "transaction_id": "PO-3033",
+          "date": "2025-08-25",
+          "quantity": 360,
+          "unit_price": 1395,
+          "currency": "USD",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 360,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 1.9
+        },
+        {
+          "transaction_id": "PO-3034",
+          "date": "2025-11-07",
+          "quantity": 420,
+          "unit_price": 1400,
+          "currency": "USD",
+          "promised_days": 30,
+          "actual_days": 26,
+          "received_units": 420,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.1
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-304",
+      "name": "Northstar Compute",
+      "aliases": [
+        "Northstar"
+      ],
+      "email": "procurement@northstar.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-3041",
+          "date": "2025-01-21",
+          "quantity": 220,
+          "unit_price": 154000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 27,
+          "received_units": 220,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.6
+        },
+        {
+          "transaction_id": "PO-3042",
+          "date": "2025-04-30",
+          "quantity": 310,
+          "unit_price": 156000,
+          "currency": "INR",
+          "promised_days": 28,
+          "actual_days": 26,
+          "received_units": 310,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.3
+        },
+        {
+          "transaction_id": "PO-3043",
+          "date": "2025-07-23",
+          "quantity": 190,
+          "unit_price": 155000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 32,
+          "received_units": 190,
+          "defective_units": 1,
+          "responded_to_rfx": false,
+          "response_days": null
+        },
+        {
+          "transaction_id": "PO-3044",
+          "date": "2025-10-29",
+          "quantity": 400,
+          "unit_price": 157000,
+          "currency": "INR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 400,
+          "defective_units": 2,
+          "responded_to_rfx": true,
+          "response_days": 2.7
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-305",
+      "name": "BlueOak Infotech",
+      "aliases": [
+        "BlueOak"
+      ],
+      "email": "quotes@blueoak.example",
+      "category": "IT Hardware",
+      "regions": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "transactions": [
+        {
+          "transaction_id": "PO-3051",
+          "date": "2025-02-14",
+          "quantity": 240,
+          "unit_price": 1330,
+          "currency": "EUR",
+          "promised_days": 30,
+          "actual_days": 28,
+          "received_units": 240,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.5
+        },
+        {
+          "transaction_id": "PO-3052",
+          "date": "2025-05-22",
+          "quantity": 280,
+          "unit_price": 1350,
+          "currency": "EUR",
+          "promised_days": 30,
+          "actual_days": 29,
+          "received_units": 280,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.2
+        },
+        {
+          "transaction_id": "PO-3053",
+          "date": "2025-08-11",
+          "quantity": 330,
+          "unit_price": 1365,
+          "currency": "EUR",
+          "promised_days": 30,
+          "actual_days": 32,
+          "received_units": 330,
+          "defective_units": 1,
+          "responded_to_rfx": true,
+          "response_days": 2.4
+        },
+        {
+          "transaction_id": "PO-3054",
+          "date": "2025-11-19",
+          "quantity": 360,
+          "unit_price": 1360,
+          "currency": "EUR",
+          "promised_days": 28,
+          "actual_days": 27,
+          "received_units": 360,
+          "defective_units": 1,
+          "responded_to_rfx": false,
+          "response_days": null
+        }
+      ]
+    }
+  ]
+}

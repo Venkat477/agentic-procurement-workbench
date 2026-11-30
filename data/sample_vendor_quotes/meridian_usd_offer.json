@@ -1,0 +1,7 @@
+{
+  "vendor": {"name": "Meridian Compute", "id": "VND-203"},
+  "proposal": {"reference": "MDC-USD-1150", "revision": "FINAL-R3", "superseded": [{"amount": "$1,180"}]},
+  "line_items": [{"description": "Developer notebook, 32GB / 1TB", "unitPrice": "USD 1,150 per device", "packSize": 1}],
+  "compliance": {"warrantyTerm": "36 months", "deliveryDays": "29 calendar days", "taxTreatment": "18% GST extra; tax added to invoice", "taxRatePct": 18, "shipping": "included"},
+  "note": "Commercial values are pre-tax. Currency applies to hardware line only."
+}

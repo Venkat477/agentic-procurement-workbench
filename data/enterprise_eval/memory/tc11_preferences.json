@@ -1,0 +1,9 @@
+{
+  "user_id":"buyer-42",
+  "namespace":"preferences",
+  "key":"procurement-answer-style",
+  "value":{"currency_format":"INR Crores","style":"executive table plus concise bullets"},
+  "source_thread":"thread-1",
+  "expected_read_thread":"thread-2",
+  "note":"Fixture only; the PoC has no cross-session preference store."
+}

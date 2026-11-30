@@ -1,0 +1,148 @@
+{
+  "quotes": [
+    {
+      "quote_file_id": "quote-vnd-101-aster-json",
+      "vendor_id": "VND-101",
+      "vendor_name": "Aster Systems",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "aster_offer.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-102-bluepeak-csv",
+      "vendor_id": "VND-102",
+      "vendor_name": "BluePeak Devices",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "bluepeak_bid.csv",
+      "format": "csv"
+    },
+    {
+      "quote_file_id": "quote-vnd-103-cedar-text",
+      "vendor_id": "VND-103",
+      "vendor_name": "CedarTech Solutions",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "cedar_proposal.txt",
+      "format": "text"
+    },
+    {
+      "quote_file_id": "quote-vnd-104-delta-json",
+      "vendor_id": "VND-104",
+      "vendor_name": "Delta Office Systems",
+      "category": "IT Hardware",
+      "regions": ["Bangalore", "Chennai"],
+      "file_name": "delta_quote.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-201-xenon-json",
+      "vendor_id": "VND-201",
+      "vendor_name": "Xenon Systems",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "xenon_offer.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-202-ypsilon-text",
+      "vendor_id": "VND-202",
+      "vendor_name": "Ypsilon Devices",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "ypsilon_quote.txt",
+      "format": "text"
+    },
+    {
+      "quote_file_id": "quote-vnd-203-meridian-json",
+      "vendor_id": "VND-203",
+      "vendor_name": "Meridian Compute",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "meridian_usd_offer.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-204-orion-csv",
+      "vendor_id": "VND-204",
+      "vendor_name": "Orion Compute",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "orion_inr_offer.csv",
+      "format": "csv"
+    },
+    {
+      "quote_file_id": "quote-vnd-205-faraday-json",
+      "vendor_id": "VND-205",
+      "vendor_name": "Faraday Devices",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "faraday_delay.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-206-granite-csv",
+      "vendor_id": "VND-206",
+      "vendor_name": "Granite Office Systems",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "granite_delay.csv",
+      "format": "csv"
+    },
+    {
+      "quote_file_id": "quote-vnd-207-harbor-text",
+      "vendor_id": "VND-207",
+      "vendor_name": "Harbor Technology Group",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "harbor_delay.txt",
+      "format": "text"
+    },
+    {
+      "quote_file_id": "quote-vnd-301-quasar-json",
+      "vendor_id": "VND-301",
+      "vendor_name": "Quasar Computing",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "quasar_final_r3.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-302-alpine-csv",
+      "vendor_id": "VND-302",
+      "vendor_name": "Alpine Systems",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "alpine_bid.csv",
+      "format": "csv"
+    },
+    {
+      "quote_file_id": "quote-vnd-303-kestrel-text",
+      "vendor_id": "VND-303",
+      "vendor_name": "Kestrel Digital",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "kestrel_email.txt",
+      "format": "text"
+    },
+    {
+      "quote_file_id": "quote-vnd-304-northstar-json",
+      "vendor_id": "VND-304",
+      "vendor_name": "Northstar Compute",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "northstar_offer.json",
+      "format": "json"
+    },
+    {
+      "quote_file_id": "quote-vnd-305-blueoak-csv",
+      "vendor_id": "VND-305",
+      "vendor_name": "BlueOak Infotech",
+      "category": "IT Hardware",
+      "regions": ["Hyderabad", "Bangalore"],
+      "file_name": "blueoak_quote.csv",
+      "format": "csv"
+    }
+  ]
+}

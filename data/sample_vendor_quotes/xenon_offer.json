@@ -1,0 +1,7 @@
+{
+  "supplierName": "Xenon Systems",
+  "supplierCode": "VND-201",
+  "commercials": {"quoteId": "XEN-2026-77", "unitCost": "INR 1,04,000 / unit", "deliveryCommitment": "24 days", "warranty": "3 yr", "freight": "included", "taxBasis": "inclusive of GST", "gstRate": "18%"},
+  "technicalAnnexB": {"tier": "Performance developer", "ram": "32 GB", "storage": "1 TB NVMe", "processor": "Intel Core i7-1360P", "os": "Windows 11 Pro", "gpu": "NVIDIA RTX 4050", "subSupplier": "Micron Singapore Pte Ltd"},
+  "footer": "Component source disclosed under NDA; prices valid for 15 calendar days."
+}

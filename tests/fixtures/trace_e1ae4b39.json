@@ -1,0 +1,585 @@
+{
+  "run_id": "e1ae4b39-ff3a-49d0-b4b0-79142d5264b3",
+  "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+  "note": "Recorded candidate claims remain unverified. Source text and buyer-entered email addresses are omitted.",
+  "recipient_gate": {
+    "input_key": "procurement_recipients",
+    "input_schema": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "vendor_id",
+          "name",
+          "email"
+        ],
+        "properties": {
+          "vendor_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Supplier reference"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Supplier name"
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "title": "Verified contact email"
+          }
+        }
+      }
+    },
+    "proposed_value": [
+      {
+        "vendor_id": "candidate_d1e1c94e57b9",
+        "name": "Akuratemp",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_676e081cb4f7",
+        "name": "ColdBox",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_4f14fb45901f",
+        "name": "Scorpion Express",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_62704dd3a06b",
+        "name": "Algor Supply Chain Solutions",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_1e511e950e24",
+        "name": "Coldman Logistics",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_393985422066",
+        "name": "Seemoto",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_663f8927f142",
+        "name": "Taapmaan",
+        "email": ""
+      },
+      {
+        "vendor_id": "candidate_1617e9196f2d",
+        "name": "Indicold",
+        "email": ""
+      }
+    ],
+    "result": {
+      "policy_version": "procurement-research-v1",
+      "candidates": [
+        {
+          "name": "Akuratemp",
+          "website_source_id": "web_57dd0e6d9ab9",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Provides validated temperature-controlled shippers with IoT-enabled monitoring for healthcare samples in India, suitable for clinical trial sample logistics with real-time telemetry and temperature control.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_d1e1c94e57b9",
+          "source_url": "https://www.akuratemp.com/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "ColdBox",
+          "website_source_id": "web_8f11cc0879e3",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Offers on-demand refrigerated transport and reefer truck fleet across India with live IoT telematics and temperature monitoring, suitable for temperature-controlled clinical trial sample logistics.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Validated cold chain solutions",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_676e081cb4f7",
+          "source_url": "https://coldbox.in/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Scorpion Express",
+          "website_source_id": "web_896e166de011",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Delivers temperature-controlled transport with live IoT monitoring and low spoilage rates in India, relevant for clinical trial sample logistics requiring GDP compliance and real-time telemetry.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Validated cold chain solutions",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_4f14fb45901f",
+          "source_url": "https://scorpionexpress.in/services/cold-chain?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Algor Supply Chain Solutions",
+          "website_source_id": "web_d3b4f66d276b",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Specializes in logistics for diagnostics and clinical trials in India, offering temperature-controlled transport, controlled storage, thermal packaging, and real-time shipment visibility with IoT telemetry.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Validated cold chain solutions",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_62704dd3a06b",
+          "source_url": "https://algor.in/diagnostics/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Coldman Logistics",
+          "website_source_id": "web_0da461c81c43",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Provides end-to-end temperature-controlled logistics in India with IoT-enabled real-time temperature monitoring and compliance with FSSAI and WHO-GDP standards, suitable for clinical trial sample transport.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_1e511e950e24",
+          "source_url": "https://coldman.in/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Seemoto",
+          "website_source_id": "web_f871987a45c0",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Offers wireless monitoring solutions for cold chain compliance in India, providing real-time alerts, automated reporting, and audit-ready data for pharmaceutical logistics including clinical trial samples.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Integration with transport and storage providers",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_393985422066",
+          "source_url": "https://www.seemoto.com/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Taapmaan",
+          "website_source_id": "web_76e5596fb224",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Provides temperature-controlled transport solutions for pharmaceuticals and clinical trial samples in India, including vaccines and biologicals, with temperature monitoring capabilities.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Real-time IoT telemetry",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_663f8927f142",
+          "source_url": "https://taapmaan.in/?utm_source=openai",
+          "qualification_status": "not_verified"
+        },
+        {
+          "name": "Indicold",
+          "website_source_id": "web_76e5596fb224",
+          "email": null,
+          "email_source_id": null,
+          "relevance": "Offers temperature-controlled warehousing and integrated cold chain solutions in India with IoT sensing and AI optimization, compliant with FSSAI, ISO 9001, ISO 22000, and HACCP standards, relevant for clinical trial sample logistics.",
+          "unverified_requirements": [
+            "GDP certification status",
+            "Real-time IoT telemetry",
+            "< 24-hour excursion replacement capability",
+            "Compliance with Indian regulatory requirements including QMS and SOPs"
+          ],
+          "vendor_id": "candidate_1617e9196f2d",
+          "source_url": "https://taapmaan.in/?utm_source=openai",
+          "qualification_status": "not_verified"
+        }
+      ],
+      "proposed_recipients": [
+        {
+          "vendor_id": "candidate_d1e1c94e57b9",
+          "name": "Akuratemp",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_676e081cb4f7",
+          "name": "ColdBox",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_4f14fb45901f",
+          "name": "Scorpion Express",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_62704dd3a06b",
+          "name": "Algor Supply Chain Solutions",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_1e511e950e24",
+          "name": "Coldman Logistics",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_393985422066",
+          "name": "Seemoto",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_663f8927f142",
+          "name": "Taapmaan",
+          "email": ""
+        },
+        {
+          "vendor_id": "candidate_1617e9196f2d",
+          "name": "Indicold",
+          "email": ""
+        }
+      ],
+      "confirmation_schema": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 30,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vendor_id",
+            "name",
+            "email"
+          ],
+          "properties": {
+            "vendor_id": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Supplier reference"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Supplier name"
+            },
+            "email": {
+              "type": "string",
+              "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "title": "Verified contact email"
+            }
+          }
+        }
+      },
+      "missing_requirements": [
+        "verified_recipients"
+      ],
+      "summary": "8 potential suppliers found. Confirm who should receive the RFP and verify their contact addresses. They are not yet qualified.",
+      "research_sources": [
+        {
+          "source_id": "web_3bb95b9db12d",
+          "title": "https://mediconomics.com/en/glossar/gdp-good-distribution-practice/?utm_source=openai",
+          "url": "https://mediconomics.com/en/glossar/gdp-good-distribution-practice/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_f4db3a138a90",
+          "title": "GDP Certification in India | Good Distribution Practice for Pharma | LegalDev",
+          "url": "https://legaldev.in/gdp-certification?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_fa38425e0a1c",
+          "title": "https://lawfuljourney.com/gdp-certification.html?utm_source=openai",
+          "url": "https://lawfuljourney.com/gdp-certification.html?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_d0c79d73c5b0",
+          "title": "https://www.gnhindia.com/clinical-trials-supply?utm_source=openai",
+          "url": "https://www.gnhindia.com/clinical-trials-supply?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_3dc0a733eb56",
+          "title": "https://www.gnhindia.com/services/clinical-trials-supply/?utm_source=openai",
+          "url": "https://www.gnhindia.com/services/clinical-trials-supply/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_eae1c25dd9ff",
+          "title": "https://www.worldcourier.com/insights/gdp-is-now-a-requirement-when-shipping-imp?utm_source=openai",
+          "url": "https://www.worldcourier.com/insights/gdp-is-now-a-requirement-when-shipping-imp?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_15acc643e506",
+          "title": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-clinical-practice/qa-good-clinical-practice-gcp?utm_source=openai",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-clinical-practice/qa-good-clinical-practice-gcp?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_ff34d337acd9",
+          "title": "https://www.ema.europa.eu/nl/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers?utm_source=openai",
+          "url": "https://www.ema.europa.eu/nl/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_26bf5eae8969",
+          "title": "https://www.biomedspedition.com/clinical-trials-logistics?utm_source=openai",
+          "url": "https://www.biomedspedition.com/clinical-trials-logistics?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_ebd99dfb78c9",
+          "title": "https://www.ibm.com/think/topics/guide-to-gxp-compliance?utm_source=openai",
+          "url": "https://www.ibm.com/think/topics/guide-to-gxp-compliance?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_1bb6cbf0a95a",
+          "title": "https://casrai.org/guides/clinical-trial-supply-management?utm_source=openai",
+          "url": "https://casrai.org/guides/clinical-trial-supply-management?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_5a93437bdad8",
+          "title": "https://casrai.org/guides/clinical-trial-supply-management%29?utm_source=openai",
+          "url": "https://casrai.org/guides/clinical-trial-supply-management%29?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.320068+00:00"
+        },
+        {
+          "source_id": "web_ec1d5dc672bc",
+          "title": "https://rndsquare.com/solutions/medical-cold-chain-tracking?utm_source=openai",
+          "url": "https://rndsquare.com/solutions/medical-cold-chain-tracking?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_84631ea43402",
+          "title": "https://www.tcsols.com/services/diagnostics-bio-samples?utm_source=openai",
+          "url": "https://www.tcsols.com/services/diagnostics-bio-samples?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_4d7bea7976b7",
+          "title": "https://www.needle.tube/resources-69/How-to-Choose-Temperature-Controlled-Shipping-Supplies-for-Blood-Specimens-in-the-United-States?utm_source=openai",
+          "url": "https://www.needle.tube/resources-69/How-to-Choose-Temperature-Controlled-Shipping-Supplies-for-Blood-Specimens-in-the-United-States?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_b1792f7e2d1f",
+          "title": "https://www.needle.tube/resources-70/Blood-Specimen-Temperature-Control-and-Transport-Supplies%3A-A-U.S.-Purchasing-Guide?utm_source=openai",
+          "url": "https://www.needle.tube/resources-70/Blood-Specimen-Temperature-Control-and-Transport-Supplies%3A-A-U.S.-Purchasing-Guide?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_b33b05aea4a1",
+          "title": "https://www.needle.tube/resources-71/Blood-Sample-Transportation-Supplies%3A-Packaging%2C-Regulations%2C-and-Compliance-Guide?utm_source=openai",
+          "url": "https://www.needle.tube/resources-71/Blood-Sample-Transportation-Supplies%3A-Packaging%2C-Regulations%2C-and-Compliance-Guide?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_458ece73314c",
+          "title": "https://www.needle.tube/resources-70/How-to-Transport-Blood-Specimens-on-Ice%3A-Supplies%2C-Packaging%2C-and-Temperature-Control?utm_source=openai",
+          "url": "https://www.needle.tube/resources-70/How-to-Transport-Blood-Specimens-on-Ice%3A-Supplies%2C-Packaging%2C-and-Temperature-Control?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_b0f7847fc8b1",
+          "title": "https://www.needle.tube/resources-71/%2A%2ABlood-Specimen-Transport-Supplies%3A-Selection%2C-Packaging%2C-and-U.S.-Compliance-Guide%2A%2A?utm_source=openai",
+          "url": "https://www.needle.tube/resources-71/%2A%2ABlood-Specimen-Transport-Supplies%3A-Selection%2C-Packaging%2C-and-U.S.-Compliance-Guide%2A%2A?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_5d21085fa0a0",
+          "title": "https://www.needle.tube/resources-69/Temperature-Controlled-Shipping-Supplies-for-Blood-Specimens%3A-A-U.S.-Laboratory-Guide?utm_source=openai",
+          "url": "https://www.needle.tube/resources-69/Temperature-Controlled-Shipping-Supplies-for-Blood-Specimens%3A-A-U.S.-Laboratory-Guide?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_44bce2ab2622",
+          "title": "https://www.needle.tube/resources-69/Blood-Specimen-Packaging-Requirements-in-the-United-States%3A-UN3373%2C-Dry-Ice%2C-and-Shipping-Compliance?utm_source=openai",
+          "url": "https://www.needle.tube/resources-69/Blood-Specimen-Packaging-Requirements-in-the-United-States%3A-UN3373%2C-Dry-Ice%2C-and-Shipping-Compliance?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_a6f12a75f0b4",
+          "title": "https://www.seemoto.com/solutions/real-time-mobile-monitoring/blood-transport/?utm_source=openai",
+          "url": "https://www.seemoto.com/solutions/real-time-mobile-monitoring/blood-transport/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_97fd709876f8",
+          "title": "https://www.cetmd.com/post/blood-sample-transportation-with-iso-15189-chain-of-custody-standard-cet?utm_source=openai",
+          "url": "https://www.cetmd.com/post/blood-sample-transportation-with-iso-15189-chain-of-custody-standard-cet?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_84263e80d5d5",
+          "title": "https://www.diagnosticsupportservices.com/products/courier/biostorage?utm_source=openai",
+          "url": "https://www.diagnosticsupportservices.com/products/courier/biostorage?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:37.789991+00:00"
+        },
+        {
+          "source_id": "web_57dd0e6d9ab9",
+          "title": "https://www.akuratemp.com/?utm_source=openai",
+          "url": "https://www.akuratemp.com/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_8f11cc0879e3",
+          "title": "https://coldbox.in/?utm_source=openai",
+          "url": "https://coldbox.in/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_896e166de011",
+          "title": "https://scorpionexpress.in/services/cold-chain?utm_source=openai",
+          "url": "https://scorpionexpress.in/services/cold-chain?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_d3b4f66d276b",
+          "title": "https://algor.in/diagnostics/?utm_source=openai",
+          "url": "https://algor.in/diagnostics/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_3c1cf2c19c27",
+          "title": "https://algor.in/clinical-trials/?utm_source=openai",
+          "url": "https://algor.in/clinical-trials/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_fe862284dc00",
+          "title": "https://algor.in/life-sciences/?utm_source=openai",
+          "url": "https://algor.in/life-sciences/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_0da461c81c43",
+          "title": "https://coldman.in/?utm_source=openai",
+          "url": "https://coldman.in/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_f871987a45c0",
+          "title": "https://www.seemoto.com/?utm_source=openai",
+          "url": "https://www.seemoto.com/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_76e5596fb224",
+          "title": "https://taapmaan.in/?utm_source=openai",
+          "url": "https://taapmaan.in/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_78a82e7eefe0",
+          "title": "https://www.indicold.com/solutions.html?utm_source=openai",
+          "url": "https://www.indicold.com/solutions.html?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_a3efe80b4b85",
+          "title": "https://www.zargologix.com/services/cold-chain/?utm_source=openai",
+          "url": "https://www.zargologix.com/services/cold-chain/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_fbee39f3651d",
+          "title": "https://in.linkedin.com/company/biomed-spedition-pvt-ltd?utm_source=openai",
+          "url": "https://in.linkedin.com/company/biomed-spedition-pvt-ltd?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.178310+00:00"
+        },
+        {
+          "source_id": "web_0417f91b63dd",
+          "title": "Temperature Excursion | GCP Glossary",
+          "url": "https://www.mytrial.com/academy/resources/glossary/temperature-excursion?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_3f3ab42a723b",
+          "title": "https://www.bioprocessonline.com/doc/how-to-prevent-and-manage-temperature-excursions-in-clinical-trials-0001?utm_source=openai",
+          "url": "https://www.bioprocessonline.com/doc/how-to-prevent-and-manage-temperature-excursions-in-clinical-trials-0001?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_e632f422ce50",
+          "title": "https://www.scribd.com/document/552727196/Sample-Management-In-Clinical-Trials?utm_source=openai",
+          "url": "https://www.scribd.com/document/552727196/Sample-Management-In-Clinical-Trials?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_dbba69117426",
+          "title": "https://pharmaeducenter.com/blog/temperature-excursion-in-clinical-trials/?utm_source=openai",
+          "url": "https://pharmaeducenter.com/blog/temperature-excursion-in-clinical-trials/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_6527f62db7f0",
+          "title": "https://casrai.org/guides/temperature-excursion%0A?utm_source=openai",
+          "url": "https://casrai.org/guides/temperature-excursion%0A?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_9611d368e2e6",
+          "title": "https://link.springer.com/article/10.1208/s12248-024-00976-w?utm_source=openai",
+          "url": "https://link.springer.com/article/10.1208/s12248-024-00976-w?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_6297da1e9536",
+          "title": "https://seal.run/learn/temperature-excursion?utm_source=openai",
+          "url": "https://seal.run/learn/temperature-excursion?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_866aba2e793d",
+          "title": "https://www.americanpharmaceuticalreview.com/Specialty/Chromatography/Featured-Articles/577076-How-to-Investigate-Temperature-and-Humidity-Excursions-of-Stability-Chambers/?utm_source=openai",
+          "url": "https://www.americanpharmaceuticalreview.com/Specialty/Chromatography/Featured-Articles/577076-How-to-Investigate-Temperature-and-Humidity-Excursions-of-Stability-Chambers/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_002ad3bd98fb",
+          "title": "https://www.americanpharmaceuticalreview.com/Specialty/Instrumentation/Featured-Articles/577076-How-to-Investigate-Temperature-and-Humidity-Excursions-of-Stability-Chambers/?catid=26940&utm_source=openai",
+          "url": "https://www.americanpharmaceuticalreview.com/Specialty/Instrumentation/Featured-Articles/577076-How-to-Investigate-Temperature-and-Humidity-Excursions-of-Stability-Chambers/?catid=26940&utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_08eed2791bc8",
+          "title": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5355558/?utm_source=openai",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5355558/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_139897d88e16",
+          "title": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6188656/?utm_source=openai",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6188656/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        },
+        {
+          "source_id": "web_0bcda627f07a",
+          "title": "https://ocr.iu.edu/healthcare-access-for-research/iu-health-research-information/investigational-drug-services?utm_source=openai",
+          "url": "https://ocr.iu.edu/healthcare-access-for-research/iu-health-research-information/investigational-drug-services?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:11:38.427882+00:00"
+        }
+      ]
+    }
+  },
+  "selected_vendor_ids": [
+    "candidate_d1e1c94e57b9",
+    "candidate_676e081cb4f7"
+  ],
+  "final_status": "awaiting_clarification",
+  "rfp_status": "blocked_pending_evidence"
+}

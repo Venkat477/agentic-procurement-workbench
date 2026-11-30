@@ -1,0 +1,325 @@
+{
+  "trace_id": "f41f8aea-df21-4c8f-a5d9-e4fd52427103",
+  "request": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days",
+  "plan": {
+    "plan_summary": "This workflow sources 500 developer laptops for Hyderabad and Bangalore within 30 days by confirming requirements from the laptop SOP, discovering vendors and quotes from local history and quote files, evaluating compliance and total cost, advising on awards with buyer approval, preparing a final RFP for buyer approval, and finally distributing the approved RFP to the shortlisted suppliers with simulated dispatch.",
+    "goal_statement": "Source 500 developer laptops for Hyderabad and Bangalore delivered within 30 days, completing RFP distribution to approved suppliers.",
+    "completion_criteria": [
+      "Requirements are confirmed and approved by the buyer.",
+      "Vendor discovery returns candidate suppliers and quote files for the confirmed requirements.",
+      "All discovered quote files are extracted and normalized.",
+      "Compliance and total cost evaluation completes with scoring and eligibility results.",
+      "Award Advisor produces a buyer-approved shortlist of suppliers.",
+      "Final RFP is prepared based on buyer-approved requirements and shortlist, and buyer approves the RFP.",
+      "Supplier Outreach Coordinator confirms simulated distribution of the approved RFP to the shortlisted suppliers."
+    ],
+    "clarification_question": null,
+    "revisit_step_ids": [],
+    "steps": [
+      {
+        "step_id": "confirm_requirements",
+        "agent_id": "sop_requirements_analyst",
+        "depends_on": [],
+        "inputs": [
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Use the SOP Requirements Analyst to extract and confirm detailed, evidence-backed laptop sourcing requirements from the seeded laptop SOP, ensuring all mandatory fields and constraints are identified and buyer-approved before proceeding.",
+        "success_criteria": [
+          "The output contains confirmed_requirements with no missing or conflicting fields.",
+          "Buyer has reviewed and approved the proposed requirements through the input gate."
+        ]
+      },
+      {
+        "step_id": "discover_vendors",
+        "agent_id": "vendor_discovery_history_analyst",
+        "depends_on": [
+          "confirm_requirements"
+        ],
+        "inputs": [
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          },
+          {
+            "name": "confirmed_requirements",
+            "source": "reference",
+            "reference": "context.confirmed_requirements",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Discover candidate vendors and historical quote files matching the buyer-confirmed laptop requirements and delivery locations to identify potential suppliers for sourcing.",
+        "success_criteria": [
+          "The output includes a list of candidate suppliers and quote_file_ids for further quote extraction.",
+          "Supplier historical performance data is returned for evaluation."
+        ]
+      },
+      {
+        "step_id": "extract_quotes",
+        "agent_id": "vendor_quote_file_extractor",
+        "depends_on": [
+          "discover_vendors"
+        ],
+        "inputs": [
+          {
+            "name": "quote_file_id",
+            "source": "fan_out_item",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": "steps.discover_vendors.result.quote_file_ids",
+        "rationale": "Extract and normalize vendor quotes from each discovered quote file to obtain detailed, evidence-backed pricing and technical specifications for evaluation.",
+        "success_criteria": [
+          "Each extracted quote file contains normalized vendor, price, technical specs, and evidence fields.",
+          "All quote files from the discovered list are processed."
+        ]
+      },
+      {
+        "step_id": "evaluate_compliance_tco",
+        "agent_id": "compliance_tco_evaluator",
+        "depends_on": [
+          "extract_quotes",
+          "discover_vendors",
+          "confirm_requirements"
+        ],
+        "inputs": [
+          {
+            "name": "bids",
+            "source": "reference",
+            "reference": "steps.extract_quotes.result",
+            "literal_value": null
+          },
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          },
+          {
+            "name": "confirmed_requirements",
+            "source": "reference",
+            "reference": "context.confirmed_requirements",
+            "literal_value": null
+          },
+          {
+            "name": "supplier_history",
+            "source": "reference",
+            "reference": "steps.discover_vendors.result.suppliers",
+            "literal_value": null
+          },
+          {
+            "name": "shortlist_size",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Apply deterministic compliance checks and calculate total cost and weighted performance scores for all extracted bids using the buyer-confirmed requirements and supplier history.",
+        "success_criteria": [
+          "Compliance and TCO evaluation completes with scores and eligibility flags for each bid.",
+          "Output includes ranked bids and policy check results."
+        ]
+      },
+      {
+        "step_id": "advise_award",
+        "agent_id": "award_advisor",
+        "depends_on": [
+          "evaluate_compliance_tco"
+        ],
+        "inputs": [
+          {
+            "name": "evaluation",
+            "source": "reference",
+            "reference": "steps.evaluate_compliance_tco.result",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Summarize evaluation results, distinguish qualified and shortlisted suppliers, and produce a buyer approval checkpoint for the shortlist before RFP drafting.",
+        "success_criteria": [
+          "Decision summary includes counts of qualified and shortlisted suppliers.",
+          "Buyer approval is requested and recorded if required.",
+          "Shortlist recipients are identified for downstream steps."
+        ]
+      },
+      {
+        "step_id": "prepare_final_rfp",
+        "agent_id": "rfp_policy_architect",
+        "depends_on": [
+          "advise_award",
+          "confirm_requirements"
+        ],
+        "inputs": [
+          {
+            "name": "request",
+            "source": "literal",
+            "reference": null,
+            "literal_value": "Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days"
+          },
+          {
+            "name": "context",
+            "source": "literal",
+            "reference": null,
+            "literal_value": null
+          },
+          {
+            "name": "confirmed_requirements",
+            "source": "reference",
+            "reference": "context.confirmed_requirements",
+            "literal_value": null
+          },
+          {
+            "name": "selected_suppliers",
+            "source": "reference",
+            "reference": "steps.advise_award.result.shortlist_recipients",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Prepare the final RFP document based on buyer-confirmed requirements and the approved shortlist, requiring buyer approval before distribution.",
+        "success_criteria": [
+          "Final RFP document is generated and includes all confirmed requirements and selected suppliers.",
+          "Buyer approval gate is triggered and recorded before proceeding."
+        ]
+      },
+      {
+        "step_id": "distribute_rfp",
+        "agent_id": "supplier_outreach_coordinator",
+        "depends_on": [
+          "prepare_final_rfp"
+        ],
+        "inputs": [
+          {
+            "name": "rfp",
+            "source": "reference",
+            "reference": "steps.prepare_final_rfp.result",
+            "literal_value": null
+          },
+          {
+            "name": "suppliers",
+            "source": "reference",
+            "reference": "steps.prepare_final_rfp.result.selected_suppliers",
+            "literal_value": null
+          }
+        ],
+        "for_each": null,
+        "rationale": "Simulate distribution of the buyer-approved final RFP to the shortlisted suppliers, completing the sourcing workflow's required procurement RFP distribution.",
+        "success_criteria": [
+          "Distribution is confirmed complete with a distribution summary.",
+          "Buyer report confirms successful simulated dispatch to all approved recipients."
+        ]
+      }
+    ]
+  },
+  "confirmed_inputs": [
+    {
+      "machine_profile": "standard",
+      "cpu_requirement": "8 core",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "NA",
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "minimum_ram_gb": 32,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      },
+      "form_factor": "laptop"
+    },
+    {
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "machine_profile": "standard",
+      "cpu_requirement": "8 core",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "NO",
+      "minimum_ram_gb": 32,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      },
+      "form_factor": "laptop"
+    },
+    {
+      "category": "IT Hardware",
+      "quantity": 500,
+      "locations": [
+        "Hyderabad",
+        "Bangalore"
+      ],
+      "machine_profile": "standard",
+      "cpu_requirement": "16 core",
+      "operating_system": "ubuntu",
+      "gpu_requirement": "NO",
+      "minimum_ram_gb": 32,
+      "minimum_ssd_tb": 1,
+      "maximum_delivery_days": 30,
+      "minimum_warranty_years": 3,
+      "evaluation_rubric": {
+        "total_cost": 50,
+        "delivery": 25,
+        "historical_performance": 25,
+        "history_factor_weights": {
+          "on_time_delivery": 50,
+          "quality": 30,
+          "quote_responsiveness": 20
+        }
+      },
+      "form_factor": "laptop"
+    }
+  ]
+}

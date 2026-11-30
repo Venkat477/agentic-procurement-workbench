@@ -1,0 +1,14 @@
+{
+  "name": "agentic-procurement-workbench-ui-checks",
+  "private": true,
+  "description": "Development-only DOM acceptance checks; the application UI has no npm runtime dependency",
+  "scripts": {
+    "test": "node --test tests/ui/buyer_experience.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "happy-dom": "20.9.0"
+  }
+}

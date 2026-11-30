@@ -1,0 +1,2 @@
+Supplier,Vendor Code,Quote Ref,Units per pack,Offer Price,Currency,Memory,Storage Capacity,Ship SLA,Manufacturer Warranty,Delivery Charge,Price Basis,GST%,Product Group,Processor Class,OS,GPU
+BlueOak Infotech,VND-305,BOI-771-F,1,"€ 1,360 per unit",EUR,64 GB DDR5,2 TB NVMe,27 calendar days,36 months onsite,no charge,exclusive of GST,18%,Standard developer,16-core AMD Ryzen 9 PRO 7945HS,Ubuntu 24.04 LTS,NVIDIA RTX 2000 Ada discrete

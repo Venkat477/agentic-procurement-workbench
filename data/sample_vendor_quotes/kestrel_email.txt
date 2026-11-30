@@ -1,0 +1,17 @@
+Forwarded supplier response | Kestrel Digital | KST-2026-19-FINAL
+Vendor ID: VND-303
+Reference: KST-2026-19-FINAL
+Unit price: USD 1,380 per device
+Currency: USD
+Product Group: Standard developer workstation
+RAM: 64 GB
+Storage: 2 TB NVMe SSD
+Processor: 16-core Intel Xeon W3-2435
+Operating system: Ubuntu 24.04 LTS
+Graphics card: NVIDIA RTX 2000 Ada 16GB
+Delivery: 22 calendar days after PO
+Warranty: three years onsite
+Freight: no charge; included
+Tax treatment: GST extra
+Tax rate: 18%
+The final response supersedes the preliminary email; quote is valid for 30 days.

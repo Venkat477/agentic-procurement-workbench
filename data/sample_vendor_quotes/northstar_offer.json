@@ -1,0 +1,22 @@
+{
+  "supplier": {"name": "Northstar Compute", "supplierId": "VND-304"},
+  "commercialResponse": {
+    "proposalRef": "NSC-4481-F",
+    "rate": "₹ 1,57,000 each",
+    "currencyCode": "INR",
+    "priceBasis": "inclusive of GST",
+    "gstPercent": "18%",
+    "deliveryCharge": "INR 2,500 one-time shipment charge",
+    "shipSLA": "29 calendar days from order",
+    "warrantyTerm": "3 years manufacturer"
+  },
+  "technicalSchedule": {
+    "deviceTier": "Standard developer laptop",
+    "ramGB": "64 GB",
+    "ssdTB": "1 TB",
+    "processorModel": "16-core AMD Ryzen 9 PRO",
+    "operatingSystem": "Fedora Linux 42",
+    "gpuModel": "AMD Radeon PRO W7600 dedicated"
+  },
+  "clarification": "The delivery charge is per shipment, not per unit."
+}

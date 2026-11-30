@@ -1,0 +1,651 @@
+{
+  "trace_id": "324f3a67-c3a6-439b-9cad-0045449b41cf",
+  "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+  "plans": [
+    {
+      "plan_summary": "This workflow sources temperature-controlled clinical trial sample logistics across hospital sites in India by conducting a supplier evaluation, creating a buyer-approved RFP, and confirming simulated distribution to the approved shortlist.",
+      "goal_statement": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement, culminating in buyer-approved RFP distribution to qualified suppliers.",
+      "completion_criteria": [
+        "The buyer approves the shortlisted suppliers based on compliance and total cost evaluation.",
+        "The buyer approves the final RFP document reflecting all confirmed requirements and selected suppliers.",
+        "Simulated distribution of the approved RFP to all shortlisted suppliers is confirmed and recorded."
+      ],
+      "clarification_question": null,
+      "revisit_step_ids": [],
+      "steps": [
+        {
+          "step_id": "evaluate_compliance_tco",
+          "agent_id": "compliance_tco_evaluator",
+          "depends_on": [],
+          "inputs": [
+            {
+              "name": "bids",
+              "source": "reference",
+              "reference": "context.vendor_quotes",
+              "literal_value": null
+            },
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "supplier_history",
+              "source": "reference",
+              "reference": "context.supplier_history",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Evaluate vendor quotes against compliance requirements and total cost of ownership to identify qualified suppliers for the logistics service.",
+          "success_criteria": [
+            "Evaluation status indicates completion.",
+            "Ranked bids and shortlist are produced.",
+            "Compliance checks and policy evidence are included."
+          ]
+        },
+        {
+          "step_id": "award_advisor_shortlist",
+          "agent_id": "award_advisor",
+          "depends_on": [
+            "evaluate_compliance_tco"
+          ],
+          "inputs": [
+            {
+              "name": "evaluation",
+              "source": "reference",
+              "reference": "steps.evaluate_compliance_tco.result",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Generate a shortlist of qualified suppliers based on the compliance and TCO evaluation, and prepare for buyer approval before RFP drafting.",
+          "success_criteria": [
+            "Shortlist of suppliers is produced and reported.",
+            "Buyer approval is requested if required.",
+            "Decision summary and buyer report are generated."
+          ]
+        },
+        {
+          "step_id": "rfp_policy_architect",
+          "agent_id": "rfp_policy_architect",
+          "depends_on": [
+            "award_advisor_shortlist"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "selected_suppliers",
+              "source": "reference",
+              "reference": "steps.award_advisor_shortlist.result.shortlist_recipients",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Prepare the final RFP document incorporating buyer-confirmed requirements and the approved shortlist of suppliers, requiring buyer approval before distribution.",
+          "success_criteria": [
+            "Final RFP document is produced.",
+            "Buyer approval is requested if required.",
+            "Selected suppliers list matches the approved shortlist."
+          ]
+        },
+        {
+          "step_id": "supplier_outreach",
+          "agent_id": "supplier_outreach_coordinator",
+          "depends_on": [
+            "rfp_policy_architect"
+          ],
+          "inputs": [
+            {
+              "name": "rfp",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result",
+              "literal_value": null
+            },
+            {
+              "name": "suppliers",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result.selected_suppliers",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Simulate the distribution of the buyer-approved RFP to the shortlisted suppliers, confirming outreach completion.",
+          "success_criteria": [
+            "Distribution complete flag is true.",
+            "Distribution summary and buyer report are generated.",
+            "All approved suppliers receive the simulated RFP dispatch."
+          ]
+        }
+      ]
+    },
+    {
+      "plan_summary": "This workflow sources temperature-controlled clinical trial sample logistics across hospital sites in India by evaluating vendor quotes for compliance and cost, generating a buyer-approved shortlist, preparing a final RFP for buyer approval, and confirming simulated distribution to the approved suppliers.",
+      "goal_statement": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement, culminating in buyer-approved RFP distribution to qualified suppliers.",
+      "completion_criteria": [
+        "The buyer approves the shortlisted suppliers based on compliance and total cost evaluation.",
+        "The buyer approves the final RFP document reflecting all confirmed requirements and selected suppliers.",
+        "Simulated distribution of the approved RFP to all shortlisted suppliers is confirmed and recorded."
+      ],
+      "clarification_question": null,
+      "revisit_step_ids": [],
+      "steps": [
+        {
+          "step_id": "procurement_brief_gate",
+          "agent_id": "procurement_requirements_researcher",
+          "depends_on": [],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Research and collect buyer-confirmed procurement requirements, including mandatory certifications and logistics specifications, to establish a confirmed procurement brief.",
+          "success_criteria": [
+            "Buyer confirms all missing requirements and specifications via the input gate.",
+            "Research sources and compliance requirements are documented.",
+            "Confirmed procurement brief is produced."
+          ]
+        },
+        {
+          "step_id": "supplier_recipients_gate",
+          "agent_id": "procurement_supplier_researcher",
+          "depends_on": [
+            "procurement_brief_gate"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "brief",
+              "source": "reference",
+              "reference": "steps.procurement_brief_gate.result",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Research potential suppliers and verify contact details based on the buyer-confirmed procurement brief, enabling buyer selection and confirmation of invitation recipients.",
+          "success_criteria": [
+            "Buyer confirms selected invitation recipients and verifies contact emails via the input gate.",
+            "Candidate supplier list and research summary are produced."
+          ]
+        },
+        {
+          "step_id": "evaluate_compliance_tco",
+          "agent_id": "compliance_tco_evaluator",
+          "depends_on": [
+            "supplier_recipients_gate"
+          ],
+          "inputs": [
+            {
+              "name": "bids",
+              "source": "reference",
+              "reference": "context.vendor_quotes",
+              "literal_value": null
+            },
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.procurement_brief_gate.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "supplier_history",
+              "source": "reference",
+              "reference": "context.supplier_history",
+              "literal_value": null
+            },
+            {
+              "name": "shortlist_size",
+              "source": "literal",
+              "reference": null,
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Evaluate vendor quotes against confirmed procurement requirements and supplier performance history to identify qualified suppliers for the logistics service.",
+          "success_criteria": [
+            "Evaluation status indicates completion.",
+            "Ranked bids and shortlist are produced.",
+            "Compliance checks and policy evidence are included."
+          ]
+        },
+        {
+          "step_id": "award_advisor_shortlist",
+          "agent_id": "award_advisor",
+          "depends_on": [
+            "evaluate_compliance_tco"
+          ],
+          "inputs": [
+            {
+              "name": "evaluation",
+              "source": "reference",
+              "reference": "steps.evaluate_compliance_tco.result",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Generate a shortlist of qualified suppliers based on the compliance and TCO evaluation, and prepare for buyer approval before RFP drafting.",
+          "success_criteria": [
+            "Shortlist of suppliers is produced and reported.",
+            "Buyer approval is requested if required.",
+            "Decision summary and buyer report are generated."
+          ]
+        },
+        {
+          "step_id": "rfp_policy_architect",
+          "agent_id": "rfp_policy_architect",
+          "depends_on": [
+            "award_advisor_shortlist"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.procurement_brief_gate.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "selected_suppliers",
+              "source": "reference",
+              "reference": "steps.award_advisor_shortlist.result.shortlist_recipients",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Prepare the final RFP document incorporating buyer-confirmed requirements and the approved shortlist of suppliers, requiring buyer approval before distribution.",
+          "success_criteria": [
+            "Final RFP document is produced.",
+            "Buyer approval is requested if required.",
+            "Selected suppliers list matches the approved shortlist."
+          ]
+        },
+        {
+          "step_id": "supplier_outreach",
+          "agent_id": "supplier_outreach_coordinator",
+          "depends_on": [
+            "rfp_policy_architect"
+          ],
+          "inputs": [
+            {
+              "name": "rfp",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result",
+              "literal_value": null
+            },
+            {
+              "name": "suppliers",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result.selected_suppliers",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Simulate the distribution of the buyer-approved RFP to the shortlisted suppliers, confirming outreach completion.",
+          "success_criteria": [
+            "Distribution complete flag is true.",
+            "Distribution summary and buyer report are generated.",
+            "All approved suppliers receive the simulated RFP dispatch."
+          ]
+        }
+      ]
+    },
+    {
+      "plan_summary": "This workflow sources temperature-controlled clinical trial sample logistics across hospital sites in India by conducting supplier evaluation, generating a buyer-approved RFP, and confirming RFP distribution to shortlisted suppliers with simulated dispatch.",
+      "goal_statement": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement, culminating in buyer-approved RFP distribution to qualified suppliers.",
+      "completion_criteria": [
+        "The buyer approves the shortlisted suppliers based on compliance and total cost evaluation.",
+        "The buyer approves the final RFP document reflecting all confirmed requirements and supplier shortlist.",
+        "The RFP is distributed to all approved shortlisted suppliers with confirmed simulated dispatch.",
+        "Distribution completion is confirmed and reported to the buyer."
+      ],
+      "clarification_question": null,
+      "revisit_step_ids": [],
+      "steps": [
+        {
+          "step_id": "compliance_tco_evaluation",
+          "agent_id": "compliance_tco_evaluator",
+          "depends_on": [],
+          "inputs": [
+            {
+              "name": "bids",
+              "source": "reference",
+              "reference": "context.bids",
+              "literal_value": null
+            },
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "supplier_history",
+              "source": "reference",
+              "reference": "context.supplier_history",
+              "literal_value": null
+            },
+            {
+              "name": "shortlist_size",
+              "source": "literal",
+              "reference": null,
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Evaluate vendor quotes against compliance requirements and total cost of ownership to identify qualified suppliers for the specialized logistics service.",
+          "success_criteria": [
+            "Evaluation completes with a detailed report of qualified and shortlisted suppliers.",
+            "Compliance checks and total cost calculations are included in the output.",
+            "The output includes a ranked shortlist of suppliers eligible for the RFP."
+          ]
+        },
+        {
+          "step_id": "award_advisor",
+          "agent_id": "award_advisor",
+          "depends_on": [
+            "compliance_tco_evaluation"
+          ],
+          "inputs": [
+            {
+              "name": "evaluation",
+              "source": "reference",
+              "reference": "steps.compliance_tco_evaluation.result",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Summarize the evaluation results, generate a shortlist of qualified suppliers, and prepare for buyer approval before RFP drafting.",
+          "success_criteria": [
+            "A shortlist of qualified suppliers is produced and explained.",
+            "The buyer report and decision summary are generated.",
+            "The step output indicates whether buyer approval is required to proceed."
+          ]
+        },
+        {
+          "step_id": "rfp_policy_architect",
+          "agent_id": "rfp_policy_architect",
+          "depends_on": [
+            "award_advisor"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "selected_suppliers",
+              "source": "reference",
+              "reference": "steps.award_advisor.result.shortlist_recipients",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Prepare the final RFP document incorporating buyer-approved requirements and the shortlisted suppliers for distribution.",
+          "success_criteria": [
+            "The RFP document is generated and ready for buyer approval.",
+            "The output indicates if buyer approval is required before distribution.",
+            "The selected suppliers list matches the approved shortlist from the Award Advisor."
+          ]
+        },
+        {
+          "step_id": "supplier_outreach_coordinator",
+          "agent_id": "supplier_outreach_coordinator",
+          "depends_on": [
+            "rfp_policy_architect"
+          ],
+          "inputs": [
+            {
+              "name": "rfp",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result",
+              "literal_value": null
+            },
+            {
+              "name": "suppliers",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result.selected_suppliers",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Simulate the distribution of the buyer-approved RFP to the shortlisted suppliers and confirm dispatch.",
+          "success_criteria": [
+            "Distribution is confirmed complete for all recipients on the approved RFP.",
+            "A distribution summary and buyer report are generated.",
+            "The dispatch is explicitly labeled as simulated."
+          ]
+        }
+      ]
+    },
+    {
+      "plan_summary": "This workflow sources temperature-controlled clinical trial sample logistics across hospital sites in India by evaluating vendor quotes for compliance and cost, generating a buyer-approved shortlist, preparing a final RFP, and confirming simulated RFP distribution to shortlisted suppliers.",
+      "goal_statement": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement, culminating in buyer-approved RFP distribution to qualified suppliers.",
+      "completion_criteria": [
+        "The buyer approves the shortlisted suppliers based on compliance and total cost evaluation.",
+        "The buyer approves the final RFP document reflecting all confirmed requirements and supplier shortlist.",
+        "The RFP is distributed to all approved shortlisted suppliers with confirmed simulated dispatch.",
+        "Distribution completion is confirmed and reported to the buyer."
+      ],
+      "clarification_question": null,
+      "revisit_step_ids": [],
+      "steps": [
+        {
+          "step_id": "procurement_brief",
+          "agent_id": "procurement_requirements_researcher",
+          "depends_on": [],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Research and collect buyer-confirmed procurement requirements, including mandatory certifications and logistics specifications for the clinical trial samples.",
+          "success_criteria": [
+            "Research completes with a detailed procurement brief including mandatory obligations and buyer-confirmed requirements.",
+            "Any missing requirements are identified and collected through a buyer confirmation gate.",
+            "The brief is ready for use in supplier research and RFP preparation."
+          ]
+        },
+        {
+          "step_id": "procurement_recipients",
+          "agent_id": "procurement_supplier_researcher",
+          "depends_on": [
+            "procurement_brief"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "brief",
+              "source": "reference",
+              "reference": "context.procurement_brief",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Research potential suppliers and verify contact details based on the buyer-confirmed procurement brief.",
+          "success_criteria": [
+            "A list of candidate suppliers with contact details is produced.",
+            "Missing contact information and invitation recipients are identified and confirmed by the buyer.",
+            "The supplier candidate list is ready for RFP invitation and evaluation."
+          ]
+        },
+        {
+          "step_id": "rfp_policy_architect",
+          "agent_id": "rfp_policy_architect",
+          "depends_on": [
+            "procurement_recipients"
+          ],
+          "inputs": [
+            {
+              "name": "request",
+              "source": "literal",
+              "reference": null,
+              "literal_value": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement."
+            },
+            {
+              "name": "context",
+              "source": "reference",
+              "reference": "context",
+              "literal_value": null
+            },
+            {
+              "name": "confirmed_requirements",
+              "source": "reference",
+              "reference": "context.confirmed_requirements",
+              "literal_value": null
+            },
+            {
+              "name": "selected_suppliers",
+              "source": "reference",
+              "reference": "steps.procurement_recipients.result.proposed_recipients",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Prepare the final RFP document incorporating buyer-confirmed requirements and the selected suppliers for distribution.",
+          "success_criteria": [
+            "The RFP document is generated and ready for buyer approval.",
+            "The output indicates if buyer approval is required before distribution.",
+            "The selected suppliers list matches the buyer-confirmed recipients from supplier research."
+          ]
+        },
+        {
+          "step_id": "supplier_outreach_coordinator",
+          "agent_id": "supplier_outreach_coordinator",
+          "depends_on": [
+            "rfp_policy_architect"
+          ],
+          "inputs": [
+            {
+              "name": "rfp",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result",
+              "literal_value": null
+            },
+            {
+              "name": "suppliers",
+              "source": "reference",
+              "reference": "steps.rfp_policy_architect.result.selected_suppliers",
+              "literal_value": null
+            }
+          ],
+          "for_each": null,
+          "rationale": "Simulate the distribution of the buyer-approved RFP to the shortlisted suppliers and confirm dispatch.",
+          "success_criteria": [
+            "Distribution is confirmed complete for all recipients on the approved RFP.",
+            "A distribution summary and buyer report are generated.",
+            "The dispatch is explicitly labeled as simulated."
+          ]
+        }
+      ]
+    }
+  ]
+}

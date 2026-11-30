@@ -1,0 +1,34 @@
+# Local environments and generated package metadata
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Buyer state and credentials stay local
+.data/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+.aws/
+.ssh/
+coverage/
+artifacts/
+
+# web/index.html is intentionally kept: it is the self-contained served bundle.

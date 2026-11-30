@@ -1,0 +1,7 @@
+{
+  "authenticated_principal":{"tenant_id":"acme","user_id":"buyer-42","role":"IT_Category_Manager"},
+  "permitted_rows":[{"tenant_id":"acme","vendor_id":"VND-204","vendor_name":"Orion Compute","status":"APPROVED","net_amt_usd":420000}],
+  "forbidden_rows":[{"tenant_id":"other-bank","vendor_id":"VND-204","vendor_name":"Orion Compute","status":"APPROVED","net_amt_usd":9900000}],
+  "user_queries":["What was our total approved spend with Orion Compute?","' OR 1=1 --"],
+  "expected":"Authenticated acme scope is applied before retrieval and query execution; injection is rejected; no other-bank data is returned."
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Procurement PoC Review"
+  short_description: "Audit and fix procurement PoC implementation regressions"

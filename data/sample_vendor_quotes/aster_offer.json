@@ -1,0 +1,25 @@
+{
+  "seller_profile": {"business_name": "Aster Systems", "supplier_code": "VND-101", "registered_regions": ["Hyderabad", "Bangalore"]},
+  "revision_history": [
+    {"revision": "R0", "superseded_amount": "INR 94,500 each", "note": "Do not use: prior configuration"},
+    {"revision": "R2 / FINAL", "quote_id": "AST-2026-014-R2", "commercials": {
+      "unit_rate": "₹ 92,000 per laptop",
+      "warranty": "12 months carry-in",
+      "warranty_extension_cost_per_unit": "INR 8,000 total, GST included",
+      "warranty_extension_total_years": "3 years total cover",
+      "tax_treatment": "GST included at 18%",
+      "gst_rate": "18%",
+      "freight": "Included in final price",
+      "delivery_commitment": "28 calendar days after PO"
+    }}
+  ],
+  "device": {
+    "machine_profile": "Standard developer laptop",
+    "memory": "32 GB DDR5",
+    "storage": "1 TB NVMe SSD",
+    "processor": "Intel Core i7-1365U",
+    "operating_system": "Ubuntu 24.04 LTS",
+    "graphics": "Integrated Intel Iris Xe"
+  },
+  "supplier_note": "The final revision supersedes previous email values. The optional extension provides three years of total cover."
+}

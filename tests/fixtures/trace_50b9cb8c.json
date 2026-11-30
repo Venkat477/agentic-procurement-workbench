@@ -1,0 +1,328 @@
+{
+  "run_id": "50b9cb8c-9db0-4ab5-9f2a-46141c320b5c",
+  "note": "Recorded model output for an evidence-retention regression, not validated clinical or legal guidance. Unrelated sources and original recipient addresses are omitted.",
+  "inputs": {
+    "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+    "brief": {
+      "category": "temperature-controlled clinical trial sample logistics",
+      "specifications": {
+        "country": "India",
+        "sample_types": [
+          "Blood samples"
+        ],
+        "temperature": "2–8 °C",
+        "sites": [
+          "Hospital A → Central lab B"
+        ],
+        "volume": "500 samples/month",
+        "term": 12,
+        "telemetry": "Real-time IoT temperature telemetry with live temperature readings and excursion alerts",
+        "certification": "GDP certification",
+        "replacement": "< 24-hour excursion replacement"
+      },
+      "original_request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+      "compliance_requirements": [
+        {
+          "requirement": "Maintain temperature control and monitoring during storage and transportation with calibrated sensors and continuous data logging.",
+          "jurisdiction": "India",
+          "applicability": "Applicable to all logistics providers handling temperature-sensitive clinical trial samples.",
+          "source_ids": [
+            "web_ca906da664d1",
+            "web_24690ebe8edf"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Comply with Good Distribution Practice (GDP) standards for pharmaceutical product storage, handling, and transportation to ensure product integrity and traceability.",
+          "jurisdiction": "India",
+          "applicability": "Mandatory for suppliers providing clinical trial sample logistics services involving pharmaceuticals.",
+          "source_ids": [
+            "web_ca906da664d1",
+            "web_24690ebe8edf"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Adhere to International Air Transport Association (IATA) Dangerous Goods Regulations for packaging and labeling of biological substances (UN 3373 Category B or UN 2814 Category A) during transport.",
+          "jurisdiction": "India",
+          "applicability": "Applicable to all air transport of clinical trial biological samples.",
+          "source_ids": [
+            "web_feebc9a88ab5"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Ensure personnel involved in logistics are trained on GDP requirements, handling procedures, and documentation practices.",
+          "jurisdiction": "India",
+          "applicability": "Applicable to all staff involved in clinical trial sample logistics.",
+          "source_ids": [
+            "web_ca906da664d1"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Maintain comprehensive documentation and traceability of storage conditions, transportation logs, and temperature monitoring data for audit and regulatory compliance.",
+          "jurisdiction": "India",
+          "applicability": "Mandatory for all clinical trial sample logistics providers.",
+          "source_ids": [
+            "web_ca906da664d1"
+          ],
+          "verification": "sourced_requirement"
+        },
+        {
+          "requirement": "Implement real-time IoT temperature telemetry solutions with accuracy of ±0.5°C or better, real-time alerts, encrypted data transmission, and compliance with GDP and GMP standards.",
+          "jurisdiction": "India",
+          "applicability": "Required for temperature monitoring in clinical trial logistics.",
+          "source_ids": [
+            "web_d0356d381283"
+          ],
+          "verification": "sourced_requirement"
+        }
+      ],
+      "research_sources": [
+        {
+          "source_id": "web_ca906da664d1",
+          "title": "https://www.gurur.in/services/gdp-certification?utm_source=openai",
+          "url": "https://www.gurur.in/services/gdp-certification?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:25:47.744991+00:00",
+          "excerpt": "GDP — Business Quality Standards Certification | Gurur Consultancy | Gurur Consultancy Services LLP — CERT-17 | Business Quality Standards Certification GDP GDP support for the storage and distribution links in your supply chain, not just the factory floor. We help assess your warehousing, transport and distribution processes against Good Distribution Practice requirements and prepare you for certification or audit. Enquire Now View Business Quality Standards Certification — 01 | OVERVIEW What is GDP ? Good Distribution Practice (GDP) covers the quality standards required for the proper storage, transportation and distribution of pharmaceutical and healthcare products, ensuring product integrity — including temperature control and traceability — is maintained from manufacturer to end user. It's particularly relevant to pharmaceutical distributors, third-party logistics providers handling healthcare products, and cold-chain operators, and is often expected by pharmaceutical manufacturers when selecting distribution partners. Certification or attestation is carried out by the relevant accredited certification body or, in some jurisdictions, verified as part of drug distribution licensing. Gurur Consultancy helps assess your storage and distribution processes against GDP requirements, close documentation gaps, and prepare for that assessment. — 02 | KEY BENEFITS Why this matters for your business Demonstrated ability to maintain pharmaceutical product integrity through storage and transport Stronger eligibility to be selected as a distribution partner by pharmaceutical manufacturers A documented cold-chain and traceability system where temperature-sensitive products are involved Reduced risk of product degradation, recalls or regulatory action — 03 | WHO NEEDS THIS Who typ",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_24690ebe8edf",
+          "title": "GDP Certification | Good Distribution Practice",
+          "url": "https://www.eurotechworld.net/service/gdp-certification-good-distribution-practices/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:25:47.744991+00:00",
+          "excerpt": "GDP Certification | Good Distribution Practice Skip to main content Menu Home Services 01 System Certifications 21 02 Product Certifications 17 03 Training 16 04 Regulatory 5 05 Testing 8 06 Other Services 2 Popular CE Marking Certification AWS CWI Training All 69 services → Industries About Resources Contact Verify a Certificate Get a Quote System Certifications GDP Certification: Good Distribution Practices GDP certification demonstrates that pharmaceutical products are stored, handled and transported under controlled Good Distribution Practice requirements. Eurotech supports GDP certification covering quality systems, temperature control, warehousing, transportation, traceability and distribution processes. Accredited certificates Stage 1 + Stage 2 audit Valid 3 years Get a quote Service details Certificate validity 3 years Initial audit Stage 1 + Stage 2 Surveillance Years 1 and 2 Outcome Accredited certificate What happens after you enquire 1 We reply within one business day A specialist reads your enquiry and calls or emails you. 2 An itemised quote and timeline You see every line of the cost before you commit. 3 A clear plan from day one Who does what, and when, until the work is done. Get a quote for this service We reply within one business day. Full name * I am enquiring as * Individual Company Email * Phone * Code ▾ Select country code India (+91) Afghanistan (+93) Åland Islands (+358) Albania (+355) Algeria (+213) American Samoa (+1) Andorra (+376) Angola (+244) Anguilla (+1) Antigua & Barbuda (+1) Argentina (+54) Armenia (+374) Aruba (+297) Australia (+61) Austria (+43) Azerbaijan (+994) Bahamas (+1) Bahrain (+973) Bangladesh (+880) Barbados (+1) Belarus (+375) Belgium (+32) Belize (+501) Benin (+229) Bermuda (+1) Bhutan (+975) Bolivia (+591) Bosnia & Herze",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_feebc9a88ab5",
+          "title": "https://www.cargo.health/clinical-trial-specimen-transport-requirements-regulations/?utm_source=openai",
+          "url": "https://www.cargo.health/clinical-trial-specimen-transport-requirements-regulations/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:25:47.534794+00:00",
+          "excerpt": "Clinical Trial Specimen Transport: Requirements and Best Practices | carGO Health Skip to main content Blog Medical Delivery Clinical Trial Specimen Transport: Requirements, Regulations, and Best Practices Clinical Trial Specimen Transport: Requirements, Regulations, and Best Practices March 17, 2026 Updated April 2026 — reviewed and refreshed by carGO Health editorial team. Every clinical trial depends on the integrity of the biological specimens collected from study participants. When a blood sample, tissue biopsy, or pharmacokinetic draw leaves a clinical site and travels to a central laboratory, the conditions it experiences during transit directly determine whether the resulting data can support a regulatory submission. Clinical trial specimen transport is not a generic logistics task. It is a regulated, protocol-driven process governed by FDA expectations, ICH Good Clinical Practice guidelines, and international dangerous goods regulations. A single transport deviation, whether a temperature excursion, a chain of custody gap, or a documentation failure, can invalidate an entire batch of study data and trigger audit findings that jeopardize the trial itself. For sponsors, contract research organizations, and clinical sites operating across the Northeast, the logistics complexity multiplies with geography, specimen type diversity, and the volume of concurrent studies. A Phase III oncology trial collecting frozen tumor specimens requires fundamentally different transport infrastructure than a pharmacokinetic study shipping ambient blood draws. What both require is a medical courier built for clinical trials that understands protocol-specific handling requirements, maintains audit-ready documentation, and delivers the regulatory compliance that protects trial integrit",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        },
+        {
+          "source_id": "web_d0356d381283",
+          "title": "SB Cold Chain IoT Solution — Smart Monitoring, Indore",
+          "url": "https://www.sbcoldchainiot.com/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:25:48.955507+00:00",
+          "excerpt": "SB Cold Chain IoT Solution — Smart Monitoring, Indore Real-Time IoT Monitoring Smart Cold Chain IoT Solutions End-to-end temperature & humidity monitoring for pharmaceuticals, food logistics, warehouses, and cold storage — powered by cloud IoT technology. Explore Products Talk to an Expert 500+ Installations 99.9% Uptime 24/7 Alert System Cold Chain Monitor LIVE Cold Room A 2.4°C Normal Freezer Unit −18.1°C Normal Transit Van B 5.2°C Check Temp trend · last 6 hrs 12 Sensors Online 1 Alert Zone C Rising 5.2°C · 2 min ago All Devices Synced Just now Scroll to explore Who We Are Intelligent Monitoring for Critical Cold Chains Temperature Compliant WHO, CDSCO & GDP guidelines built in Cloud-Connected Instant data sync, anytime, anywhere Smart Alerts SMS, Email & App notifications Data Integrity Tamper-proof encrypted logs Built for Precision, Designed for Scale SB Cold Chain provides IoT-based temperature and humidity monitoring solutions for industries where product integrity depends on strict environmental control — including pharmaceuticals, food & beverage, cold storage, and healthcare logistics. Our devices connect seamlessly to the cloud, providing real-time dashboards, automated alerts, and regulatory-ready reports — all from a single platform. Pharma-grade compliance (WHO, CDSCO, GDP) Scalable from single units to enterprise fleets Easy installation, zero maintenance burden Dedicated customer support Talk to Us Our Products Complete IoT Hardware & Cloud Solutions From sensors to cloud loggers — every component you need for a compliant cold chain. Flagship Temp Monitoring System A complete end-to-end temperature monitoring solution for warehouses, cold rooms, and transport. Integrates sensors, a cloud connector, and dashboard for seamless visibility. Real-time cloud ",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        }
+      ]
+    },
+    "recipients": [
+      {
+        "vendor_id": "candidate_d1e1c94e57b9",
+        "name": "Akuratemp",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_676e081cb4f7",
+        "name": "ColdBox",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_4f14fb45901f",
+        "name": "Scorpion Express",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_62704dd3a06b",
+        "name": "Algor Supply Chain Solutions",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_1e511e950e24",
+        "name": "Coldman Logistics",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_393985422066",
+        "name": "Seemoto",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_4ccfdc88be46",
+        "name": "Taapmaan",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_c53d0af39d23",
+        "name": "Indicold",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_c7af0226d3d8",
+        "name": "GNH India Pharmaceuticals Limited",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_abcfcf6bffa3",
+        "name": "Pharmalogi",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_dc12980ec892",
+        "name": "CellCarta",
+        "email": "demo@suppliers.example.test"
+      },
+      {
+        "vendor_id": "candidate_01b71b2b2f9a",
+        "name": "Biocair",
+        "email": "demo@suppliers.example.test"
+      }
+    ]
+  },
+  "draft": {
+    "title": "Request for Proposals: Temperature-Controlled Clinical Trial Sample Logistics with Real-Time IoT Telemetry in India",
+    "sections": [
+      {
+        "title": "Introduction",
+        "text": "This Request for Proposals (RFP) invites qualified logistics providers to submit proposals for temperature-controlled clinical trial sample logistics services across hospital sites in India. The scope includes transportation of blood samples at 2–8 °C from Hospital A to Central Lab B, with a monthly volume of approximately 500 samples over a 12-month contract term. The service must include real-time IoT temperature telemetry with live temperature readings and excursion alerts, GDP certification compliance, and a commitment to replace samples within 24 hours in case of temperature excursions."
+      },
+      {
+        "title": "Scope of Services",
+        "text": "1. Collection, packaging, and transportation of blood samples maintaining strict temperature control at 2–8 °C.\n2. Transportation route: Hospital A to Central Lab B within India.\n3. Monthly volume: Approximately 500 samples.\n4. Contract duration: 12 months.\n5. Real-time IoT temperature telemetry with live monitoring, alerts for excursions, and encrypted data transmission.\n6. Immediate notification and replacement of samples within 24 hours in case of temperature excursions or other deviations.\n7. Comprehensive documentation and traceability of storage conditions, transportation logs, and temperature monitoring data for audit and regulatory compliance.\n8. Personnel involved must be trained on GDP requirements, handling procedures, and documentation practices."
+      },
+      {
+        "title": "Technical Specifications",
+        "text": "- Temperature control range: 2–8 °C throughout storage and transportation.\n- IoT telemetry system accuracy: ±0.5 °C or better.\n- Real-time alerts for temperature excursions.\n- Encrypted data transmission and compliance with GDP and GMP standards.\n- Use of calibrated sensors and continuous data logging.\n- Packaging and labeling compliant with International Air Transport Association (IATA) Dangerous Goods Regulations for biological substances (UN 3373 Category B or UN 2814 Category A) if applicable."
+      },
+      {
+        "title": "Compliance Requirements",
+        "text": "Suppliers must comply with the following mandatory requirements:\n- Maintain temperature control and monitoring during storage and transportation with calibrated sensors and continuous data logging.\n- Comply with Good Distribution Practice (GDP) standards for pharmaceutical product storage, handling, and transportation to ensure product integrity and traceability.\n- Adhere to International Air Transport Association (IATA) Dangerous Goods Regulations for packaging and labeling of biological substances during transport.\n- Ensure personnel involved in logistics are trained on GDP requirements, handling procedures, and documentation practices.\n- Maintain comprehensive documentation and traceability of storage conditions, transportation logs, and temperature monitoring data for audit and regulatory compliance.\n- Implement real-time IoT temperature telemetry solutions with accuracy of ±0.5°C or better, real-time alerts, encrypted data transmission, and compliance with GDP and GMP standards."
+      },
+      {
+        "title": "Proposal Submission Instructions",
+        "text": "Interested suppliers should submit proposals including:\n- Company profile and evidence of GDP certification.\n- Description of IoT temperature telemetry technology, including accuracy, alerting mechanisms, and data security.\n- Details of experience in temperature-controlled clinical trial sample logistics in India.\n- Compliance documentation and staff training programs.\n- Pricing structure including per sample or monthly rates, and costs for excursion replacements.\n- Service level agreements (SLAs) including response times for excursion replacements (<24 hours).\n- References from similar projects.\n\nProposals must be submitted electronically to the designated procurement contact by the specified deadline."
+      },
+      {
+        "title": "Evaluation Criteria",
+        "text": "Proposals will be evaluated based on:\n- Compliance with mandatory GDP and regulatory requirements.\n- Technical capability of IoT telemetry systems.\n- Proven experience in clinical trial sample logistics.\n- Pricing competitiveness and cost transparency.\n- Ability to meet service levels, including <24-hour excursion replacement.\n- Quality of documentation and audit readiness.\n- Supplier’s training and quality management systems."
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Maintain temperature control and monitoring during storage and transportation with calibrated sensors and continuous data logging.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to all logistics providers handling temperature-sensitive clinical trial samples.",
+        "source_ids": [
+          "web_ca906da664d1",
+          "web_24690ebe8edf"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Comply with Good Distribution Practice (GDP) standards for pharmaceutical product storage, handling, and transportation to ensure product integrity and traceability.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for suppliers providing clinical trial sample logistics services involving pharmaceuticals.",
+        "source_ids": [
+          "web_ca906da664d1",
+          "web_24690ebe8edf"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Adhere to International Air Transport Association (IATA) Dangerous Goods Regulations for packaging and labeling of biological substances (UN 3373 Category B or UN 2814 Category A) during transport.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to all air transport of clinical trial biological samples.",
+        "source_ids": [
+          "web_feebc9a88ab5"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Ensure personnel involved in logistics are trained on GDP requirements, handling procedures, and documentation practices.",
+        "jurisdiction": "India",
+        "applicability": "Applicable to all staff involved in clinical trial sample logistics.",
+        "source_ids": [
+          "web_ca906da664d1"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Maintain comprehensive documentation and traceability of storage conditions, transportation logs, and temperature monitoring data for audit and regulatory compliance.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all clinical trial sample logistics providers.",
+        "source_ids": [
+          "web_ca906da664d1"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Implement real-time IoT temperature telemetry solutions with accuracy of ±0.5°C or better, real-time alerts, encrypted data transmission, and compliance with GDP and GMP standards.",
+        "jurisdiction": "India",
+        "applicability": "Required for temperature monitoring in clinical trial logistics.",
+        "source_ids": [
+          "web_d0356d381283"
+        ],
+        "verification": "sourced_requirement"
+      }
+    ],
+    "unresolved_issues": [],
+    "compliance_research_complete": true,
+    "compliance_assessment": "All identified compliance requirements for temperature-controlled clinical trial sample logistics in India, including GDP certification, real-time IoT telemetry, personnel training, documentation, and regulatory packaging standards, have been researched and incorporated into this RFP."
+  },
+  "research": [
+    {
+      "query": "Recorded RFP compliance research",
+      "sources": [
+        {
+          "source_id": "web_feebc9a88ab5",
+          "url": "https://www.cargo.health/clinical-trial-specimen-transport-requirements-regulations/?utm_source=openai",
+          "title": "https://www.cargo.health/clinical-trial-specimen-transport-requirements-regulations/?utm_source=openai",
+          "excerpt": "Clinical Trial Specimen Transport: Requirements and Best Practices | carGO Health Skip to main content Blog Medical Delivery Clinical Trial Specimen Transport: Requirements, Regulations, and Best Practices Clinical Trial Specimen Transport: Requirements, Regulations, and Best Practices March 17, 2026 Updated April 2026 — reviewed and refreshed by carGO Health editorial team. Every clinical trial depends on the integrity of the biological specimens collected from study participants. When a blood sample, tissue biopsy, or pharmacokinetic draw leaves a clinical site and travels to a central laboratory, the conditions it experiences during transit directly determine whether the resulting data can support a regulatory submission. Clinical trial specimen transport is not a generic logistics task. It is a regulated, protocol-driven process governed by FDA expectations, ICH Good Clinical Practice guidelines, and international dangerous goods regulations. A single transport deviation, whether a temperature excursion, a chain of custody gap, or a documentation failure, can invalidate an entire batch of study data and trigger audit findings that jeopardize the trial itself. For sponsors, contract research organizations, and clinical sites operating across the Northeast, the logistics complexity multiplies with geography, specimen type diversity, and the volume of concurrent studies. A Phase III oncology trial collecting frozen tumor specimens requires fundamentally different transport infrastructure than a pharmacokinetic study shipping ambient blood draws. What both require is a medical courier built for clinical trials that understands protocol-specific handling requirements, maintains audit-ready documentation, and delivers the regulatory compliance that protects trial integrity from site to laboratory. 1. FDA and ICH GCP Requirements for Specimen Transport Clinical trial specimen transport operates under a regulatory framework that is substantially more demanding than standard diagnostic specimen logistics. The FDA’s guidance on specimen handling establishes clear expectations for how biological samples must be collected, stored, and transported to ensure data integrity. These expectations apply to all specimen types collected under an Investigational New Drug application, from routine safety labs to specialized biomarker assays. The FDA does not prescribe a single transport method, but it requires that sponsors demonstrate their specimen handling procedures maintain sample quality and produce reliable analytical results. The ICH E6(R2) Good Clinical Practice guidelines reinforce these requirements by mandating that all clinical trial processes, including specimen logistics, be documented, reproducible, and auditable. Section 4.9 requires investigators to maintain adequate records of the disposition of all trial-related materials, which includes biological specimens collected at the site. When an FDA inspector reviews a clinical site during a routine inspection or a for-cause audit, the transport documentation for every specimen shipment is part of the inspectable record. Gaps in that documentation are classified as observations that can escalate to warning letters if they suggest systemic failures in data integrity. Sponsors must also comply with NIH clinical research regulations when federally funded trials are involved, adding another layer of oversight to specimen management. The practical implication is that every clinical trial specimen transport event must generate a documented record that proves the specimen was handled according to the study protocol, maintained within specified conditions, and delivered with an unbroken chain of custody. Regulatory Requirements Include: FDA expectation that transport procedures maintain specimen quality sufficient for reliable analytical results ICH GCP documentation requirements for the disposition and handling of all trial-related biological materials Audit-ready transport records that can withstand FDA inspection at both clinical sites and central laboratories Protocol-specific handling instructions that reflect the stability requirements of each specimen type Documented corrective actions for any transport deviations, including root cause analysis and preventive measures 2. Chain of Custody for Regulatory Submissions In clinical trials, chain of custody is not just a quality measure. It is a regulatory requirement that directly affects whether analytical data can be included in a New Drug Application or Biologics License Application. The FDA expects sponsors to demonstrate that every specimen used to generate pivotal efficacy or safety data was handled under controlled, documented conditions from collection through analysis. A chain of custody courier service designed for clinical trials must provide documentation that meets this evidentiary standard, not merely confirm that a package was picked up and delivered. The chain of custody record for a clinical trial specimen must capture the identity of every individual who handled the specimen, the exact time of each transfer, the condition of the specimen at each handoff, and the environmental conditions maintained throughout transit. This level of documentation is what separates clinical-grade chain of custody from standard courier tracking. When an FDA auditor reviews the data package for a pivotal biomarker analysis, they trace the specimen journey backward from the analytical result to the collection event. Any undocumented gap in that journey creates a data integrity question that the sponsor must resolve. carGO Health’s digital chain of custody platform generates the audit-ready documentation that clinical trial logistics require. With electronic signatures at every handoff, timestamped condition assessments, and real-time delivery tracking that records the complete transport journey, every specimen shipment produces a defensible regulatory record. Across 200,000+ completed orders, this documen",
+          "retrieved_at": "2026-11-30T01:27:31.700327+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.cargo.health/clinical-trial-specimen-transport-requirements-regulations/?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page"
+        },
+        {
+          "source_id": "web_ca906da664d1",
+          "url": "https://www.gurur.in/services/gdp-certification?utm_source=openai",
+          "title": "https://www.gurur.in/services/gdp-certification?utm_source=openai",
+          "excerpt": "GDP — Business Quality Standards Certification | Gurur Consultancy | Gurur Consultancy Services LLP — CERT-17 | Business Quality Standards Certification GDP GDP support for the storage and distribution links in your supply chain, not just the factory floor. We help assess your warehousing, transport and distribution processes against Good Distribution Practice requirements and prepare you for certification or audit. Enquire Now View Business Quality Standards Certification — 01 | OVERVIEW What is GDP ? Good Distribution Practice (GDP) covers the quality standards required for the proper storage, transportation and distribution of pharmaceutical and healthcare products, ensuring product integrity — including temperature control and traceability — is maintained from manufacturer to end user. It's particularly relevant to pharmaceutical distributors, third-party logistics providers handling healthcare products, and cold-chain operators, and is often expected by pharmaceutical manufacturers when selecting distribution partners. Certification or attestation is carried out by the relevant accredited certification body or, in some jurisdictions, verified as part of drug distribution licensing. Gurur Consultancy helps assess your storage and distribution processes against GDP requirements, close documentation gaps, and prepare for that assessment. — 02 | KEY BENEFITS Why this matters for your business Demonstrated ability to maintain pharmaceutical product integrity through storage and transport Stronger eligibility to be selected as a distribution partner by pharmaceutical manufacturers A documented cold-chain and traceability system where temperature-sensitive products are involved Reduced risk of product degradation, recalls or regulatory action — 03 | WHO NEEDS THIS Who typically needs GDP ? Applicability varies by business — here’s who this usually applies to. Pharmaceutical and healthcare product distributors Third-party logistics and warehousing providers handling pharmaceutical or healthcare goods Cold-chain transport operators serving the pharmaceutical sector — 04 | ELIGIBILITY & CONSIDERATIONS Eligibility & requirements Applicable to businesses involved in the storage, transport or distribution of pharmaceutical or healthcare products Existing drug distribution licensing (where applicable in your jurisdiction) is generally a prerequisite we help you confirm — 05 | DOCUMENTS Documents & information Commonly required documents may include: Warehouse and storage facility details, including temperature-control infrastructure Transport and fleet documentation relevant to product handling Existing distribution licences or approvals Current standard operating procedures for storage and dispatch, if any — 06 | PROCESS How we take this forward 01 Facility & Process Review We assess your storage, handling and transport processes against GDP requirements. 02 Gap Identification Temperature-control, traceability and documentation gaps are identified. 03 Documentation We help build the SOPs, temperature-monitoring records and traceability logs GDP expects. 04 Implementation Updated procedures are applied across storage and distribution operations. 05 Certification/Assessment Audit The relevant certification body or regulatory authority audits the facility and processes. 06 Certification Issued GDP certification/attestation is issued, subject to periodic renewal or surveillance. — 07 | WHY GURUR Our approach to GDP End-to-End Support One partner from idea to registration to tender win. Practical Guidance Plain-language advice from people who have filed thousands of cases. Documentation Support Right documents, right format, right the first time. Compliance-Focused Approach We don't just register — we keep you compliant. Government Procurement Expertise We know GeM, CPP and tender portals inside-out. Long-Term Business Support We grow with you — from proprietorship to private limited. — 08 | FAQS Frequently asked questions What is GDP (Good Distribution Practice)? Who typically needs GDP certification? Is GDP the same as GMP? Does Gurur Consultancy issue GDP certification? What documents are required? — 09 | RELATED SERVICES You may also need CERT-08B GMP View CERT-13 WHO-GMP View CERT-10 ISO 13485 View — NEED HELP? Need Help With GDP? Tell us about your storage and distribution setup, and we'll outline the GDP readiness steps. Enquire Now Explore Services Chat with us on WhatsApp",
+          "retrieved_at": "2026-11-30T01:27:31.357446+00:00",
+          "published_at": null,
+          "resolved_url": "https://www.gurur.in/services/gdp-certification?utm_source=openai",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page"
+        },
+        {
+          "source_id": "web_24690ebe8edf",
+          "url": "https://www.eurotechworld.net/service/gdp-certification-good-distribution-practices/?utm_source=openai",
+          "title": "https://www.eurotechworld.net/service/gdp-certification-good-distribution-practices/?utm_source=openai",
+          "excerpt": "",
+          "retrieved_at": "2026-11-30T01:27:31.357446+00:00",
+          "published_at": null,
+          "retrieval_status": "citation_only",
+          "excerpt_origin": "none"
+        },
+        {
+          "source_id": "web_d0356d381283",
+          "title": "SB Cold Chain IoT Solution — Smart Monitoring, Indore",
+          "url": "https://www.sbcoldchainiot.com/?utm_source=openai",
+          "retrieved_at": "2026-11-30T01:25:48.955507+00:00",
+          "excerpt": "SB Cold Chain IoT Solution — Smart Monitoring, Indore Real-Time IoT Monitoring Smart Cold Chain IoT Solutions End-to-end temperature & humidity monitoring for pharmaceuticals, food logistics, warehouses, and cold storage — powered by cloud IoT technology. Explore Products Talk to an Expert 500+ Installations 99.9% Uptime 24/7 Alert System Cold Chain Monitor LIVE Cold Room A 2.4°C Normal Freezer Unit −18.1°C Normal Transit Van B 5.2°C Check Temp trend · last 6 hrs 12 Sensors Online 1 Alert Zone C Rising 5.2°C · 2 min ago All Devices Synced Just now Scroll to explore Who We Are Intelligent Monitoring for Critical Cold Chains Temperature Compliant WHO, CDSCO & GDP guidelines built in Cloud-Connected Instant data sync, anytime, anywhere Smart Alerts SMS, Email & App notifications Data Integrity Tamper-proof encrypted logs Built for Precision, Designed for Scale SB Cold Chain provides IoT-based temperature and humidity monitoring solutions for industries where product integrity depends on strict environmental control — including pharmaceuticals, food & beverage, cold storage, and healthcare logistics. Our devices connect seamlessly to the cloud, providing real-time dashboards, automated alerts, and regulatory-ready reports — all from a single platform. Pharma-grade compliance (WHO, CDSCO, GDP) Scalable from single units to enterprise fleets Easy installation, zero maintenance burden Dedicated customer support Talk to Us Our Products Complete IoT Hardware & Cloud Solutions From sensors to cloud loggers — every component you need for a compliant cold chain. Flagship Temp Monitoring System A complete end-to-end temperature monitoring solution for warehouses, cold rooms, and transport. Integrates sensors, a cloud connector, and dashboard for seamless visibility. Real-time cloud ",
+          "retrieval_status": "retrieved_excerpt",
+          "excerpt_origin": "source_page",
+          "excerpt_truncated": true
+        }
+      ]
+    }
+  ],
+  "reported_blocker": "Please resolve these details before the RFP can be approved: Maintain temperature control and monitoring during storage and transportation with calibrated sensors and continuous data logging.; Comply with Good Distribution Practice (GDP) standards for pharmaceutical product storage, handling, and transportation to ensure product integrity and traceability.; Maintain temperature control and monitoring during storage and transportation with calibrated sensors and continuous data logging.; Comply with Good Distribution Practice (GDP) standards for pharmaceutical product storage, handling, and transportation to ensure product integrity and traceability."
+}

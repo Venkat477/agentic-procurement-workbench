@@ -1,0 +1,183 @@
+# Agentic Procurement Workbench
+
+**A proof of concept for procurement workflows combining LLM planning, registered capabilities, deterministic evidence checks, and human approval.**
+
+A buyer describes an outcome in chat. The application proposes a dependency graph, asks the buyer to approve it, executes permitted steps, and revisits the plan when information or evidence is missing. Source evidence, exceptions, approvals and the final outcome remain reviewable.
+
+**This is a local demonstration, not a production procurement platform.** Supplier outreach is simulated. No supplier email, purchase order, payment, award or contract execution occurs. The local server has no sign-in or production tenant isolation. Use synthetic or non-sensitive requests.
+
+## Start here
+
+| Reader | Suggested reading |
+|---|---|
+| Manager / product reviewer | This README → [capabilities and gaps](docs/CAPABILITIES.md) → [current review and validation status](docs/PROJECT_REVIEW.md) |
+| Person running a demo | [Setup and configuration](docs/SETUP.md) → [usage and recovery](docs/USAGE.md) |
+| Engineer / architect | [Architecture and diagrams](docs/ARCHITECTURE.md) → [implementation flow](docs/IMPLEMENTATION_FLOW.md) → [repository map](docs/REPOSITORY_MAP.md) |
+| Requirements / security reviewer | [Functional and non-functional requirements](docs/POC_SPEC.md) → [security](SECURITY.md) → [acceptance coverage](docs/E2E_ACCEPTANCE_SPEC.md) |
+| Contributor / repository owner | [Contribution workflow](CONTRIBUTING.md) → [GitHub handoff](docs/GITHUB_HANDOFF.md) |
+
+## Supported journeys
+
+The planner selects registered capabilities. These are supported journeys, not hard-coded graph sequences.
+
+| Path | Inputs and behavior | Meaning of the outcome |
+|---|---|---|
+| **Sample laptop sourcing** | Confirm synthetic SOP requirements; discover sample suppliers; extract seeded JSON/CSV/text quotes in parallel; calculate eligibility, cost and ranking; review a shortlist and RFP | Comparison against controlled fixtures, followed by simulated distribution. No real supplier availability or qualification is established. |
+| **Public research to RFP** | Research requirements, confirm scope, discover invitation candidates, review compliance applicability, prepare an RFP, approve exact recipients | A proposal request to unqualified candidates. It does not compare actual bids, verify certificates or qualify suppliers. |
+
+The generic path has a versioned clinical sample logistics intake profile. Other categories use model-derived questions. Clinical examples are not protocol recommendations or evidence that handling conditions are safe. Local historical spend and structured buyer-supplied quote intake are also available within their declared scopes.
+
+There are **17 registered capabilities, including three planner-disabled prototypes** for SQL analysis, memory compaction and offline ingestion. Their presence is not proof of connected functionality. [Capabilities](docs/CAPABILITIES.md) lists every entry, its dependencies and limits.
+
+## What makes it agentic
+
+- **Goal-driven planning:** the LLM defines an outcome and observable criteria, then selects permitted catalog agents.
+- **Typed contracts:** schemas, versions, grants and approval metadata constrain selection and execution. Invented agents and invalid references are rejected.
+- **Dependency-aware execution:** independent work can run concurrently; fan-out creates one task per input; joins wait for complete current-generation results.
+- **Human decisions:** plans and changed plans require approval. Registered gates confirm requirements, recipients, shortlists and final RFPs.
+- **Outcome review:** each execution wave can lead to continuation, clarification, input revision, replanning or stopping. Repeated replanning reaches a continue/stop checkpoint.
+- **Evidence-backed completion:** a model's completion claim cannot substitute for approvals, current outputs or per-recipient distribution receipts.
+- **Persistent context:** SQLite checkpoints support resume; history exposes model/tool activity, timing, available usage and failures. Bounded conversation memory is not long-term user memory.
+
+```mermaid
+flowchart LR
+    Request[Buyer request] --> Plan[LLM proposes permitted graph]
+    Plan --> Validate[Validate contracts and bindings]
+    Validate --> Review{Buyer approves plan?}
+    Review -->|Yes| Work[Execute ready work]
+    Review -->|No| Stop[Stop without execution]
+    Work --> Gate[Required input or result approval]
+    Gate --> Assess[Review outcome and evidence]
+    Assess -->|Approved work remains| Work
+    Assess -->|Missing fact| Clarify[Ask buyer or revise input]
+    Clarify --> Plan
+    Assess -->|Different work needed| Plan
+    Assess -->|Endpoint evidenced| Finish[Report outcome]
+```
+
+The LLM selects and interprets. Application code owns arithmetic, validation, scheduling, provenance checks and approval enforcement. Buyers own business inputs and approval decisions. Legal/source interpretation remains imperfect model-assisted research and needs review.
+
+## Quick start
+
+Use a source checkout with **Python 3.11+**; Python 3.13 is the locally exercised environment. Node.js is needed for JavaScript/DOM checks, not to serve the application; CI specifies Node 24.
+
+```sh
+cd agentic-procurement-workbench
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+export OPENAI_API_KEY="your-key"
+make run
+```
+
+Open **http://127.0.0.1:8000**, review **Model settings**, and test the connection. The configurable default workflow model is `gpt-4.1-mini`. Interactive planning requires a compatible structured-output model and reachable service, including for the sample laptop journey.
+
+The application **does not automatically load `.env` files**. [.env.example](.env.example) documents settings without credentials. Saved model settings override shell defaults after initialization. [Setup](docs/SETUP.md) covers providers, search, state paths and troubleshooting.
+
+Try:
+
+> Source 500 developer laptops for Hyderabad and Bangalore with at least 32 GB RAM, 1 TB SSD, an 8-core CPU, Linux, delivery within 30 days and a three-year warranty.
+
+Approve the plan, complete requirements, review the shortlist, then approve the final RFP and exact recipients. Success means **simulated** distribution. No-match results are valid: explain exclusions and preserve constraints rather than invent a winner.
+
+A generic example is:
+
+> Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement.
+
+The buyer must supply actual study-approved sample types, temperature, routes, volume and duration. Research can remain blocked when applicability cannot be established. [Usage](docs/USAGE.md) covers the full journey and recovery.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    UI[Vanilla browser UI] <-->|JSON and SSE| HTTP[Local Python HTTP server]
+    HTTP --> Supervisor[Application supervisor]
+    Supervisor --> Graph[LangGraph workflow engine]
+    Graph <-->|Catalog and versioned calls| Hub[Local Hub or remote adapter]
+    Graph <-->|Structured planning and review| LLM[Configured model provider]
+    Hub --> Local[Sample agents and deterministic tools]
+    Hub --> Research[Requirements / supplier / RFP research]
+    Research --> Search[OpenAI or Tavily and bounded page retrieval]
+    Local --> Fixtures[Synthetic quotes / history / spend]
+    Local --> Simulation[Approved simulated distribution]
+    Graph <--> Checkpoints[(Checkpoints and settings)]
+    HTTP --> Traces[(Local traces and history)]
+```
+
+One async event loop serves the threaded HTTP transport. The graph is domain-independent; procurement rules live in capabilities and helpers. The local Hub binds fixed tools to agents. A remote Hub transport exists, but no remote server or live remote acceptance proof is included. [Architecture](docs/ARCHITECTURE.md) details ownership, trust boundaries and resume behavior.
+
+## What is possible, partial and unavailable
+
+| Area | Current boundary |
+|---|---|
+| SOP / MSA | Local sample snippets and rules; no enterprise document retrieval service. |
+| Quotes | Seeded JSON/CSV/labelled text and registered structured quotes; no general upload, PDF/OCR or spreadsheet ingestion. |
+| Evaluation | Deterministic laptop checks, disclosed weights, FX/tax assumptions, history and TCO; no universal bid scoring. |
+| Public research | Real adapters exist; external availability and source quality vary. Summaries and URLs alone are not source evidence. |
+| Compliance | Source-ID/quote provenance and unresolved-gap guards; no deterministic legal entailment, exhaustive coverage or certificate verification. |
+| Discovery | Candidates and scope evidence; no confirmed capacity, inventory or lead-time guarantee. |
+| Distribution | Local simulation to approved recipients; no email, portal, purchase order or ERP write. |
+| Memory | Bounded conversation context and receipt-backed results; no authenticated cross-user preference store. |
+| Security | Contract/grant and public-fetch controls; no authentication, production RBAC, encrypted store, comprehensive redaction or tenant isolation. |
+| Operations | Single-process server and SQLite; no HA, distributed resume lock, production action-idempotency guarantee, load benchmark or availability SLA. |
+| Observability | Local events, available usage and optional cost estimates; no Langfuse/OpenTelemetry integration or guaranteed cost accounting. |
+
+**Unresolved acceptance:** fresh live-model research success, current legal applicability, real-browser layout/recovery, external Hub integration and crash/restart behavior remain separate from deterministic tests. Earlier traces include real failures; sanitized cases and [historical investigations](docs/history/TRACE_INVESTIGATIONS.md) are retained. The [current review](docs/PROJECT_REVIEW.md) states what ran and what did not.
+
+## Requirements and assumptions
+
+The [product specification](docs/POC_SPEC.md) separates functional requirements, non-functional requirements, assumptions, implemented safeguards and production gaps. Core assumptions:
+
+1. A trusted person runs a **single local process** with non-sensitive data.
+2. The model supports structured contracts; a provider label does not prove compatibility.
+3. Research needs credentials, network access and usable public text. API usage can incur charges; no application spending cap exists.
+4. Buyers confirm missing facts. Websites cannot establish private site ownership or a complete organization inventory.
+5. Procurement datasets are synthetic. Recorded public statements are unverified evidence, not fixture truth.
+6. PoC approval is not authenticated corporate authorization, legal advice, qualification or a signature.
+
+`.data/` can contain requests, prompts/responses, source text and supplier information. Configured providers receive relevant request/context data. Keep databases, secrets and environments out of Git; [security](SECURITY.md) explains actual flows and missing controls.
+
+## Verification and development
+
+```sh
+make check
+```
+
+This runs deterministic Python regressions, fixture consistency, generated bundle parity, source JavaScript syntax and repository link/known-secret checks. It needs no live model credentials. Optional DOM interactions:
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund
+make test-ui
+```
+
+Happy DOM is development-only. DOM checks do not prove browser layout or live services. The [GitHub workflow](.github/workflows/check.yml) runs checks without API secrets; its presence is not evidence of a successful GitHub run. Dependencies have version bounds, but no complete committed transitive lockfile or reproducible deployment image exists yet.
+
+Edit UI sources and `web/shell.html`, then run `make build-web`. The generated `web/index.html` is intentionally committed so the app can serve it immediately.
+
+## Repository layout
+
+```text
+src/procurement_poc/
+  workflow/             Planning, bindings, scheduling, approvals and recovery
+  catalog/              Registered contracts and tool grants
+  agents/               Sample capabilities and disabled prototypes
+  procurement_research/ Shared research, intake, suppliers and final RFP
+  server/               HTTP/SSE routes and async loop ownership
+  tools/                Deterministic adapters and restricted facades
+  supervisor.py         Application boundary
+  webapp.py             Compatible server entry point
+  other domain modules  Evidence, qualification, documents and persistence
+web/                    UI modules, stylesheet, template and generated bundle
+data/                   Synthetic runtime and enterprise-evaluation fixtures
+tests/                  Regressions, trace cases, shared support and DOM checks
+scripts/                Build, validation and clean review export
+docs/                   Scope, setup, architecture, acceptance and evidence
+skills/                 Required product and implementation review instructions
+```
+
+The import name `procurement_poc` remains for compatibility; the distribution/repository name is `agentic-procurement-workbench`. [Repository map](docs/REPOSITORY_MAP.md) explains retained files and cleanup.
+
+## Sharing and license
+
+`make review-export` creates a named directory and ZIP under ignored `artifacts/`. An explicit inventory excludes databases, environments, Git history, credentials and caches; known token signatures and symlinks stop export. This is a guard, not a complete sensitive-data or licensing audit. See [GitHub handoff](docs/GITHUB_HANDOFF.md).
+
+No project license has been selected. Keep the initial manager-review repository private; the owner should decide licensing and review source/fixture redistribution before public release. Sharing code does not imply production readiness or complete acceptance.

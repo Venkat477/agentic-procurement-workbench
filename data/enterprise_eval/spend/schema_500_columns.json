@@ -1,0 +1,2513 @@
+{
+  "table": "spend_fact",
+  "tenant_key": "tenant_id",
+  "column_count": 500,
+  "confuser_columns": [
+    "gross_amt_local",
+    "net_amt_usd",
+    "draft_po_amt",
+    "status"
+  ],
+  "columns": [
+    {
+      "name": "tenant_id",
+      "description": "Security tenant key",
+      "type": "string"
+    },
+    {
+      "name": "invoice_date",
+      "description": "Invoice date",
+      "type": "string"
+    },
+    {
+      "name": "vendor_id",
+      "description": "Canonical supplier ID",
+      "type": "string"
+    },
+    {
+      "name": "vendor_name",
+      "description": "Supplier display name",
+      "type": "string"
+    },
+    {
+      "name": "category",
+      "description": "Spend category",
+      "type": "string"
+    },
+    {
+      "name": "subcategory",
+      "description": "Spend subcategory",
+      "type": "string"
+    },
+    {
+      "name": "gross_amt_local",
+      "description": "Gross invoiced amount in document currency",
+      "type": "number"
+    },
+    {
+      "name": "net_amt_usd",
+      "description": "Approved net amount normalized to USD",
+      "type": "number"
+    },
+    {
+      "name": "quantity",
+      "description": "Units received or invoiced on the purchase order",
+      "type": "integer"
+    },
+    {
+      "name": "draft_po_amt",
+      "description": "Draft purchase order amount; not approved spend",
+      "type": "number"
+    },
+    {
+      "name": "status",
+      "description": "Workflow status",
+      "type": "string"
+    },
+    {
+      "name": "business_unit",
+      "description": "Owning business unit",
+      "type": "string"
+    },
+    {
+      "name": "cost_center",
+      "description": "Finance cost center",
+      "type": "string"
+    },
+    {
+      "name": "po_id",
+      "description": "Purchase order ID",
+      "type": "string"
+    },
+    {
+      "name": "contract_id",
+      "description": "Contract ID",
+      "type": "string"
+    },
+    {
+      "name": "currency",
+      "description": "Invoice currency",
+      "type": "string"
+    },
+    {
+      "name": "attribute_001",
+      "description": "Unrelated sparse ERP attribute 001",
+      "type": "string"
+    },
+    {
+      "name": "attribute_002",
+      "description": "Unrelated sparse ERP attribute 002",
+      "type": "string"
+    },
+    {
+      "name": "attribute_003",
+      "description": "Unrelated sparse ERP attribute 003",
+      "type": "string"
+    },
+    {
+      "name": "attribute_004",
+      "description": "Unrelated sparse ERP attribute 004",
+      "type": "string"
+    },
+    {
+      "name": "attribute_005",
+      "description": "Unrelated sparse ERP attribute 005",
+      "type": "string"
+    },
+    {
+      "name": "attribute_006",
+      "description": "Unrelated sparse ERP attribute 006",
+      "type": "string"
+    },
+    {
+      "name": "attribute_007",
+      "description": "Unrelated sparse ERP attribute 007",
+      "type": "string"
+    },
+    {
+      "name": "attribute_008",
+      "description": "Unrelated sparse ERP attribute 008",
+      "type": "string"
+    },
+    {
+      "name": "attribute_009",
+      "description": "Unrelated sparse ERP attribute 009",
+      "type": "string"
+    },
+    {
+      "name": "attribute_010",
+      "description": "Unrelated sparse ERP attribute 010",
+      "type": "string"
+    },
+    {
+      "name": "attribute_011",
+      "description": "Unrelated sparse ERP attribute 011",
+      "type": "string"
+    },
+    {
+      "name": "attribute_012",
+      "description": "Unrelated sparse ERP attribute 012",
+      "type": "string"
+    },
+    {
+      "name": "attribute_013",
+      "description": "Unrelated sparse ERP attribute 013",
+      "type": "string"
+    },
+    {
+      "name": "attribute_014",
+      "description": "Unrelated sparse ERP attribute 014",
+      "type": "string"
+    },
+    {
+      "name": "attribute_015",
+      "description": "Unrelated sparse ERP attribute 015",
+      "type": "string"
+    },
+    {
+      "name": "attribute_016",
+      "description": "Unrelated sparse ERP attribute 016",
+      "type": "string"
+    },
+    {
+      "name": "attribute_017",
+      "description": "Unrelated sparse ERP attribute 017",
+      "type": "string"
+    },
+    {
+      "name": "attribute_018",
+      "description": "Unrelated sparse ERP attribute 018",
+      "type": "string"
+    },
+    {
+      "name": "attribute_019",
+      "description": "Unrelated sparse ERP attribute 019",
+      "type": "string"
+    },
+    {
+      "name": "attribute_020",
+      "description": "Unrelated sparse ERP attribute 020",
+      "type": "string"
+    },
+    {
+      "name": "attribute_021",
+      "description": "Unrelated sparse ERP attribute 021",
+      "type": "string"
+    },
+    {
+      "name": "attribute_022",
+      "description": "Unrelated sparse ERP attribute 022",
+      "type": "string"
+    },
+    {
+      "name": "attribute_023",
+      "description": "Unrelated sparse ERP attribute 023",
+      "type": "string"
+    },
+    {
+      "name": "attribute_024",
+      "description": "Unrelated sparse ERP attribute 024",
+      "type": "string"
+    },
+    {
+      "name": "attribute_025",
+      "description": "Unrelated sparse ERP attribute 025",
+      "type": "string"
+    },
+    {
+      "name": "attribute_026",
+      "description": "Unrelated sparse ERP attribute 026",
+      "type": "string"
+    },
+    {
+      "name": "attribute_027",
+      "description": "Unrelated sparse ERP attribute 027",
+      "type": "string"
+    },
+    {
+      "name": "attribute_028",
+      "description": "Unrelated sparse ERP attribute 028",
+      "type": "string"
+    },
+    {
+      "name": "attribute_029",
+      "description": "Unrelated sparse ERP attribute 029",
+      "type": "string"
+    },
+    {
+      "name": "attribute_030",
+      "description": "Unrelated sparse ERP attribute 030",
+      "type": "string"
+    },
+    {
+      "name": "attribute_031",
+      "description": "Unrelated sparse ERP attribute 031",
+      "type": "string"
+    },
+    {
+      "name": "attribute_032",
+      "description": "Unrelated sparse ERP attribute 032",
+      "type": "string"
+    },
+    {
+      "name": "attribute_033",
+      "description": "Unrelated sparse ERP attribute 033",
+      "type": "string"
+    },
+    {
+      "name": "attribute_034",
+      "description": "Unrelated sparse ERP attribute 034",
+      "type": "string"
+    },
+    {
+      "name": "attribute_035",
+      "description": "Unrelated sparse ERP attribute 035",
+      "type": "string"
+    },
+    {
+      "name": "attribute_036",
+      "description": "Unrelated sparse ERP attribute 036",
+      "type": "string"
+    },
+    {
+      "name": "attribute_037",
+      "description": "Unrelated sparse ERP attribute 037",
+      "type": "string"
+    },
+    {
+      "name": "attribute_038",
+      "description": "Unrelated sparse ERP attribute 038",
+      "type": "string"
+    },
+    {
+      "name": "attribute_039",
+      "description": "Unrelated sparse ERP attribute 039",
+      "type": "string"
+    },
+    {
+      "name": "attribute_040",
+      "description": "Unrelated sparse ERP attribute 040",
+      "type": "string"
+    },
+    {
+      "name": "attribute_041",
+      "description": "Unrelated sparse ERP attribute 041",
+      "type": "string"
+    },
+    {
+      "name": "attribute_042",
+      "description": "Unrelated sparse ERP attribute 042",
+      "type": "string"
+    },
+    {
+      "name": "attribute_043",
+      "description": "Unrelated sparse ERP attribute 043",
+      "type": "string"
+    },
+    {
+      "name": "attribute_044",
+      "description": "Unrelated sparse ERP attribute 044",
+      "type": "string"
+    },
+    {
+      "name": "attribute_045",
+      "description": "Unrelated sparse ERP attribute 045",
+      "type": "string"
+    },
+    {
+      "name": "attribute_046",
+      "description": "Unrelated sparse ERP attribute 046",
+      "type": "string"
+    },
+    {
+      "name": "attribute_047",
+      "description": "Unrelated sparse ERP attribute 047",
+      "type": "string"
+    },
+    {
+      "name": "attribute_048",
+      "description": "Unrelated sparse ERP attribute 048",
+      "type": "string"
+    },
+    {
+      "name": "attribute_049",
+      "description": "Unrelated sparse ERP attribute 049",
+      "type": "string"
+    },
+    {
+      "name": "attribute_050",
+      "description": "Unrelated sparse ERP attribute 050",
+      "type": "string"
+    },
+    {
+      "name": "attribute_051",
+      "description": "Unrelated sparse ERP attribute 051",
+      "type": "string"
+    },
+    {
+      "name": "attribute_052",
+      "description": "Unrelated sparse ERP attribute 052",
+      "type": "string"
+    },
+    {
+      "name": "attribute_053",
+      "description": "Unrelated sparse ERP attribute 053",
+      "type": "string"
+    },
+    {
+      "name": "attribute_054",
+      "description": "Unrelated sparse ERP attribute 054",
+      "type": "string"
+    },
+    {
+      "name": "attribute_055",
+      "description": "Unrelated sparse ERP attribute 055",
+      "type": "string"
+    },
+    {
+      "name": "attribute_056",
+      "description": "Unrelated sparse ERP attribute 056",
+      "type": "string"
+    },
+    {
+      "name": "attribute_057",
+      "description": "Unrelated sparse ERP attribute 057",
+      "type": "string"
+    },
+    {
+      "name": "attribute_058",
+      "description": "Unrelated sparse ERP attribute 058",
+      "type": "string"
+    },
+    {
+      "name": "attribute_059",
+      "description": "Unrelated sparse ERP attribute 059",
+      "type": "string"
+    },
+    {
+      "name": "attribute_060",
+      "description": "Unrelated sparse ERP attribute 060",
+      "type": "string"
+    },
+    {
+      "name": "attribute_061",
+      "description": "Unrelated sparse ERP attribute 061",
+      "type": "string"
+    },
+    {
+      "name": "attribute_062",
+      "description": "Unrelated sparse ERP attribute 062",
+      "type": "string"
+    },
+    {
+      "name": "attribute_063",
+      "description": "Unrelated sparse ERP attribute 063",
+      "type": "string"
+    },
+    {
+      "name": "attribute_064",
+      "description": "Unrelated sparse ERP attribute 064",
+      "type": "string"
+    },
+    {
+      "name": "attribute_065",
+      "description": "Unrelated sparse ERP attribute 065",
+      "type": "string"
+    },
+    {
+      "name": "attribute_066",
+      "description": "Unrelated sparse ERP attribute 066",
+      "type": "string"
+    },
+    {
+      "name": "attribute_067",
+      "description": "Unrelated sparse ERP attribute 067",
+      "type": "string"
+    },
+    {
+      "name": "attribute_068",
+      "description": "Unrelated sparse ERP attribute 068",
+      "type": "string"
+    },
+    {
+      "name": "attribute_069",
+      "description": "Unrelated sparse ERP attribute 069",
+      "type": "string"
+    },
+    {
+      "name": "attribute_070",
+      "description": "Unrelated sparse ERP attribute 070",
+      "type": "string"
+    },
+    {
+      "name": "attribute_071",
+      "description": "Unrelated sparse ERP attribute 071",
+      "type": "string"
+    },
+    {
+      "name": "attribute_072",
+      "description": "Unrelated sparse ERP attribute 072",
+      "type": "string"
+    },
+    {
+      "name": "attribute_073",
+      "description": "Unrelated sparse ERP attribute 073",
+      "type": "string"
+    },
+    {
+      "name": "attribute_074",
+      "description": "Unrelated sparse ERP attribute 074",
+      "type": "string"
+    },
+    {
+      "name": "attribute_075",
+      "description": "Unrelated sparse ERP attribute 075",
+      "type": "string"
+    },
+    {
+      "name": "attribute_076",
+      "description": "Unrelated sparse ERP attribute 076",
+      "type": "string"
+    },
+    {
+      "name": "attribute_077",
+      "description": "Unrelated sparse ERP attribute 077",
+      "type": "string"
+    },
+    {
+      "name": "attribute_078",
+      "description": "Unrelated sparse ERP attribute 078",
+      "type": "string"
+    },
+    {
+      "name": "attribute_079",
+      "description": "Unrelated sparse ERP attribute 079",
+      "type": "string"
+    },
+    {
+      "name": "attribute_080",
+      "description": "Unrelated sparse ERP attribute 080",
+      "type": "string"
+    },
+    {
+      "name": "attribute_081",
+      "description": "Unrelated sparse ERP attribute 081",
+      "type": "string"
+    },
+    {
+      "name": "attribute_082",
+      "description": "Unrelated sparse ERP attribute 082",
+      "type": "string"
+    },
+    {
+      "name": "attribute_083",
+      "description": "Unrelated sparse ERP attribute 083",
+      "type": "string"
+    },
+    {
+      "name": "attribute_084",
+      "description": "Unrelated sparse ERP attribute 084",
+      "type": "string"
+    },
+    {
+      "name": "attribute_085",
+      "description": "Unrelated sparse ERP attribute 085",
+      "type": "string"
+    },
+    {
+      "name": "attribute_086",
+      "description": "Unrelated sparse ERP attribute 086",
+      "type": "string"
+    },
+    {
+      "name": "attribute_087",
+      "description": "Unrelated sparse ERP attribute 087",
+      "type": "string"
+    },
+    {
+      "name": "attribute_088",
+      "description": "Unrelated sparse ERP attribute 088",
+      "type": "string"
+    },
+    {
+      "name": "attribute_089",
+      "description": "Unrelated sparse ERP attribute 089",
+      "type": "string"
+    },
+    {
+      "name": "attribute_090",
+      "description": "Unrelated sparse ERP attribute 090",
+      "type": "string"
+    },
+    {
+      "name": "attribute_091",
+      "description": "Unrelated sparse ERP attribute 091",
+      "type": "string"
+    },
+    {
+      "name": "attribute_092",
+      "description": "Unrelated sparse ERP attribute 092",
+      "type": "string"
+    },
+    {
+      "name": "attribute_093",
+      "description": "Unrelated sparse ERP attribute 093",
+      "type": "string"
+    },
+    {
+      "name": "attribute_094",
+      "description": "Unrelated sparse ERP attribute 094",
+      "type": "string"
+    },
+    {
+      "name": "attribute_095",
+      "description": "Unrelated sparse ERP attribute 095",
+      "type": "string"
+    },
+    {
+      "name": "attribute_096",
+      "description": "Unrelated sparse ERP attribute 096",
+      "type": "string"
+    },
+    {
+      "name": "attribute_097",
+      "description": "Unrelated sparse ERP attribute 097",
+      "type": "string"
+    },
+    {
+      "name": "attribute_098",
+      "description": "Unrelated sparse ERP attribute 098",
+      "type": "string"
+    },
+    {
+      "name": "attribute_099",
+      "description": "Unrelated sparse ERP attribute 099",
+      "type": "string"
+    },
+    {
+      "name": "attribute_100",
+      "description": "Unrelated sparse ERP attribute 100",
+      "type": "string"
+    },
+    {
+      "name": "attribute_101",
+      "description": "Unrelated sparse ERP attribute 101",
+      "type": "string"
+    },
+    {
+      "name": "attribute_102",
+      "description": "Unrelated sparse ERP attribute 102",
+      "type": "string"
+    },
+    {
+      "name": "attribute_103",
+      "description": "Unrelated sparse ERP attribute 103",
+      "type": "string"
+    },
+    {
+      "name": "attribute_104",
+      "description": "Unrelated sparse ERP attribute 104",
+      "type": "string"
+    },
+    {
+      "name": "attribute_105",
+      "description": "Unrelated sparse ERP attribute 105",
+      "type": "string"
+    },
+    {
+      "name": "attribute_106",
+      "description": "Unrelated sparse ERP attribute 106",
+      "type": "string"
+    },
+    {
+      "name": "attribute_107",
+      "description": "Unrelated sparse ERP attribute 107",
+      "type": "string"
+    },
+    {
+      "name": "attribute_108",
+      "description": "Unrelated sparse ERP attribute 108",
+      "type": "string"
+    },
+    {
+      "name": "attribute_109",
+      "description": "Unrelated sparse ERP attribute 109",
+      "type": "string"
+    },
+    {
+      "name": "attribute_110",
+      "description": "Unrelated sparse ERP attribute 110",
+      "type": "string"
+    },
+    {
+      "name": "attribute_111",
+      "description": "Unrelated sparse ERP attribute 111",
+      "type": "string"
+    },
+    {
+      "name": "attribute_112",
+      "description": "Unrelated sparse ERP attribute 112",
+      "type": "string"
+    },
+    {
+      "name": "attribute_113",
+      "description": "Unrelated sparse ERP attribute 113",
+      "type": "string"
+    },
+    {
+      "name": "attribute_114",
+      "description": "Unrelated sparse ERP attribute 114",
+      "type": "string"
+    },
+    {
+      "name": "attribute_115",
+      "description": "Unrelated sparse ERP attribute 115",
+      "type": "string"
+    },
+    {
+      "name": "attribute_116",
+      "description": "Unrelated sparse ERP attribute 116",
+      "type": "string"
+    },
+    {
+      "name": "attribute_117",
+      "description": "Unrelated sparse ERP attribute 117",
+      "type": "string"
+    },
+    {
+      "name": "attribute_118",
+      "description": "Unrelated sparse ERP attribute 118",
+      "type": "string"
+    },
+    {
+      "name": "attribute_119",
+      "description": "Unrelated sparse ERP attribute 119",
+      "type": "string"
+    },
+    {
+      "name": "attribute_120",
+      "description": "Unrelated sparse ERP attribute 120",
+      "type": "string"
+    },
+    {
+      "name": "attribute_121",
+      "description": "Unrelated sparse ERP attribute 121",
+      "type": "string"
+    },
+    {
+      "name": "attribute_122",
+      "description": "Unrelated sparse ERP attribute 122",
+      "type": "string"
+    },
+    {
+      "name": "attribute_123",
+      "description": "Unrelated sparse ERP attribute 123",
+      "type": "string"
+    },
+    {
+      "name": "attribute_124",
+      "description": "Unrelated sparse ERP attribute 124",
+      "type": "string"
+    },
+    {
+      "name": "attribute_125",
+      "description": "Unrelated sparse ERP attribute 125",
+      "type": "string"
+    },
+    {
+      "name": "attribute_126",
+      "description": "Unrelated sparse ERP attribute 126",
+      "type": "string"
+    },
+    {
+      "name": "attribute_127",
+      "description": "Unrelated sparse ERP attribute 127",
+      "type": "string"
+    },
+    {
+      "name": "attribute_128",
+      "description": "Unrelated sparse ERP attribute 128",
+      "type": "string"
+    },
+    {
+      "name": "attribute_129",
+      "description": "Unrelated sparse ERP attribute 129",
+      "type": "string"
+    },
+    {
+      "name": "attribute_130",
+      "description": "Unrelated sparse ERP attribute 130",
+      "type": "string"
+    },
+    {
+      "name": "attribute_131",
+      "description": "Unrelated sparse ERP attribute 131",
+      "type": "string"
+    },
+    {
+      "name": "attribute_132",
+      "description": "Unrelated sparse ERP attribute 132",
+      "type": "string"
+    },
+    {
+      "name": "attribute_133",
+      "description": "Unrelated sparse ERP attribute 133",
+      "type": "string"
+    },
+    {
+      "name": "attribute_134",
+      "description": "Unrelated sparse ERP attribute 134",
+      "type": "string"
+    },
+    {
+      "name": "attribute_135",
+      "description": "Unrelated sparse ERP attribute 135",
+      "type": "string"
+    },
+    {
+      "name": "attribute_136",
+      "description": "Unrelated sparse ERP attribute 136",
+      "type": "string"
+    },
+    {
+      "name": "attribute_137",
+      "description": "Unrelated sparse ERP attribute 137",
+      "type": "string"
+    },
+    {
+      "name": "attribute_138",
+      "description": "Unrelated sparse ERP attribute 138",
+      "type": "string"
+    },
+    {
+      "name": "attribute_139",
+      "description": "Unrelated sparse ERP attribute 139",
+      "type": "string"
+    },
+    {
+      "name": "attribute_140",
+      "description": "Unrelated sparse ERP attribute 140",
+      "type": "string"
+    },
+    {
+      "name": "attribute_141",
+      "description": "Unrelated sparse ERP attribute 141",
+      "type": "string"
+    },
+    {
+      "name": "attribute_142",
+      "description": "Unrelated sparse ERP attribute 142",
+      "type": "string"
+    },
+    {
+      "name": "attribute_143",
+      "description": "Unrelated sparse ERP attribute 143",
+      "type": "string"
+    },
+    {
+      "name": "attribute_144",
+      "description": "Unrelated sparse ERP attribute 144",
+      "type": "string"
+    },
+    {
+      "name": "attribute_145",
+      "description": "Unrelated sparse ERP attribute 145",
+      "type": "string"
+    },
+    {
+      "name": "attribute_146",
+      "description": "Unrelated sparse ERP attribute 146",
+      "type": "string"
+    },
+    {
+      "name": "attribute_147",
+      "description": "Unrelated sparse ERP attribute 147",
+      "type": "string"
+    },
+    {
+      "name": "attribute_148",
+      "description": "Unrelated sparse ERP attribute 148",
+      "type": "string"
+    },
+    {
+      "name": "attribute_149",
+      "description": "Unrelated sparse ERP attribute 149",
+      "type": "string"
+    },
+    {
+      "name": "attribute_150",
+      "description": "Unrelated sparse ERP attribute 150",
+      "type": "string"
+    },
+    {
+      "name": "attribute_151",
+      "description": "Unrelated sparse ERP attribute 151",
+      "type": "string"
+    },
+    {
+      "name": "attribute_152",
+      "description": "Unrelated sparse ERP attribute 152",
+      "type": "string"
+    },
+    {
+      "name": "attribute_153",
+      "description": "Unrelated sparse ERP attribute 153",
+      "type": "string"
+    },
+    {
+      "name": "attribute_154",
+      "description": "Unrelated sparse ERP attribute 154",
+      "type": "string"
+    },
+    {
+      "name": "attribute_155",
+      "description": "Unrelated sparse ERP attribute 155",
+      "type": "string"
+    },
+    {
+      "name": "attribute_156",
+      "description": "Unrelated sparse ERP attribute 156",
+      "type": "string"
+    },
+    {
+      "name": "attribute_157",
+      "description": "Unrelated sparse ERP attribute 157",
+      "type": "string"
+    },
+    {
+      "name": "attribute_158",
+      "description": "Unrelated sparse ERP attribute 158",
+      "type": "string"
+    },
+    {
+      "name": "attribute_159",
+      "description": "Unrelated sparse ERP attribute 159",
+      "type": "string"
+    },
+    {
+      "name": "attribute_160",
+      "description": "Unrelated sparse ERP attribute 160",
+      "type": "string"
+    },
+    {
+      "name": "attribute_161",
+      "description": "Unrelated sparse ERP attribute 161",
+      "type": "string"
+    },
+    {
+      "name": "attribute_162",
+      "description": "Unrelated sparse ERP attribute 162",
+      "type": "string"
+    },
+    {
+      "name": "attribute_163",
+      "description": "Unrelated sparse ERP attribute 163",
+      "type": "string"
+    },
+    {
+      "name": "attribute_164",
+      "description": "Unrelated sparse ERP attribute 164",
+      "type": "string"
+    },
+    {
+      "name": "attribute_165",
+      "description": "Unrelated sparse ERP attribute 165",
+      "type": "string"
+    },
+    {
+      "name": "attribute_166",
+      "description": "Unrelated sparse ERP attribute 166",
+      "type": "string"
+    },
+    {
+      "name": "attribute_167",
+      "description": "Unrelated sparse ERP attribute 167",
+      "type": "string"
+    },
+    {
+      "name": "attribute_168",
+      "description": "Unrelated sparse ERP attribute 168",
+      "type": "string"
+    },
+    {
+      "name": "attribute_169",
+      "description": "Unrelated sparse ERP attribute 169",
+      "type": "string"
+    },
+    {
+      "name": "attribute_170",
+      "description": "Unrelated sparse ERP attribute 170",
+      "type": "string"
+    },
+    {
+      "name": "attribute_171",
+      "description": "Unrelated sparse ERP attribute 171",
+      "type": "string"
+    },
+    {
+      "name": "attribute_172",
+      "description": "Unrelated sparse ERP attribute 172",
+      "type": "string"
+    },
+    {
+      "name": "attribute_173",
+      "description": "Unrelated sparse ERP attribute 173",
+      "type": "string"
+    },
+    {
+      "name": "attribute_174",
+      "description": "Unrelated sparse ERP attribute 174",
+      "type": "string"
+    },
+    {
+      "name": "attribute_175",
+      "description": "Unrelated sparse ERP attribute 175",
+      "type": "string"
+    },
+    {
+      "name": "attribute_176",
+      "description": "Unrelated sparse ERP attribute 176",
+      "type": "string"
+    },
+    {
+      "name": "attribute_177",
+      "description": "Unrelated sparse ERP attribute 177",
+      "type": "string"
+    },
+    {
+      "name": "attribute_178",
+      "description": "Unrelated sparse ERP attribute 178",
+      "type": "string"
+    },
+    {
+      "name": "attribute_179",
+      "description": "Unrelated sparse ERP attribute 179",
+      "type": "string"
+    },
+    {
+      "name": "attribute_180",
+      "description": "Unrelated sparse ERP attribute 180",
+      "type": "string"
+    },
+    {
+      "name": "attribute_181",
+      "description": "Unrelated sparse ERP attribute 181",
+      "type": "string"
+    },
+    {
+      "name": "attribute_182",
+      "description": "Unrelated sparse ERP attribute 182",
+      "type": "string"
+    },
+    {
+      "name": "attribute_183",
+      "description": "Unrelated sparse ERP attribute 183",
+      "type": "string"
+    },
+    {
+      "name": "attribute_184",
+      "description": "Unrelated sparse ERP attribute 184",
+      "type": "string"
+    },
+    {
+      "name": "attribute_185",
+      "description": "Unrelated sparse ERP attribute 185",
+      "type": "string"
+    },
+    {
+      "name": "attribute_186",
+      "description": "Unrelated sparse ERP attribute 186",
+      "type": "string"
+    },
+    {
+      "name": "attribute_187",
+      "description": "Unrelated sparse ERP attribute 187",
+      "type": "string"
+    },
+    {
+      "name": "attribute_188",
+      "description": "Unrelated sparse ERP attribute 188",
+      "type": "string"
+    },
+    {
+      "name": "attribute_189",
+      "description": "Unrelated sparse ERP attribute 189",
+      "type": "string"
+    },
+    {
+      "name": "attribute_190",
+      "description": "Unrelated sparse ERP attribute 190",
+      "type": "string"
+    },
+    {
+      "name": "attribute_191",
+      "description": "Unrelated sparse ERP attribute 191",
+      "type": "string"
+    },
+    {
+      "name": "attribute_192",
+      "description": "Unrelated sparse ERP attribute 192",
+      "type": "string"
+    },
+    {
+      "name": "attribute_193",
+      "description": "Unrelated sparse ERP attribute 193",
+      "type": "string"
+    },
+    {
+      "name": "attribute_194",
+      "description": "Unrelated sparse ERP attribute 194",
+      "type": "string"
+    },
+    {
+      "name": "attribute_195",
+      "description": "Unrelated sparse ERP attribute 195",
+      "type": "string"
+    },
+    {
+      "name": "attribute_196",
+      "description": "Unrelated sparse ERP attribute 196",
+      "type": "string"
+    },
+    {
+      "name": "attribute_197",
+      "description": "Unrelated sparse ERP attribute 197",
+      "type": "string"
+    },
+    {
+      "name": "attribute_198",
+      "description": "Unrelated sparse ERP attribute 198",
+      "type": "string"
+    },
+    {
+      "name": "attribute_199",
+      "description": "Unrelated sparse ERP attribute 199",
+      "type": "string"
+    },
+    {
+      "name": "attribute_200",
+      "description": "Unrelated sparse ERP attribute 200",
+      "type": "string"
+    },
+    {
+      "name": "attribute_201",
+      "description": "Unrelated sparse ERP attribute 201",
+      "type": "string"
+    },
+    {
+      "name": "attribute_202",
+      "description": "Unrelated sparse ERP attribute 202",
+      "type": "string"
+    },
+    {
+      "name": "attribute_203",
+      "description": "Unrelated sparse ERP attribute 203",
+      "type": "string"
+    },
+    {
+      "name": "attribute_204",
+      "description": "Unrelated sparse ERP attribute 204",
+      "type": "string"
+    },
+    {
+      "name": "attribute_205",
+      "description": "Unrelated sparse ERP attribute 205",
+      "type": "string"
+    },
+    {
+      "name": "attribute_206",
+      "description": "Unrelated sparse ERP attribute 206",
+      "type": "string"
+    },
+    {
+      "name": "attribute_207",
+      "description": "Unrelated sparse ERP attribute 207",
+      "type": "string"
+    },
+    {
+      "name": "attribute_208",
+      "description": "Unrelated sparse ERP attribute 208",
+      "type": "string"
+    },
+    {
+      "name": "attribute_209",
+      "description": "Unrelated sparse ERP attribute 209",
+      "type": "string"
+    },
+    {
+      "name": "attribute_210",
+      "description": "Unrelated sparse ERP attribute 210",
+      "type": "string"
+    },
+    {
+      "name": "attribute_211",
+      "description": "Unrelated sparse ERP attribute 211",
+      "type": "string"
+    },
+    {
+      "name": "attribute_212",
+      "description": "Unrelated sparse ERP attribute 212",
+      "type": "string"
+    },
+    {
+      "name": "attribute_213",
+      "description": "Unrelated sparse ERP attribute 213",
+      "type": "string"
+    },
+    {
+      "name": "attribute_214",
+      "description": "Unrelated sparse ERP attribute 214",
+      "type": "string"
+    },
+    {
+      "name": "attribute_215",
+      "description": "Unrelated sparse ERP attribute 215",
+      "type": "string"
+    },
+    {
+      "name": "attribute_216",
+      "description": "Unrelated sparse ERP attribute 216",
+      "type": "string"
+    },
+    {
+      "name": "attribute_217",
+      "description": "Unrelated sparse ERP attribute 217",
+      "type": "string"
+    },
+    {
+      "name": "attribute_218",
+      "description": "Unrelated sparse ERP attribute 218",
+      "type": "string"
+    },
+    {
+      "name": "attribute_219",
+      "description": "Unrelated sparse ERP attribute 219",
+      "type": "string"
+    },
+    {
+      "name": "attribute_220",
+      "description": "Unrelated sparse ERP attribute 220",
+      "type": "string"
+    },
+    {
+      "name": "attribute_221",
+      "description": "Unrelated sparse ERP attribute 221",
+      "type": "string"
+    },
+    {
+      "name": "attribute_222",
+      "description": "Unrelated sparse ERP attribute 222",
+      "type": "string"
+    },
+    {
+      "name": "attribute_223",
+      "description": "Unrelated sparse ERP attribute 223",
+      "type": "string"
+    },
+    {
+      "name": "attribute_224",
+      "description": "Unrelated sparse ERP attribute 224",
+      "type": "string"
+    },
+    {
+      "name": "attribute_225",
+      "description": "Unrelated sparse ERP attribute 225",
+      "type": "string"
+    },
+    {
+      "name": "attribute_226",
+      "description": "Unrelated sparse ERP attribute 226",
+      "type": "string"
+    },
+    {
+      "name": "attribute_227",
+      "description": "Unrelated sparse ERP attribute 227",
+      "type": "string"
+    },
+    {
+      "name": "attribute_228",
+      "description": "Unrelated sparse ERP attribute 228",
+      "type": "string"
+    },
+    {
+      "name": "attribute_229",
+      "description": "Unrelated sparse ERP attribute 229",
+      "type": "string"
+    },
+    {
+      "name": "attribute_230",
+      "description": "Unrelated sparse ERP attribute 230",
+      "type": "string"
+    },
+    {
+      "name": "attribute_231",
+      "description": "Unrelated sparse ERP attribute 231",
+      "type": "string"
+    },
+    {
+      "name": "attribute_232",
+      "description": "Unrelated sparse ERP attribute 232",
+      "type": "string"
+    },
+    {
+      "name": "attribute_233",
+      "description": "Unrelated sparse ERP attribute 233",
+      "type": "string"
+    },
+    {
+      "name": "attribute_234",
+      "description": "Unrelated sparse ERP attribute 234",
+      "type": "string"
+    },
+    {
+      "name": "attribute_235",
+      "description": "Unrelated sparse ERP attribute 235",
+      "type": "string"
+    },
+    {
+      "name": "attribute_236",
+      "description": "Unrelated sparse ERP attribute 236",
+      "type": "string"
+    },
+    {
+      "name": "attribute_237",
+      "description": "Unrelated sparse ERP attribute 237",
+      "type": "string"
+    },
+    {
+      "name": "attribute_238",
+      "description": "Unrelated sparse ERP attribute 238",
+      "type": "string"
+    },
+    {
+      "name": "attribute_239",
+      "description": "Unrelated sparse ERP attribute 239",
+      "type": "string"
+    },
+    {
+      "name": "attribute_240",
+      "description": "Unrelated sparse ERP attribute 240",
+      "type": "string"
+    },
+    {
+      "name": "attribute_241",
+      "description": "Unrelated sparse ERP attribute 241",
+      "type": "string"
+    },
+    {
+      "name": "attribute_242",
+      "description": "Unrelated sparse ERP attribute 242",
+      "type": "string"
+    },
+    {
+      "name": "attribute_243",
+      "description": "Unrelated sparse ERP attribute 243",
+      "type": "string"
+    },
+    {
+      "name": "attribute_244",
+      "description": "Unrelated sparse ERP attribute 244",
+      "type": "string"
+    },
+    {
+      "name": "attribute_245",
+      "description": "Unrelated sparse ERP attribute 245",
+      "type": "string"
+    },
+    {
+      "name": "attribute_246",
+      "description": "Unrelated sparse ERP attribute 246",
+      "type": "string"
+    },
+    {
+      "name": "attribute_247",
+      "description": "Unrelated sparse ERP attribute 247",
+      "type": "string"
+    },
+    {
+      "name": "attribute_248",
+      "description": "Unrelated sparse ERP attribute 248",
+      "type": "string"
+    },
+    {
+      "name": "attribute_249",
+      "description": "Unrelated sparse ERP attribute 249",
+      "type": "string"
+    },
+    {
+      "name": "attribute_250",
+      "description": "Unrelated sparse ERP attribute 250",
+      "type": "string"
+    },
+    {
+      "name": "attribute_251",
+      "description": "Unrelated sparse ERP attribute 251",
+      "type": "string"
+    },
+    {
+      "name": "attribute_252",
+      "description": "Unrelated sparse ERP attribute 252",
+      "type": "string"
+    },
+    {
+      "name": "attribute_253",
+      "description": "Unrelated sparse ERP attribute 253",
+      "type": "string"
+    },
+    {
+      "name": "attribute_254",
+      "description": "Unrelated sparse ERP attribute 254",
+      "type": "string"
+    },
+    {
+      "name": "attribute_255",
+      "description": "Unrelated sparse ERP attribute 255",
+      "type": "string"
+    },
+    {
+      "name": "attribute_256",
+      "description": "Unrelated sparse ERP attribute 256",
+      "type": "string"
+    },
+    {
+      "name": "attribute_257",
+      "description": "Unrelated sparse ERP attribute 257",
+      "type": "string"
+    },
+    {
+      "name": "attribute_258",
+      "description": "Unrelated sparse ERP attribute 258",
+      "type": "string"
+    },
+    {
+      "name": "attribute_259",
+      "description": "Unrelated sparse ERP attribute 259",
+      "type": "string"
+    },
+    {
+      "name": "attribute_260",
+      "description": "Unrelated sparse ERP attribute 260",
+      "type": "string"
+    },
+    {
+      "name": "attribute_261",
+      "description": "Unrelated sparse ERP attribute 261",
+      "type": "string"
+    },
+    {
+      "name": "attribute_262",
+      "description": "Unrelated sparse ERP attribute 262",
+      "type": "string"
+    },
+    {
+      "name": "attribute_263",
+      "description": "Unrelated sparse ERP attribute 263",
+      "type": "string"
+    },
+    {
+      "name": "attribute_264",
+      "description": "Unrelated sparse ERP attribute 264",
+      "type": "string"
+    },
+    {
+      "name": "attribute_265",
+      "description": "Unrelated sparse ERP attribute 265",
+      "type": "string"
+    },
+    {
+      "name": "attribute_266",
+      "description": "Unrelated sparse ERP attribute 266",
+      "type": "string"
+    },
+    {
+      "name": "attribute_267",
+      "description": "Unrelated sparse ERP attribute 267",
+      "type": "string"
+    },
+    {
+      "name": "attribute_268",
+      "description": "Unrelated sparse ERP attribute 268",
+      "type": "string"
+    },
+    {
+      "name": "attribute_269",
+      "description": "Unrelated sparse ERP attribute 269",
+      "type": "string"
+    },
+    {
+      "name": "attribute_270",
+      "description": "Unrelated sparse ERP attribute 270",
+      "type": "string"
+    },
+    {
+      "name": "attribute_271",
+      "description": "Unrelated sparse ERP attribute 271",
+      "type": "string"
+    },
+    {
+      "name": "attribute_272",
+      "description": "Unrelated sparse ERP attribute 272",
+      "type": "string"
+    },
+    {
+      "name": "attribute_273",
+      "description": "Unrelated sparse ERP attribute 273",
+      "type": "string"
+    },
+    {
+      "name": "attribute_274",
+      "description": "Unrelated sparse ERP attribute 274",
+      "type": "string"
+    },
+    {
+      "name": "attribute_275",
+      "description": "Unrelated sparse ERP attribute 275",
+      "type": "string"
+    },
+    {
+      "name": "attribute_276",
+      "description": "Unrelated sparse ERP attribute 276",
+      "type": "string"
+    },
+    {
+      "name": "attribute_277",
+      "description": "Unrelated sparse ERP attribute 277",
+      "type": "string"
+    },
+    {
+      "name": "attribute_278",
+      "description": "Unrelated sparse ERP attribute 278",
+      "type": "string"
+    },
+    {
+      "name": "attribute_279",
+      "description": "Unrelated sparse ERP attribute 279",
+      "type": "string"
+    },
+    {
+      "name": "attribute_280",
+      "description": "Unrelated sparse ERP attribute 280",
+      "type": "string"
+    },
+    {
+      "name": "attribute_281",
+      "description": "Unrelated sparse ERP attribute 281",
+      "type": "string"
+    },
+    {
+      "name": "attribute_282",
+      "description": "Unrelated sparse ERP attribute 282",
+      "type": "string"
+    },
+    {
+      "name": "attribute_283",
+      "description": "Unrelated sparse ERP attribute 283",
+      "type": "string"
+    },
+    {
+      "name": "attribute_284",
+      "description": "Unrelated sparse ERP attribute 284",
+      "type": "string"
+    },
+    {
+      "name": "attribute_285",
+      "description": "Unrelated sparse ERP attribute 285",
+      "type": "string"
+    },
+    {
+      "name": "attribute_286",
+      "description": "Unrelated sparse ERP attribute 286",
+      "type": "string"
+    },
+    {
+      "name": "attribute_287",
+      "description": "Unrelated sparse ERP attribute 287",
+      "type": "string"
+    },
+    {
+      "name": "attribute_288",
+      "description": "Unrelated sparse ERP attribute 288",
+      "type": "string"
+    },
+    {
+      "name": "attribute_289",
+      "description": "Unrelated sparse ERP attribute 289",
+      "type": "string"
+    },
+    {
+      "name": "attribute_290",
+      "description": "Unrelated sparse ERP attribute 290",
+      "type": "string"
+    },
+    {
+      "name": "attribute_291",
+      "description": "Unrelated sparse ERP attribute 291",
+      "type": "string"
+    },
+    {
+      "name": "attribute_292",
+      "description": "Unrelated sparse ERP attribute 292",
+      "type": "string"
+    },
+    {
+      "name": "attribute_293",
+      "description": "Unrelated sparse ERP attribute 293",
+      "type": "string"
+    },
+    {
+      "name": "attribute_294",
+      "description": "Unrelated sparse ERP attribute 294",
+      "type": "string"
+    },
+    {
+      "name": "attribute_295",
+      "description": "Unrelated sparse ERP attribute 295",
+      "type": "string"
+    },
+    {
+      "name": "attribute_296",
+      "description": "Unrelated sparse ERP attribute 296",
+      "type": "string"
+    },
+    {
+      "name": "attribute_297",
+      "description": "Unrelated sparse ERP attribute 297",
+      "type": "string"
+    },
+    {
+      "name": "attribute_298",
+      "description": "Unrelated sparse ERP attribute 298",
+      "type": "string"
+    },
+    {
+      "name": "attribute_299",
+      "description": "Unrelated sparse ERP attribute 299",
+      "type": "string"
+    },
+    {
+      "name": "attribute_300",
+      "description": "Unrelated sparse ERP attribute 300",
+      "type": "string"
+    },
+    {
+      "name": "attribute_301",
+      "description": "Unrelated sparse ERP attribute 301",
+      "type": "string"
+    },
+    {
+      "name": "attribute_302",
+      "description": "Unrelated sparse ERP attribute 302",
+      "type": "string"
+    },
+    {
+      "name": "attribute_303",
+      "description": "Unrelated sparse ERP attribute 303",
+      "type": "string"
+    },
+    {
+      "name": "attribute_304",
+      "description": "Unrelated sparse ERP attribute 304",
+      "type": "string"
+    },
+    {
+      "name": "attribute_305",
+      "description": "Unrelated sparse ERP attribute 305",
+      "type": "string"
+    },
+    {
+      "name": "attribute_306",
+      "description": "Unrelated sparse ERP attribute 306",
+      "type": "string"
+    },
+    {
+      "name": "attribute_307",
+      "description": "Unrelated sparse ERP attribute 307",
+      "type": "string"
+    },
+    {
+      "name": "attribute_308",
+      "description": "Unrelated sparse ERP attribute 308",
+      "type": "string"
+    },
+    {
+      "name": "attribute_309",
+      "description": "Unrelated sparse ERP attribute 309",
+      "type": "string"
+    },
+    {
+      "name": "attribute_310",
+      "description": "Unrelated sparse ERP attribute 310",
+      "type": "string"
+    },
+    {
+      "name": "attribute_311",
+      "description": "Unrelated sparse ERP attribute 311",
+      "type": "string"
+    },
+    {
+      "name": "attribute_312",
+      "description": "Unrelated sparse ERP attribute 312",
+      "type": "string"
+    },
+    {
+      "name": "attribute_313",
+      "description": "Unrelated sparse ERP attribute 313",
+      "type": "string"
+    },
+    {
+      "name": "attribute_314",
+      "description": "Unrelated sparse ERP attribute 314",
+      "type": "string"
+    },
+    {
+      "name": "attribute_315",
+      "description": "Unrelated sparse ERP attribute 315",
+      "type": "string"
+    },
+    {
+      "name": "attribute_316",
+      "description": "Unrelated sparse ERP attribute 316",
+      "type": "string"
+    },
+    {
+      "name": "attribute_317",
+      "description": "Unrelated sparse ERP attribute 317",
+      "type": "string"
+    },
+    {
+      "name": "attribute_318",
+      "description": "Unrelated sparse ERP attribute 318",
+      "type": "string"
+    },
+    {
+      "name": "attribute_319",
+      "description": "Unrelated sparse ERP attribute 319",
+      "type": "string"
+    },
+    {
+      "name": "attribute_320",
+      "description": "Unrelated sparse ERP attribute 320",
+      "type": "string"
+    },
+    {
+      "name": "attribute_321",
+      "description": "Unrelated sparse ERP attribute 321",
+      "type": "string"
+    },
+    {
+      "name": "attribute_322",
+      "description": "Unrelated sparse ERP attribute 322",
+      "type": "string"
+    },
+    {
+      "name": "attribute_323",
+      "description": "Unrelated sparse ERP attribute 323",
+      "type": "string"
+    },
+    {
+      "name": "attribute_324",
+      "description": "Unrelated sparse ERP attribute 324",
+      "type": "string"
+    },
+    {
+      "name": "attribute_325",
+      "description": "Unrelated sparse ERP attribute 325",
+      "type": "string"
+    },
+    {
+      "name": "attribute_326",
+      "description": "Unrelated sparse ERP attribute 326",
+      "type": "string"
+    },
+    {
+      "name": "attribute_327",
+      "description": "Unrelated sparse ERP attribute 327",
+      "type": "string"
+    },
+    {
+      "name": "attribute_328",
+      "description": "Unrelated sparse ERP attribute 328",
+      "type": "string"
+    },
+    {
+      "name": "attribute_329",
+      "description": "Unrelated sparse ERP attribute 329",
+      "type": "string"
+    },
+    {
+      "name": "attribute_330",
+      "description": "Unrelated sparse ERP attribute 330",
+      "type": "string"
+    },
+    {
+      "name": "attribute_331",
+      "description": "Unrelated sparse ERP attribute 331",
+      "type": "string"
+    },
+    {
+      "name": "attribute_332",
+      "description": "Unrelated sparse ERP attribute 332",
+      "type": "string"
+    },
+    {
+      "name": "attribute_333",
+      "description": "Unrelated sparse ERP attribute 333",
+      "type": "string"
+    },
+    {
+      "name": "attribute_334",
+      "description": "Unrelated sparse ERP attribute 334",
+      "type": "string"
+    },
+    {
+      "name": "attribute_335",
+      "description": "Unrelated sparse ERP attribute 335",
+      "type": "string"
+    },
+    {
+      "name": "attribute_336",
+      "description": "Unrelated sparse ERP attribute 336",
+      "type": "string"
+    },
+    {
+      "name": "attribute_337",
+      "description": "Unrelated sparse ERP attribute 337",
+      "type": "string"
+    },
+    {
+      "name": "attribute_338",
+      "description": "Unrelated sparse ERP attribute 338",
+      "type": "string"
+    },
+    {
+      "name": "attribute_339",
+      "description": "Unrelated sparse ERP attribute 339",
+      "type": "string"
+    },
+    {
+      "name": "attribute_340",
+      "description": "Unrelated sparse ERP attribute 340",
+      "type": "string"
+    },
+    {
+      "name": "attribute_341",
+      "description": "Unrelated sparse ERP attribute 341",
+      "type": "string"
+    },
+    {
+      "name": "attribute_342",
+      "description": "Unrelated sparse ERP attribute 342",
+      "type": "string"
+    },
+    {
+      "name": "attribute_343",
+      "description": "Unrelated sparse ERP attribute 343",
+      "type": "string"
+    },
+    {
+      "name": "attribute_344",
+      "description": "Unrelated sparse ERP attribute 344",
+      "type": "string"
+    },
+    {
+      "name": "attribute_345",
+      "description": "Unrelated sparse ERP attribute 345",
+      "type": "string"
+    },
+    {
+      "name": "attribute_346",
+      "description": "Unrelated sparse ERP attribute 346",
+      "type": "string"
+    },
+    {
+      "name": "attribute_347",
+      "description": "Unrelated sparse ERP attribute 347",
+      "type": "string"
+    },
+    {
+      "name": "attribute_348",
+      "description": "Unrelated sparse ERP attribute 348",
+      "type": "string"
+    },
+    {
+      "name": "attribute_349",
+      "description": "Unrelated sparse ERP attribute 349",
+      "type": "string"
+    },
+    {
+      "name": "attribute_350",
+      "description": "Unrelated sparse ERP attribute 350",
+      "type": "string"
+    },
+    {
+      "name": "attribute_351",
+      "description": "Unrelated sparse ERP attribute 351",
+      "type": "string"
+    },
+    {
+      "name": "attribute_352",
+      "description": "Unrelated sparse ERP attribute 352",
+      "type": "string"
+    },
+    {
+      "name": "attribute_353",
+      "description": "Unrelated sparse ERP attribute 353",
+      "type": "string"
+    },
+    {
+      "name": "attribute_354",
+      "description": "Unrelated sparse ERP attribute 354",
+      "type": "string"
+    },
+    {
+      "name": "attribute_355",
+      "description": "Unrelated sparse ERP attribute 355",
+      "type": "string"
+    },
+    {
+      "name": "attribute_356",
+      "description": "Unrelated sparse ERP attribute 356",
+      "type": "string"
+    },
+    {
+      "name": "attribute_357",
+      "description": "Unrelated sparse ERP attribute 357",
+      "type": "string"
+    },
+    {
+      "name": "attribute_358",
+      "description": "Unrelated sparse ERP attribute 358",
+      "type": "string"
+    },
+    {
+      "name": "attribute_359",
+      "description": "Unrelated sparse ERP attribute 359",
+      "type": "string"
+    },
+    {
+      "name": "attribute_360",
+      "description": "Unrelated sparse ERP attribute 360",
+      "type": "string"
+    },
+    {
+      "name": "attribute_361",
+      "description": "Unrelated sparse ERP attribute 361",
+      "type": "string"
+    },
+    {
+      "name": "attribute_362",
+      "description": "Unrelated sparse ERP attribute 362",
+      "type": "string"
+    },
+    {
+      "name": "attribute_363",
+      "description": "Unrelated sparse ERP attribute 363",
+      "type": "string"
+    },
+    {
+      "name": "attribute_364",
+      "description": "Unrelated sparse ERP attribute 364",
+      "type": "string"
+    },
+    {
+      "name": "attribute_365",
+      "description": "Unrelated sparse ERP attribute 365",
+      "type": "string"
+    },
+    {
+      "name": "attribute_366",
+      "description": "Unrelated sparse ERP attribute 366",
+      "type": "string"
+    },
+    {
+      "name": "attribute_367",
+      "description": "Unrelated sparse ERP attribute 367",
+      "type": "string"
+    },
+    {
+      "name": "attribute_368",
+      "description": "Unrelated sparse ERP attribute 368",
+      "type": "string"
+    },
+    {
+      "name": "attribute_369",
+      "description": "Unrelated sparse ERP attribute 369",
+      "type": "string"
+    },
+    {
+      "name": "attribute_370",
+      "description": "Unrelated sparse ERP attribute 370",
+      "type": "string"
+    },
+    {
+      "name": "attribute_371",
+      "description": "Unrelated sparse ERP attribute 371",
+      "type": "string"
+    },
+    {
+      "name": "attribute_372",
+      "description": "Unrelated sparse ERP attribute 372",
+      "type": "string"
+    },
+    {
+      "name": "attribute_373",
+      "description": "Unrelated sparse ERP attribute 373",
+      "type": "string"
+    },
+    {
+      "name": "attribute_374",
+      "description": "Unrelated sparse ERP attribute 374",
+      "type": "string"
+    },
+    {
+      "name": "attribute_375",
+      "description": "Unrelated sparse ERP attribute 375",
+      "type": "string"
+    },
+    {
+      "name": "attribute_376",
+      "description": "Unrelated sparse ERP attribute 376",
+      "type": "string"
+    },
+    {
+      "name": "attribute_377",
+      "description": "Unrelated sparse ERP attribute 377",
+      "type": "string"
+    },
+    {
+      "name": "attribute_378",
+      "description": "Unrelated sparse ERP attribute 378",
+      "type": "string"
+    },
+    {
+      "name": "attribute_379",
+      "description": "Unrelated sparse ERP attribute 379",
+      "type": "string"
+    },
+    {
+      "name": "attribute_380",
+      "description": "Unrelated sparse ERP attribute 380",
+      "type": "string"
+    },
+    {
+      "name": "attribute_381",
+      "description": "Unrelated sparse ERP attribute 381",
+      "type": "string"
+    },
+    {
+      "name": "attribute_382",
+      "description": "Unrelated sparse ERP attribute 382",
+      "type": "string"
+    },
+    {
+      "name": "attribute_383",
+      "description": "Unrelated sparse ERP attribute 383",
+      "type": "string"
+    },
+    {
+      "name": "attribute_384",
+      "description": "Unrelated sparse ERP attribute 384",
+      "type": "string"
+    },
+    {
+      "name": "attribute_385",
+      "description": "Unrelated sparse ERP attribute 385",
+      "type": "string"
+    },
+    {
+      "name": "attribute_386",
+      "description": "Unrelated sparse ERP attribute 386",
+      "type": "string"
+    },
+    {
+      "name": "attribute_387",
+      "description": "Unrelated sparse ERP attribute 387",
+      "type": "string"
+    },
+    {
+      "name": "attribute_388",
+      "description": "Unrelated sparse ERP attribute 388",
+      "type": "string"
+    },
+    {
+      "name": "attribute_389",
+      "description": "Unrelated sparse ERP attribute 389",
+      "type": "string"
+    },
+    {
+      "name": "attribute_390",
+      "description": "Unrelated sparse ERP attribute 390",
+      "type": "string"
+    },
+    {
+      "name": "attribute_391",
+      "description": "Unrelated sparse ERP attribute 391",
+      "type": "string"
+    },
+    {
+      "name": "attribute_392",
+      "description": "Unrelated sparse ERP attribute 392",
+      "type": "string"
+    },
+    {
+      "name": "attribute_393",
+      "description": "Unrelated sparse ERP attribute 393",
+      "type": "string"
+    },
+    {
+      "name": "attribute_394",
+      "description": "Unrelated sparse ERP attribute 394",
+      "type": "string"
+    },
+    {
+      "name": "attribute_395",
+      "description": "Unrelated sparse ERP attribute 395",
+      "type": "string"
+    },
+    {
+      "name": "attribute_396",
+      "description": "Unrelated sparse ERP attribute 396",
+      "type": "string"
+    },
+    {
+      "name": "attribute_397",
+      "description": "Unrelated sparse ERP attribute 397",
+      "type": "string"
+    },
+    {
+      "name": "attribute_398",
+      "description": "Unrelated sparse ERP attribute 398",
+      "type": "string"
+    },
+    {
+      "name": "attribute_399",
+      "description": "Unrelated sparse ERP attribute 399",
+      "type": "string"
+    },
+    {
+      "name": "attribute_400",
+      "description": "Unrelated sparse ERP attribute 400",
+      "type": "string"
+    },
+    {
+      "name": "attribute_401",
+      "description": "Unrelated sparse ERP attribute 401",
+      "type": "string"
+    },
+    {
+      "name": "attribute_402",
+      "description": "Unrelated sparse ERP attribute 402",
+      "type": "string"
+    },
+    {
+      "name": "attribute_403",
+      "description": "Unrelated sparse ERP attribute 403",
+      "type": "string"
+    },
+    {
+      "name": "attribute_404",
+      "description": "Unrelated sparse ERP attribute 404",
+      "type": "string"
+    },
+    {
+      "name": "attribute_405",
+      "description": "Unrelated sparse ERP attribute 405",
+      "type": "string"
+    },
+    {
+      "name": "attribute_406",
+      "description": "Unrelated sparse ERP attribute 406",
+      "type": "string"
+    },
+    {
+      "name": "attribute_407",
+      "description": "Unrelated sparse ERP attribute 407",
+      "type": "string"
+    },
+    {
+      "name": "attribute_408",
+      "description": "Unrelated sparse ERP attribute 408",
+      "type": "string"
+    },
+    {
+      "name": "attribute_409",
+      "description": "Unrelated sparse ERP attribute 409",
+      "type": "string"
+    },
+    {
+      "name": "attribute_410",
+      "description": "Unrelated sparse ERP attribute 410",
+      "type": "string"
+    },
+    {
+      "name": "attribute_411",
+      "description": "Unrelated sparse ERP attribute 411",
+      "type": "string"
+    },
+    {
+      "name": "attribute_412",
+      "description": "Unrelated sparse ERP attribute 412",
+      "type": "string"
+    },
+    {
+      "name": "attribute_413",
+      "description": "Unrelated sparse ERP attribute 413",
+      "type": "string"
+    },
+    {
+      "name": "attribute_414",
+      "description": "Unrelated sparse ERP attribute 414",
+      "type": "string"
+    },
+    {
+      "name": "attribute_415",
+      "description": "Unrelated sparse ERP attribute 415",
+      "type": "string"
+    },
+    {
+      "name": "attribute_416",
+      "description": "Unrelated sparse ERP attribute 416",
+      "type": "string"
+    },
+    {
+      "name": "attribute_417",
+      "description": "Unrelated sparse ERP attribute 417",
+      "type": "string"
+    },
+    {
+      "name": "attribute_418",
+      "description": "Unrelated sparse ERP attribute 418",
+      "type": "string"
+    },
+    {
+      "name": "attribute_419",
+      "description": "Unrelated sparse ERP attribute 419",
+      "type": "string"
+    },
+    {
+      "name": "attribute_420",
+      "description": "Unrelated sparse ERP attribute 420",
+      "type": "string"
+    },
+    {
+      "name": "attribute_421",
+      "description": "Unrelated sparse ERP attribute 421",
+      "type": "string"
+    },
+    {
+      "name": "attribute_422",
+      "description": "Unrelated sparse ERP attribute 422",
+      "type": "string"
+    },
+    {
+      "name": "attribute_423",
+      "description": "Unrelated sparse ERP attribute 423",
+      "type": "string"
+    },
+    {
+      "name": "attribute_424",
+      "description": "Unrelated sparse ERP attribute 424",
+      "type": "string"
+    },
+    {
+      "name": "attribute_425",
+      "description": "Unrelated sparse ERP attribute 425",
+      "type": "string"
+    },
+    {
+      "name": "attribute_426",
+      "description": "Unrelated sparse ERP attribute 426",
+      "type": "string"
+    },
+    {
+      "name": "attribute_427",
+      "description": "Unrelated sparse ERP attribute 427",
+      "type": "string"
+    },
+    {
+      "name": "attribute_428",
+      "description": "Unrelated sparse ERP attribute 428",
+      "type": "string"
+    },
+    {
+      "name": "attribute_429",
+      "description": "Unrelated sparse ERP attribute 429",
+      "type": "string"
+    },
+    {
+      "name": "attribute_430",
+      "description": "Unrelated sparse ERP attribute 430",
+      "type": "string"
+    },
+    {
+      "name": "attribute_431",
+      "description": "Unrelated sparse ERP attribute 431",
+      "type": "string"
+    },
+    {
+      "name": "attribute_432",
+      "description": "Unrelated sparse ERP attribute 432",
+      "type": "string"
+    },
+    {
+      "name": "attribute_433",
+      "description": "Unrelated sparse ERP attribute 433",
+      "type": "string"
+    },
+    {
+      "name": "attribute_434",
+      "description": "Unrelated sparse ERP attribute 434",
+      "type": "string"
+    },
+    {
+      "name": "attribute_435",
+      "description": "Unrelated sparse ERP attribute 435",
+      "type": "string"
+    },
+    {
+      "name": "attribute_436",
+      "description": "Unrelated sparse ERP attribute 436",
+      "type": "string"
+    },
+    {
+      "name": "attribute_437",
+      "description": "Unrelated sparse ERP attribute 437",
+      "type": "string"
+    },
+    {
+      "name": "attribute_438",
+      "description": "Unrelated sparse ERP attribute 438",
+      "type": "string"
+    },
+    {
+      "name": "attribute_439",
+      "description": "Unrelated sparse ERP attribute 439",
+      "type": "string"
+    },
+    {
+      "name": "attribute_440",
+      "description": "Unrelated sparse ERP attribute 440",
+      "type": "string"
+    },
+    {
+      "name": "attribute_441",
+      "description": "Unrelated sparse ERP attribute 441",
+      "type": "string"
+    },
+    {
+      "name": "attribute_442",
+      "description": "Unrelated sparse ERP attribute 442",
+      "type": "string"
+    },
+    {
+      "name": "attribute_443",
+      "description": "Unrelated sparse ERP attribute 443",
+      "type": "string"
+    },
+    {
+      "name": "attribute_444",
+      "description": "Unrelated sparse ERP attribute 444",
+      "type": "string"
+    },
+    {
+      "name": "attribute_445",
+      "description": "Unrelated sparse ERP attribute 445",
+      "type": "string"
+    },
+    {
+      "name": "attribute_446",
+      "description": "Unrelated sparse ERP attribute 446",
+      "type": "string"
+    },
+    {
+      "name": "attribute_447",
+      "description": "Unrelated sparse ERP attribute 447",
+      "type": "string"
+    },
+    {
+      "name": "attribute_448",
+      "description": "Unrelated sparse ERP attribute 448",
+      "type": "string"
+    },
+    {
+      "name": "attribute_449",
+      "description": "Unrelated sparse ERP attribute 449",
+      "type": "string"
+    },
+    {
+      "name": "attribute_450",
+      "description": "Unrelated sparse ERP attribute 450",
+      "type": "string"
+    },
+    {
+      "name": "attribute_451",
+      "description": "Unrelated sparse ERP attribute 451",
+      "type": "string"
+    },
+    {
+      "name": "attribute_452",
+      "description": "Unrelated sparse ERP attribute 452",
+      "type": "string"
+    },
+    {
+      "name": "attribute_453",
+      "description": "Unrelated sparse ERP attribute 453",
+      "type": "string"
+    },
+    {
+      "name": "attribute_454",
+      "description": "Unrelated sparse ERP attribute 454",
+      "type": "string"
+    },
+    {
+      "name": "attribute_455",
+      "description": "Unrelated sparse ERP attribute 455",
+      "type": "string"
+    },
+    {
+      "name": "attribute_456",
+      "description": "Unrelated sparse ERP attribute 456",
+      "type": "string"
+    },
+    {
+      "name": "attribute_457",
+      "description": "Unrelated sparse ERP attribute 457",
+      "type": "string"
+    },
+    {
+      "name": "attribute_458",
+      "description": "Unrelated sparse ERP attribute 458",
+      "type": "string"
+    },
+    {
+      "name": "attribute_459",
+      "description": "Unrelated sparse ERP attribute 459",
+      "type": "string"
+    },
+    {
+      "name": "attribute_460",
+      "description": "Unrelated sparse ERP attribute 460",
+      "type": "string"
+    },
+    {
+      "name": "attribute_461",
+      "description": "Unrelated sparse ERP attribute 461",
+      "type": "string"
+    },
+    {
+      "name": "attribute_462",
+      "description": "Unrelated sparse ERP attribute 462",
+      "type": "string"
+    },
+    {
+      "name": "attribute_463",
+      "description": "Unrelated sparse ERP attribute 463",
+      "type": "string"
+    },
+    {
+      "name": "attribute_464",
+      "description": "Unrelated sparse ERP attribute 464",
+      "type": "string"
+    },
+    {
+      "name": "attribute_465",
+      "description": "Unrelated sparse ERP attribute 465",
+      "type": "string"
+    },
+    {
+      "name": "attribute_466",
+      "description": "Unrelated sparse ERP attribute 466",
+      "type": "string"
+    },
+    {
+      "name": "attribute_467",
+      "description": "Unrelated sparse ERP attribute 467",
+      "type": "string"
+    },
+    {
+      "name": "attribute_468",
+      "description": "Unrelated sparse ERP attribute 468",
+      "type": "string"
+    },
+    {
+      "name": "attribute_469",
+      "description": "Unrelated sparse ERP attribute 469",
+      "type": "string"
+    },
+    {
+      "name": "attribute_470",
+      "description": "Unrelated sparse ERP attribute 470",
+      "type": "string"
+    },
+    {
+      "name": "attribute_471",
+      "description": "Unrelated sparse ERP attribute 471",
+      "type": "string"
+    },
+    {
+      "name": "attribute_472",
+      "description": "Unrelated sparse ERP attribute 472",
+      "type": "string"
+    },
+    {
+      "name": "attribute_473",
+      "description": "Unrelated sparse ERP attribute 473",
+      "type": "string"
+    },
+    {
+      "name": "attribute_474",
+      "description": "Unrelated sparse ERP attribute 474",
+      "type": "string"
+    },
+    {
+      "name": "attribute_475",
+      "description": "Unrelated sparse ERP attribute 475",
+      "type": "string"
+    },
+    {
+      "name": "attribute_476",
+      "description": "Unrelated sparse ERP attribute 476",
+      "type": "string"
+    },
+    {
+      "name": "attribute_477",
+      "description": "Unrelated sparse ERP attribute 477",
+      "type": "string"
+    },
+    {
+      "name": "attribute_478",
+      "description": "Unrelated sparse ERP attribute 478",
+      "type": "string"
+    },
+    {
+      "name": "attribute_479",
+      "description": "Unrelated sparse ERP attribute 479",
+      "type": "string"
+    },
+    {
+      "name": "attribute_480",
+      "description": "Unrelated sparse ERP attribute 480",
+      "type": "string"
+    },
+    {
+      "name": "attribute_481",
+      "description": "Unrelated sparse ERP attribute 481",
+      "type": "string"
+    },
+    {
+      "name": "attribute_482",
+      "description": "Unrelated sparse ERP attribute 482",
+      "type": "string"
+    },
+    {
+      "name": "attribute_483",
+      "description": "Unrelated sparse ERP attribute 483",
+      "type": "string"
+    },
+    {
+      "name": "attribute_484",
+      "description": "Unrelated sparse ERP attribute 484",
+      "type": "string"
+    }
+  ]
+}

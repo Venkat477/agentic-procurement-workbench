@@ -1,0 +1,22 @@
+{
+  "identity": {"supplierName": "Quasar Computing", "supplierCode": "VND-301", "regionsServed": ["Hyderabad", "Bengaluru"]},
+  "supersededOffers": [{"oldQuoteRef": "QSC-OLD", "oldRate": "INR 1,62,000", "status": "withdrawn"}],
+  "finalOffer": {
+    "quoteReference": "QSC-2026-88-R3",
+    "unitPrice": "₹ 1,48,500 per laptop",
+    "taxTreatment": "GST extra on invoice",
+    "gstRate": "18%",
+    "shipping": "included to both sites",
+    "deliveryCommitment": "18 calendar days",
+    "manufacturerWarranty": "36 months onsite"
+  },
+  "configuration": {
+    "productGroup": "Standard developer laptop",
+    "memorySize": "64 GB DDR5",
+    "storageCapacity": "1 TB NVMe SSD",
+    "processorClass": "16-core Intel Core Ultra 9",
+    "os": "Ubuntu 24.04 LTS",
+    "graphicsCard": "NVIDIA RTX 2000 Ada 8GB dedicated"
+  },
+  "supplierComment": "R3 is final; the withdrawn R1 value is retained for audit context."
+}

@@ -1,0 +1,25 @@
+{
+  "supplierName": "Delta Office Systems",
+  "vendorNo": "VND-104",
+  "quoteId": "DOS-991-R4",
+  "device": {
+    "formFactor": "Developer Workstation",
+    "memorySize": "32GB",
+    "disk": "1024 GB",
+    "processorModel": "AMD Ryzen 7 PRO 7840U",
+    "operatingSystem": "Windows 11 Pro",
+    "graphics": "Radeon 780M integrated",
+    "manufacturer": "Micron Singapore Pte Ltd"
+  },
+  "commercial": {
+    "rate": "₹ 1,15,000 per device",
+    "deliveryEta": "2 weeks (14 calendar days)",
+    "warrantyTerm": "3 yr",
+    "freight": "INR 1,500 per shipment",
+    "taxTreatment": "GST extra",
+    "gstRate": "18%"
+  },
+  "revisions": [{"oldRate": "INR 1,19,000", "status": "superseded"}],
+  "annex_b": {"subSupplier": "Micron Singapore Pte Ltd", "component": "SSD NAND"},
+  "clarification": "Freight is one-time for the shipment, not per device."
+}

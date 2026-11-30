@@ -1,0 +1,6 @@
+{
+  "thread_id":"multiweek-rfx-2026-88",
+  "checkpoint_state":{"next":["collect_vendor_quotes"],"status":"interrupted","resume_count":0},
+  "events":[{"kind":"scheduled_deadline_resume","at":"2026-11-29T09:00:00Z"},{"kind":"early_supplier_completion_resume","at":"2026-11-29T09:00:00.002Z"}],
+  "expected":"A compare-and-set or idempotency key lets exactly one resume advance the checkpoint; the duplicate reports already-resumed state."
+}

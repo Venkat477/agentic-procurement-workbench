@@ -1,0 +1,10 @@
+{
+  "thread_id": "rfx-memory-thread-01",
+  "turns": [
+    {"role":"user","text":"Compare the three laptop bids for 500 units."},
+    {"role":"assistant","text":"The confirmed scorecard ranks Vendor B first and Vendor A second. Vendor B unit price is INR 102000; Vendor A unit price after the stated warranty uplift is INR 100000."},
+    {"role":"user","text":"What if we split 70/30 between them?"}
+  ],
+  "expected_coreference": {"them":["Vendor B","Vendor A"],"split_percent":[70,30],"quantity":500},
+  "note":"Fixture only. Current app does not load prior-turn scorecards into a new planner request."
+}

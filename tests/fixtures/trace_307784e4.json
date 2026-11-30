@@ -1,0 +1,318 @@
+{
+  "request": "Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.",
+  "brief": {
+    "category": "temperature-controlled clinical trial sample logistics",
+    "summary": "Procurement of temperature-controlled logistics services for clinical trial samples across hospital sites in India, requiring real-time IoT temperature telemetry, Good Distribution Practice (GDP) certification, and less than 24-hour excursion replacement. Compliance with Indian national regulations and international guidelines is essential to maintain sample integrity and regulatory adherence.",
+    "fields": [
+      {
+        "field_id": "organization_identity",
+        "question": "What is the name of your organization and the specific hospital sites involved in this clinical trial sample logistics?",
+        "explanation": "Identifying the organization and specific hospital sites is necessary to tailor logistics solutions to the locations and ensure compliance with local regulations and site-specific requirements.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "organization_identity",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "sample_types",
+        "question": "What types of clinical trial samples will be transported (e.g., blood, tissue, plasma, genomic specimens)?",
+        "explanation": "Different sample types may require different temperature ranges and handling protocols, impacting packaging, transport, and monitoring specifications.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "temperature_ranges_celsius",
+        "question": "What are the required temperature ranges for sample storage and transport (e.g., ambient 15-25\u00b0C, refrigerated 2-8\u00b0C, frozen -20\u00b0C, dry ice -70\u00b0C, cryogenic -150\u00b0C)?",
+        "explanation": "Specifying temperature ranges is critical to selecting appropriate cold chain equipment, packaging, and monitoring systems to maintain sample integrity.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "Ambient (15\u00b0C to 25\u00b0C)",
+            "basis": "public_reference",
+            "source_ids": [
+              "web_d0356d381283"
+            ]
+          },
+          {
+            "value": "Refrigerated (2\u00b0C to 8\u00b0C)",
+            "basis": "public_reference",
+            "source_ids": [
+              "web_d0356d381283"
+            ]
+          },
+          {
+            "value": "Frozen (-20\u00b0C)",
+            "basis": "public_reference",
+            "source_ids": [
+              "web_d0356d381283"
+            ]
+          },
+          {
+            "value": "Dry Ice (-70\u00b0C)",
+            "basis": "public_reference",
+            "source_ids": [
+              "web_d0356d381283"
+            ]
+          },
+          {
+            "value": "Cryogenic (-150\u00b0C and below)",
+            "basis": "public_reference",
+            "source_ids": [
+              "web_d0356d381283"
+            ]
+          }
+        ]
+      },
+      {
+        "field_id": "service_level_excursion_replacement_hours",
+        "question": "What is the maximum allowable time for temperature excursion replacement?",
+        "explanation": "Defining the maximum allowable time for replacing samples after a temperature excursion ensures rapid response to maintain trial integrity and minimize data loss.",
+        "value_type": "integer",
+        "value": 24,
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "< 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "real_time_iot_temperature_telemetry",
+        "question": "Is real-time IoT temperature telemetry required for monitoring during transport and storage?",
+        "explanation": "Real-time IoT telemetry enables continuous monitoring, instant alerts, and audit-ready data to promptly address temperature excursions and ensure compliance.",
+        "value_type": "boolean",
+        "value": true,
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "real-time IoT temperature telemetry",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "gdp_certification_required",
+        "question": "Is Good Distribution Practice (GDP) certification required for the logistics provider?",
+        "explanation": "GDP certification, while not legally mandated in India, is highly recommended and often required by multinational sponsors to ensure quality and compliance in pharmaceutical distribution.",
+        "value_type": "boolean",
+        "value": true,
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "GDP certification",
+        "source_ids": [
+          "web_f2f919e49e5d",
+          "web_24690ebe8edf"
+        ],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "compliance_regulations",
+        "question": "Which regulatory and standards compliance must the logistics service adhere to?",
+        "explanation": "Compliance with applicable regulations and standards ensures legal operation, sample integrity, and acceptance of clinical trial data by regulatory authorities.",
+        "value_type": "string_list",
+        "value": [
+          "Central Drugs Standard Control Organisation (CDSCO) regulations",
+          "Schedule M of Drugs and Cosmetics Rules",
+          "International Council for Harmonisation Good Clinical Practice (ICH-GCP)",
+          "International Air Transport Association (IATA) regulations",
+          "Good Distribution Practice (GDP) standards"
+        ],
+        "origin": "web",
+        "scope": "general",
+        "provided_evidence": "Temperature-controlled logistics for clinical trial samples across hospital sites in India are governed by a combination of international guidelines and national regulations to ensure sample integrity and compliance. International Guidelines: Good Clinical Practice (GCP), IATA regulations. National Regulations in India: CDSCO, Schedule M of the Drugs and Cosmetics Rules. Compliance with IATA and GDP standards is essential. ([web_ca7dcb558f3b],[web_f2f919e49e5d])",
+        "source_ids": [
+          "web_ca7dcb558f3b",
+          "web_f2f919e49e5d"
+        ],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "volume_estimate_samples_per_month",
+        "question": "What is the estimated volume of clinical trial samples to be transported per month?",
+        "explanation": "Knowing the volume helps in planning logistics capacity, frequency, and resource allocation for temperature-controlled transport.",
+        "value_type": "integer",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "transportation_modes",
+        "question": "What modes of transportation will be used for sample logistics (e.g., road, air, courier)?",
+        "explanation": "Different transportation modes have varying impacts on temperature control, transit times, and regulatory requirements.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": [
+          {
+            "value": "Road",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Air",
+            "basis": "illustrative",
+            "source_ids": []
+          },
+          {
+            "value": "Courier",
+            "basis": "illustrative",
+            "source_ids": []
+          }
+        ]
+      },
+      {
+        "field_id": "sites_involved",
+        "question": "Please specify the hospital sites involved in the logistics network.",
+        "explanation": "Exact hospital site details are needed to plan routing, compliance with local site requirements, and coordination for sample pickup and delivery.",
+        "value_type": "string_list",
+        "value": null,
+        "origin": "missing",
+        "scope": "organization_asset",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "documentation_and_chain_of_custody",
+        "question": "Are documented chain-of-custody and audit-ready records required for all sample transfers?",
+        "explanation": "Maintaining chain-of-custody documentation is critical for traceability, regulatory compliance, and audit purposes in clinical trials.",
+        "value_type": "boolean",
+        "value": true,
+        "origin": "web",
+        "scope": "general",
+        "provided_evidence": "Maintaining a documented chain of custody ensures traceability and accountability for clinical trial specimens. This documentation should include shipping manifests, temperature reports, and records of each transfer or handling event. ([web_ca7dcb558f3b])",
+        "source_ids": [
+          "web_ca7dcb558f3b"
+        ],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "excursion_management_protocol",
+        "question": "What is the protocol for managing temperature excursions during transport or storage?",
+        "explanation": "Clear protocols for excursion management, including notification, quarantine, and replacement, are essential to maintain sample integrity and trial validity.",
+        "value_type": "string",
+        "value": null,
+        "origin": "missing",
+        "scope": "general",
+        "provided_evidence": "",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "iot_telemetry_features",
+        "question": "Which features are required from the real-time IoT temperature telemetry system?",
+        "explanation": "Specifying required features such as alerting, data logging, cloud reporting, and regulatory compliance ensures the telemetry system meets operational and compliance needs.",
+        "value_type": "string_list",
+        "value": [
+          "Continuous temperature and humidity monitoring",
+          "Instant alerts for temperature excursions",
+          "Automated regulatory-ready reporting",
+          "Cloud-based dashboard access",
+          "Tamper-proof encrypted logs"
+        ],
+        "origin": "web",
+        "scope": "general",
+        "provided_evidence": "IoT solutions offer features such as real-time dashboards, automated regulatory reports, and instant alerts, facilitating proactive management of temperature-sensitive clinical trial samples. ([web_d0356d381283])",
+        "source_ids": [
+          "web_d0356d381283"
+        ],
+        "required": true,
+        "options": []
+      },
+      {
+        "field_id": "replacement_timeframe_hours",
+        "question": "What is the maximum allowable timeframe for replacing samples after a temperature excursion?",
+        "explanation": "This defines the service level for rapid replacement to avoid trial delays and data loss.",
+        "value_type": "integer",
+        "value": 24,
+        "origin": "request",
+        "scope": "general",
+        "provided_evidence": "< 24-hour excursion replacement.",
+        "source_ids": [],
+        "required": true,
+        "options": []
+      }
+    ],
+    "obligations": [
+      {
+        "requirement": "Compliance with Central Drugs Standard Control Organisation (CDSCO) regulations for import, export, and transport of clinical trial materials within India.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for all clinical trial sample logistics within India.",
+        "source_ids": [
+          "web_ca7dcb558f3b"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Adherence to Schedule M of the Drugs and Cosmetics Rules for Good Manufacturing Practice (GMP) in handling clinical trial materials.",
+        "jurisdiction": "India",
+        "applicability": "Mandatory for pharmaceutical products and clinical trial materials handling and transport.",
+        "source_ids": [
+          "web_ca7dcb558f3b"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Compliance with International Council for Harmonisation Good Clinical Practice (ICH-GCP) guidelines for documentation, traceability, and sample handling.",
+        "jurisdiction": "International",
+        "applicability": "Mandatory for clinical trial conduct and sample management.",
+        "source_ids": [
+          "web_ca7dcb558f3b"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Adherence to International Air Transport Association (IATA) regulations for packaging and transport of biological materials, including dry ice handling.",
+        "jurisdiction": "International",
+        "applicability": "Mandatory for air transport of clinical trial samples.",
+        "source_ids": [
+          "web_ca7dcb558f3b"
+        ],
+        "verification": "sourced_requirement"
+      },
+      {
+        "requirement": "Good Distribution Practice (GDP) standards for quality management, temperature control, traceability, and personnel training in pharmaceutical distribution.",
+        "jurisdiction": "India and International",
+        "applicability": "Highly recommended and often required by sponsors for logistics providers handling clinical trial samples.",
+        "source_ids": [
+          "web_f2f919e49e5d",
+          "web_24690ebe8edf"
+        ],
+        "verification": "sourced_requirement"
+      }
+    ],
+    "limitations": [
+      "GDP certification is not legally mandated in India but is a recognized standard for quality assurance in pharmaceutical logistics.",
+      "Specific Indian regulations for temperature-controlled clinical trial logistics may not be publicly detailed; adherence to international guidelines is essential.",
+      "Exact hospital sites and organization identity are required to tailor logistics solutions and ensure compliance with local requirements."
+    ]
+  }
+}
