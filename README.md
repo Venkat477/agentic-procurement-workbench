@@ -11,7 +11,7 @@ A buyer describes an outcome in chat. The application proposes a dependency grap
 | Reader | Suggested reading |
 |---|---|
 | Manager / product reviewer | This README → [capabilities and gaps](docs/CAPABILITIES.md) → [current review and validation status](docs/PROJECT_REVIEW.md) |
-| Person running a demo | [Setup and configuration](docs/SETUP.md) → [usage and recovery](docs/USAGE.md) |
+| Person running a demo | [Setup and configuration](docs/SETUP.md) → [example requests](#try-example-requests) → [usage and recovery](docs/USAGE.md) |
 | Engineer / architect | [Architecture and diagrams](docs/ARCHITECTURE.md) → [implementation flow](docs/IMPLEMENTATION_FLOW.md) → [repository map](docs/REPOSITORY_MAP.md) |
 | Requirements / security reviewer | [Functional and non-functional requirements](docs/POC_SPEC.md) → [security](SECURITY.md) → [acceptance coverage](docs/E2E_ACCEPTANCE_SPEC.md) |
 | Contributor / repository owner | [Contribution workflow](CONTRIBUTING.md) → [GitHub handoff](docs/GITHUB_HANDOFF.md) |
@@ -73,17 +73,37 @@ Open **http://127.0.0.1:8000**, review **Model settings**, and test the connecti
 
 The application **does not automatically load `.env` files**. [.env.example](.env.example) documents settings without credentials. Saved model settings override shell defaults after initialization. [Setup](docs/SETUP.md) covers providers, search, state paths and troubleshooting.
 
-Try:
+## Try example requests
 
-> Source 500 developer laptops for Hyderabad and Bangalore with at least 32 GB RAM, 1 TB SSD, an 8-core CPU, Linux, delivery within 30 days and a three-year warranty.
+After setup, open **Chat**, choose **New conversation**, and paste one request below. Start with laptops to explore the sample quote comparison; packaging and clinical logistics use public research and also need a configured search provider. See [Setup](docs/SETUP.md) for search configuration.
 
-Approve the plan, complete requirements, review the shortlist, then approve the final RFP and exact recipients. Success means **simulated** distribution. No-match results are valid: explain exclusions and preserve constraints rather than invent a winner.
+### 1. Developer laptops — sample quote comparison
 
-A generic example is:
+```text
+Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days
+```
 
-> Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and less than 24-hour excursion replacement.
+Review the proposed hardware requirements and supply missing CPU, operating-system or other specifications in the confirmation form. The app compares synthetic quotes, explains costs and exclusions, and presents a shortlist for review. A no-match result is valid; review the reasons before revising requirements.
 
-The buyer must supply actual study-approved sample types, temperature, routes, volume and duration. Research can remain blocked when applicability cannot be established. [Usage](docs/USAGE.md) covers the full journey and recovery.
+### 2. Custom packaging — supplier research and quotation request
+
+```text
+Request quotes for 2 million custom-printed eco-friendly e-commerce shipping boxes across multiple sizes delivered to regional warehouses in India, with FSC certification and max 10-day replenishment lead time.
+```
+
+Have dimensions, quantities by size, warehouse locations, printing needs and your definition of “eco-friendly” ready. Include those details in your request where possible, then review the generated confirmation form. This path researches invitation candidates and prepares an RFP/RFQ; it does not collect or score actual packaging bids.
+
+**Known limitation:** a recorded live run of this prompt stopped during requirements evidence validation. Controlled workflow tests cover this scenario, but a successful live end-to-end run is not established. If this happens, use **Retry this step with saved details** or **Stop request**; retry may still fail, and you do not need to weaken your requirements.
+
+### 3. Clinical sample logistics — service requirements and RFP
+
+```text
+Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.
+```
+
+Supply study-approved sample types, transport temperatures, pickup/destination routes, volume and pickup frequency, and contract duration. The app uses a dedicated intake form, researches invitation candidates, and prepares an RFP for review. Example handling conditions are not protocol recommendations, and supplier certifications remain unverified.
+
+For each request, **approve the plan → confirm requirements → review the shortlist or select invitation recipients → approve the final RFP and exact recipients**. Completion means **simulated distribution**; no supplier email, order or payment occurs. Live model/search results can require clarification or remain blocked by evidence gaps. [Usage and recovery](docs/USAGE.md) explains how to continue with saved details.
 
 ## Architecture
 
