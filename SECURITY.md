@@ -18,7 +18,13 @@ Public search is configured separately from the workflow model. Running a local 
 
 Local SQLite files can contain requests, confirmed requirements, model prompts/responses, tool payloads, retrieved excerpts, vendor information, approvals, model settings and role profiles. Normalized sample quotes retain source text/evidence. Databases are not application-encrypted and have no automatic retention policy. Browser conversation IDs identify records; they do not authenticate access. Traces are developer evidence, not a redacted audit export.
 
-Normal credential configuration stores an environment-variable name, not the API-key value. Free-form request/context, provider options, endpoint URLs and profile descriptions are not secret stores and may be persisted or traced. Do not put secrets there. The operating system, model provider and any optional remote Hub have their own security responsibilities.
+Model snapshots and SQLite model settings store an environment-variable name, not the API-key value. **Settings → OpenAI API key** explicitly saves a shared local-app key to a separate `*.credentials.json` file beside the checkpoint database. Writes are atomic with owner-only `0600` permissions; the file is unencrypted and is not an OS keychain or per-user vault. The UI clears the input after submission and never reads the saved value back. Public configuration returns presence/source only; credentials are resolved at call time outside workflow state, prompts and trace exports. OpenAI model errors are sanitized to avoid provider key echoes. The saved file and temporary credential files are excluded from Git and clean exports.
+
+Resolution is saved OpenAI key, then server environment, then literal credential entries in the working-directory `.env`. Removing a saved key restores fallback. The app remains unauthenticated: anyone with access to this local API can replace the shared key. Free-form request/context, provider options, endpoint URLs and profile descriptions are not secret stores and may be persisted or traced. Do not put secrets there. The operating system, model provider and any optional remote Hub have their own security responsibilities.
+
+## Planned decision-provider boundary
+
+The immediate [TypeSafe / Jev or OpenAI Decisions plan](docs/DECISION_MODELS_PLAN.md) is **not integrated**. Enabling a future adapter will send selected request/evidence content to its configured provider, requiring explicit setup, data minimization and review of that provider's data handling. TypeSafe credentials must be separate from OpenAI credentials and excluded from model inputs, checkpoints, traces and exports. Decision confidence cannot grant permissions, authorize supplier actions, waive policy/evidence or replace buyer approval. Any fallback must retain those boundaries. These are implementation requirements, not additional safeguards delivered by this documentation update.
 
 ## Implemented safeguards and limits
 

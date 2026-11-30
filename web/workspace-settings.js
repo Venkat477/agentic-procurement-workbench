@@ -180,7 +180,7 @@ function renderProviders(providers, config) {
   document.getElementById('model-cached-rate').value = config.cached_input_cost_per_1m_tokens ?? '';
   document.getElementById('model-options').value = JSON.stringify(config.provider_options || {}, null, 2);
   providerSelect.value = config.provider;
-  modelStatus.textContent = config.credential_configured ? 'Credential is available or not required for this provider.' : 'No credential detected in the server environment.';
+  modelStatus.textContent = config.credential_configured ? `Credential available (${credentialSourceLabel(config.credential_source)}). Connection has not been tested.` : 'Model configuration is required. Configure the API key above for OpenAI, or the provider credential in the server environment or .env.';
 }
 providerSelect.addEventListener('change', () => {
   const provider = providerCatalog.find(item => item.id === providerSelect.value);
@@ -228,6 +228,65 @@ document.getElementById('save-model').addEventListener('click', async () => {
   } finally { button.dataset.configSaved = 'false'; button.disabled = false; }
 });
 let agentsLoaded = false, agentsLoading = false, modelLoaded = false, modelLoading = false;
+let openaiKeySupported = false, openaiKeySaved = false, openaiKeyBusy = false;
+const openaiKeyInput = document.getElementById('openai-api-key');
+const saveOpenaiKey = document.getElementById('save-openai-key');
+const removeOpenaiKey = document.getElementById('remove-openai-key');
+const keyFeedback = document.getElementById('openai-key-feedback');
+function credentialSourceLabel(source) {
+  return ({saved:'saved in Settings',environment:'server environment',dotenv:'.env file',not_required:'not required',missing:'missing',unavailable:'unavailable'})[source] || 'server configuration';
+}
+function updateKeyControls() {
+  openaiKeyInput.disabled = !openaiKeySupported || openaiKeyBusy;
+  saveOpenaiKey.disabled = !openaiKeySupported || openaiKeyBusy || !openaiKeyInput.value.trim();
+  removeOpenaiKey.disabled = !openaiKeySupported || openaiKeyBusy || !openaiKeySaved;
+}
+function renderOpenaiCredential(status, supported = true) {
+  openaiKeySupported = supported; openaiKeySaved = Boolean(status?.saved);
+  document.getElementById('openai-key-status').textContent = !supported
+    ? 'Restart the server with the updated code to enable API-key configuration.'
+    : status?.configured ? `OpenAI key configured · ${credentialSourceLabel(status.source)}. Connection has not been tested.`
+    : status?.source === 'unavailable' ? 'Saved configuration is unavailable. Replace or remove it, or check the server .env file.'
+    : 'OpenAI configuration is required for OpenAI models and search. Save an API key here or set OPENAI_API_KEY in the server environment or .env.';
+  updateKeyControls();
+}
+openaiKeyInput.addEventListener('input', () => { keyFeedback.textContent = ''; updateKeyControls(); });
+async function saveOpenaiCredential(remove = false) {
+  if (openaiKeyBusy || !openaiKeySupported || (remove ? !openaiKeySaved : !openaiKeyInput.value.trim())) return;
+  openaiKeyBusy = true; updateKeyControls(); keyFeedback.classList.remove('error');
+  keyFeedback.textContent = remove ? 'Removing saved key…' : 'Saving API key…';
+  const value = remove ? null : openaiKeyInput.value.trim();
+  openaiKeyInput.value = '';
+  try {
+    const data = await sendJson('/api/credentials/openai', {api_key:value});
+    renderOpenaiCredential(data.openai_credential);
+    keyFeedback.textContent = remove ? 'Saved key removed. Environment and .env fallback now apply.' : 'API key saved. Use Save and test below to verify the workflow model.';
+    if (providerSelect.value === 'openai') {
+      modelStatus.classList.remove('error');
+      modelStatus.textContent = 'Credential configuration changed. Use Save and test to verify the selected model.';
+    }
+    // Refresh status only; keep unsaved provider/model edits intact.
+    try { const config = await BuyerUI.get('/api/model-config'); renderResearchStatus(config.public_research); }
+    catch { keyFeedback.textContent += ' Research status could not be refreshed.'; }
+  } catch (error) { keyFeedback.textContent = `Could not confirm the credential update: ${error.message} ${remove ? 'Try removing it again.' : 'Re-enter the key to retry.'}`; keyFeedback.classList.add('error'); }
+  finally { openaiKeyBusy = false; updateKeyControls(); }
+}
+saveOpenaiKey.addEventListener('click', () => saveOpenaiCredential());
+removeOpenaiKey.addEventListener('click', () => saveOpenaiCredential(true));
+function renderResearchStatus(research) {
+  const status = document.getElementById('research-status');
+  if (!research) { status.textContent = 'Public research configuration is unavailable from this server.'; return; }
+  if (research.provider === 'invalid configuration') { status.textContent = 'Public research configuration could not be read. Check the server search-provider setting and .env file, then refresh.'; return; }
+  const provider = research.provider === 'tavily' ? 'Tavily' : research.provider === 'openai' ? 'OpenAI' : research.provider;
+  status.textContent = `Active search provider: ${provider}. ${research.credential_configured ? `Credential detected (${credentialSourceLabel(research.credential_source)}). Search connection has not been tested.` : research.provider === 'tavily' ? 'TAVILY_API_KEY is missing from the server environment and .env. Follow the setup steps below.' : 'OpenAI configuration is required for search. Save an OpenAI key above or configure its server environment/.env credential.'}`;
+}
+document.getElementById('refresh-research').addEventListener('click', async () => {
+  const button = document.getElementById('refresh-research'); button.disabled = true;
+  const status = document.getElementById('research-status'); status.textContent = 'Checking server research configuration…';
+  try { const config = await BuyerUI.get('/api/model-config'); renderResearchStatus(config.public_research); renderOpenaiCredential(config.openai_credential, config.credential_settings_supported === true); }
+  catch { status.textContent = 'Could not read research configuration. Check that the server is running, then refresh again.'; }
+  finally { button.disabled = false; }
+});
 async function loadAgents() {
   if (agentsLoaded || agentsLoading) return; agentsLoading = true;
   try { const agents = await BuyerUI.get('/api/agents'); renderAgents(agents.agents || [], agents.source); agentsLoaded = true; }
@@ -240,12 +299,12 @@ async function loadModelSettings() {
   if (modelLoaded || modelLoading) return; modelLoading = true;
   const save = document.getElementById('save-model'); save.disabled = true;
   try { const [providers, config] = await Promise.all([BuyerUI.get('/api/providers'), BuyerUI.get('/api/model-config')]);
-    const research = config.public_research;
-    document.getElementById('research-status').textContent = research
-      ? `Public web research: ${research.provider}. ${research.credential_configured ? 'Credential configured; service connection has not been verified.' : 'Not configured. Set TAVILY_API_KEY or OPENAI_API_KEY on the server.'} Workflow model settings also apply to requirement and RFP drafting.`
-      : 'Public research configuration is unavailable from this server.';
+    renderResearchStatus(config.public_research);
+    renderOpenaiCredential(config.openai_credential, config.credential_settings_supported === true);
     renderProviders(providers.providers || [], config.config || {}); modelLoaded = true; save.disabled = false; }
   catch { modelStatus.textContent = 'Settings could not be loaded. ';
+    document.getElementById('openai-key-status').textContent = 'Credential status could not be loaded. Retry loading Settings.';
+    document.getElementById('research-status').textContent = 'Research configuration could not be loaded. Try refreshing its status.';
     const retry = BuyerUI.element('button', 'sample', 'Try again'); retry.type = 'button'; retry.onclick = loadModelSettings; modelStatus.append(retry); }
   finally { modelLoading = false; }
 }

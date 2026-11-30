@@ -130,7 +130,7 @@ function renderResult(wrapper, data) {
   const title = document.createElement('span'); title.className = 'card-title'; title.textContent = 'Your procurement request';
   const status = document.createElement('span'); status.className = 'status';
   const statusLabels = {awaiting_plan_approval:'Plan review', awaiting_agent_approval:'Approval needed', awaiting_external_input:'Input needed', awaiting_clarification:'Your answer needed', awaiting_user_decision:'Your decision needed', needs_clarification:'Your answer needed', planning:'Planning', planned:'Plan ready', completed:'Complete', failed:'Retry needed', cancelled:'Stopped'};
-  status.textContent = data.approval?.origin === 'planner_validation' ? 'Try again' : statusLabels[data.status] || data.status || 'Complete';
+  status.textContent = requiresSavedDetailsRetry(data) ? 'Retry needed' : statusLabels[data.status] || data.status || 'Complete';
   head.append(title, status);
   const agents = document.createElement('div'); agents.className = 'agents';
   const plannedAgentNames = [...new Set((data.plan || []).map(step => step.agent?.name || availableAgents.find(candidate => candidate.agent_id === step.agent_id)?.name || step.agent_id))];
@@ -162,7 +162,7 @@ function renderResult(wrapper, data) {
   const isPlannerFailure = isClarification && data.approval?.origin === 'planner_failure';
   const isAgentFailure = isClarification && data.approval?.origin === 'agent_failure';
   const retrySavedApprovals = isClarification && data.approval?.retry_saved_approvals === true;
-  const plannerRetryOnly = isPlannerValidation || isPlannerFailure || isAgentFailure;
+  const plannerRetryOnly = requiresSavedDetailsRetry(data);
   const hasSavedContextRetry = isClarification && data.approval?.can_retry_with_confirmed_context === true;
   const answer = document.createElement('div'); answer.className = 'answer'; answer.textContent = data.answer || (data.approval?.type === 'plan_approval' ? 'Execution is paused until you approve this plan.' : isPlannerFailure ? 'The planner could not reach the configured model. Retry when the connection is available; your requirements remain saved.' : isPlannerValidation ? 'The supervisor tried to repair the workflow automatically, but an agent-contract issue remains. Your request and confirmed requirements are saved; no new input is needed.' : retrySavedApprovals ? 'I can check saved approvals, or you can answer the question below.' : hasSavedContextRetry ? 'Your confirmed requirements are saved. Answer only if a new detail is needed; otherwise retry planning with them.' : isClarification ? 'I need your answer before I can update the workflow.' : data.approval?.type === 'workflow_continue' ? 'The requested goal is not complete yet. Choose whether I should keep working.' : data.approval?.type === 'external_input' ? 'Additional input is needed to continue.' : (data.approval_required ? 'Waiting for approval to continue.' : ''));
   const planSummary = document.createElement('div'); planSummary.className = 'plan-summary'; planSummary.textContent = data.plan_summary || '';

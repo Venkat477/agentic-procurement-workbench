@@ -19,6 +19,7 @@ SECRET_PATTERNS = {
 def local_only(path):
     return (any(part in LOCAL_DIRS or part.endswith('.egg-info') for part in path.parts)
             or path.name == '.DS_Store' or path.suffix in LOCAL_SUFFIXES
+            or path.name.endswith('.credentials.json') or path.name.startswith('.credential-')
             or any(suffix in path.name for suffix in ('.sqlite-', '.sqlite3-', '.db-'))
             or (path.name.startswith('.env') and path.name != '.env.example'))
 

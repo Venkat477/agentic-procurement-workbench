@@ -251,6 +251,43 @@ class WorkflowTraceStore(TraceConversationMemory):
             ).fetchone()
         return str(row[0]) if row and row[0] else None
 
+    def get_conversation_trace(self, conversation_id: str) -> dict[str, Any] | None:
+        """Export every stored payload in one consistent, read-only snapshot."""
+        with sqlite_connection(self.path, timeout=self.SQLITE_TIMEOUT_SECONDS) as connection:
+            connection.row_factory = sqlite3.Row
+            connection.execute("BEGIN")
+            rows = connection.execute(
+                "SELECT * FROM workflow_trace_runs WHERE conversation_id = ? ORDER BY created_at, run_id",
+                (conversation_id,),
+            ).fetchall()
+            if not rows:
+                return None
+            runs = {}
+            for row in rows:
+                run = dict(row)
+                usage = run.pop("usage_json")
+                run.update(usage=json.loads(usage) if usage else None, events=[])
+                runs[run["run_id"]] = run
+            events = connection.execute(
+                """SELECT events.event_id, events.run_id, events.event_name, events.timestamp, events.payload_json
+                   FROM workflow_trace_events events
+                   JOIN workflow_trace_runs runs ON runs.run_id = events.run_id
+                   WHERE runs.conversation_id = ? ORDER BY events.event_id""",
+                (conversation_id,),
+            )
+            for event in events:
+                runs[event["run_id"]]["events"].append({
+                    "event_id": event["event_id"], "event_name": event["event_name"],
+                    "timestamp": event["timestamp"], "payload": json.loads(event["payload_json"]),
+                })
+            for run in runs.values():
+                run["event_count"] = len(run["events"])
+        return {
+            "schema_version": 1, "export_scope": "conversation", "conversation_id": conversation_id,
+            "exported_at": datetime.now(timezone.utc).isoformat(), "run_count": len(runs),
+            "event_count": sum(run["event_count"] for run in runs.values()), "runs": list(runs.values()),
+        }
+
     def get_run_events(self, run_id: str) -> list[dict[str, Any]]:
         with sqlite_connection(self.path, timeout=self.SQLITE_TIMEOUT_SECONDS) as connection:
             rows = connection.execute(

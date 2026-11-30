@@ -14,6 +14,7 @@ The implementation uses Python, LangGraph/LangChain, Pydantic, SQLite and a vani
 | `agents/`, `procurement_research/` | Business capabilities: sample procurement and public-research-to-RFP stages |
 | Domain helpers and `tools/` | Deterministic rules, provenance, quote normalization, calculations and restricted tool facades |
 | `checkpoint.py`, `trace_store.py`, `trace_memory.py` | Durable local workflow state, trace events and bounded conversation projection |
+| `credentials.py`, `model_config.py`, `model_runtime.py` | Separate credential storage/resolution, non-secret model snapshots and invocation-time authentication |
 
 The graph does not branch on India, clinical logistics, packaging or a supplier name. Domain scope/profile selection belongs to catalog/agent helpers. Adding an agent is not sufficient by itself: its schemas, tool grants, input/approval contracts, scope and completion contribution must be valid.
 
@@ -123,7 +124,8 @@ Membership and quote checks establish provenance. They do not establish source a
 | Store / context | Content and boundary |
 |---|---|
 | LangGraph checkpoint SQLite | Request, plan/manifests, input gates, outputs/generations, approvals and pending interrupts |
-| Model/profile tables in checkpoint DB | Local configuration and editable role descriptions/guidance; no built-in credential vault |
+| Model/profile tables in checkpoint DB | Model selection, credential-variable names and editable role guidance; no API-key values |
+| Separate `*.credentials.json` file | Explicitly saved OpenAI key, atomic `0600` writes, unencrypted and shared by this local app; excluded from Git/export |
 | Trace SQLite | Conversation/run indexes, events, model/tool payloads, available usage and saved result snapshots |
 | Normalized quote SQLite | Source hashes, citations, normalized fixture values and retained original text |
 | Ordinary conversation memory | Up to three eligible turns, with compaction and a combined serialized character budget |
@@ -140,11 +142,25 @@ The default memory budget is 18,000 serialized characters, not a token-aware lon
 | `POST /api/agents/{id}/profile` | Edit local description/guidance or reset; not tool/schema/grant changes |
 | `GET /api/providers`, `GET /api/model-config` | Provider choices and public configuration / research status |
 | `POST /api/model-config`, `POST /api/model-config/test` | Save settings / test the configured model |
+| `POST /api/credentials/openai` | Save a write-only shared local key with `{"api_key":"…"}`, or remove with `{"api_key":null}`; returns presence/source only |
 | `POST /api/chat`, `POST /api/chat/stream` | Start a request; streaming requires a conversation ID |
 | `POST /api/chat/resume`, `POST /api/chat/resume/stream` | Resume a saved run and current gate |
 | `GET /api/traces/conversations`, `/runs`, `/events`, `/run`, `/event` | History summaries, pagination, saved current result and expanded payloads |
+| `GET /api/traces/export?conversation_id=…` | Read-only snapshot of every persisted run and full event payload in one conversation; 400 for missing ID, 404 for unknown ID |
 
 Trace endpoints above share the `/api/traces/` prefix. API bodies are bounded to 2 MB. SSE sends trace/result/error activity. The interface has no authentication, production rate limiting or versioned public API compatibility guarantee. Do not expose it to an untrusted network.
+
+Conversation export uses one SQLite read snapshot, without History's event pagination or summary limits. The UI fetches it only on an explicit copy action, ignores responses for a superseded ID and offers selectable JSON if clipboard access fails. It exports saved data only and does not resume a workflow or upload the contents.
+
+New-chat endpoints validate model credentials before starting a run and return HTTP 409 with `code: model_configuration_required` when missing. OpenAI calls resolve the separate Settings key before environment and working-directory `.env` values. Credentials are read at invocation time, outside pinned model snapshots/checkpoints; worker contexts also supply the resolver to default OpenAI research. The separate local file has owner-only permissions and is unencrypted. See [Setup](SETUP.md) for precedence and [Security](../SECURITY.md) for boundaries.
+
+## Planned decision-model integration — immediate P0
+
+The [TypeSafe / Jev or OpenAI Decisions workstream](DECISION_MODELS_PLAN.md) will add a provider-neutral decision interface for eligible classification and bounded-judgment calls. It is **not part of the current runtime**. Inventory every decision site across request routing, capability relevance, requirements/evidence, supplier roles and outcome/recovery paths; keep domain questions in their registered capability/helper owners.
+
+The proposed path is: current evidence plus a versioned task contract → configured decision adapter → typed result validation and calibrated abstention → existing controller/domain checks. Unsupported, uncertain or failed decisions fall back within a bounded budget to the existing model path or a buyer question. Full plan/RFP generation and deterministic computations remain on their current paths. A choice such as `complete` cannot bypass receipt, evidence, dependency or approval barriers.
+
+Plan to pin provider/model/task versions and record validated decisions with the step generation, so resume does not silently reroute completed work. Add per-task switches, provider-specific credential resolution and separate decision/fallback trace metrics. Benchmark before activation; this architecture proposal does not establish speed, accuracy or an available Settings option. Future acceptance is [E2E-18](E2E_ACCEPTANCE_SPEC.md#e2e-18--decision-model-routing-planned).
 
 ## Extension boundaries
 

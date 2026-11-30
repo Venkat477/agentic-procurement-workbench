@@ -4,7 +4,6 @@ from __future__ import annotations
 from contextlib import contextmanager
 from contextvars import ContextVar
 import json
-import os
 from time import perf_counter
 from typing import Any
 import uuid
@@ -15,6 +14,7 @@ from pydantic import ValidationError
 
 from .model_config import ModelConfig, PROVIDER_BY_ID
 from .evidence_contract import evidence_response_schema
+from .credentials import CredentialConfigurationError, current_credentials, credential_context
 
 _invocation_config: ContextVar[dict[str, Any] | None] = ContextVar('invocation_model_config', default=None)
 _invocation_clarifications: ContextVar[list | None] = ContextVar('invocation_buyer_clarifications', default=None)
@@ -68,12 +68,27 @@ def buyer_clarifications():
     return _invocation_clarifications.get() or []
 
 
-def configured_model(snapshot: dict[str, Any], max_retries: int = 1):
+class CredentialSafeModel:
+    """Keep provider authentication responses (which can echo key fragments) out of traces."""
+    def __init__(self, model):
+        self._model = model
+
+    def with_structured_output(self, *args, **kwargs):
+        return CredentialSafeModel(self._model.with_structured_output(*args, **kwargs))
+
+    async def ainvoke(self, *args, **kwargs):
+        try:
+            return await self._model.ainvoke(*args, **kwargs)
+        except Exception as error:
+            if getattr(error, 'status_code', None) == 401 or type(error).__name__ == 'AuthenticationError':
+                raise CredentialConfigurationError('The OpenAI API key was rejected. Update the OpenAI configuration in Settings, then retry.') from None
+            raise RuntimeError(f'OpenAI model request failed ({type(error).__name__}). Check the model, endpoint and service connection, then retry.') from None
+
+
+def configured_model(snapshot: dict[str, Any], max_retries: int = 1, credentials=None):
     config = ModelConfig(**snapshot)
     provider = PROVIDER_BY_ID[config.provider]
-    secret = os.environ.get(config.api_key_env, '') if config.api_key_env else ''
-    if config.api_key_env and not secret:
-        raise RuntimeError(f'Model credential is missing. Set {config.api_key_env}.')
+    secret = (credentials or current_credentials()).require_model(config)
     kwargs = {'model': config.model, 'model_provider': config.provider, 'temperature': config.temperature,
               'timeout': 60, 'max_retries': max_retries, **config.provider_options}
     if config.base_url:
@@ -81,12 +96,17 @@ def configured_model(snapshot: dict[str, Any], max_retries: int = 1):
     if secret and provider['key_arg']:
         kwargs[provider['key_arg']] = secret
     try:
-        return init_chat_model(**kwargs)
+        model = init_chat_model(**kwargs)
+        return CredentialSafeModel(model) if config.provider == 'openai' else model
     except ImportError as error:
         raise RuntimeError(f"Install the selected provider integration: {provider['package']}") from error
+    except Exception as error:
+        if config.provider == 'openai':
+            raise RuntimeError(f'OpenAI model configuration could not be initialized ({type(error).__name__}). Check Settings.') from None
+        raise
 
 
-async def invoke_with_model_config(hub, agent_id, inputs, version, tool_version, config, clarifications=None, trace_context=None):
+async def invoke_with_model_config(hub, agent_id, inputs, version, tool_version, config, clarifications=None, trace_context=None, credentials=None):
     token = _invocation_config.set(config)
     history_token = _invocation_clarifications.set(clarifications)
     calls = []
@@ -94,7 +114,8 @@ async def invoke_with_model_config(hub, agent_id, inputs, version, tool_version,
     trace_token = _invocation_trace_context.set(trace_context)
     try:
         invoke = getattr(hub, 'invoke_versioned', None)
-        result = await invoke(agent_id, inputs, version, tool_version) if callable(invoke) else await hub.invoke(agent_id, inputs)
+        with credential_context(credentials):
+            result = await invoke(agent_id, inputs, version, tool_version) if callable(invoke) else await hub.invoke(agent_id, inputs)
         if calls:
             if isinstance(result, dict) and '__agent_result__' in result:
                 observed = result.get('__agent_observability__') or {}

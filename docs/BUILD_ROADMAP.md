@@ -2,6 +2,12 @@
 
 “In source” means implemented in this workspace. Automated coverage, live-service acceptance and production readiness are different claims. The acceptance matrix is maintained in [E2E_ACCEPTANCE_SPEC.md](E2E_ACCEPTANCE_SPEC.md); current cleanup evidence is in [PROJECT_REVIEW.md](PROJECT_REVIEW.md).
 
+## Immediate priority — P0: decision and classification models
+
+Integrate **TypeSafe / Jev or OpenAI Decisions** for suitable decision/classification tasks across procurement, with reduced workflow latency as the objective. This is the next implementation workstream and is **not integrated today**. The scope includes an inventory of every decision site, request and capability routing, intake/evidence/requirement classification, supplier-role classification, and outcome/recovery decisions.
+
+Deliver the inventory and baseline first, then a common adapter with provider-specific credentials, per-task contracts, abstention/fallback, trace metrics, shadow evaluation and measured rollout. Preserve deterministic calculations, evidence/approval gates and general-model generation. Provider selection and speedup claims require per-task quality and p50/p95 latency evidence, including fallback overhead. See [Decision Models Plan](DECISION_MODELS_PLAN.md) for scope, rollout and completion criteria; [E2E-18](E2E_ACCEPTANCE_SPEC.md#e2e-18--decision-model-routing-planned) is planned acceptance, not passing coverage.
+
 ## Implemented and covered locally
 
 | Area | Implemented behavior | Evidence boundary |
@@ -11,13 +17,14 @@
 | Local laptop sourcing | Synthetic SOP, quote/history discovery, supported file normalization, independent qualification checks, TCO and shortlist explanations | Real fixture agents/tools in the regression suite; not live enterprise records |
 | Generic procurement | Fixed clinical intake; dynamic questions for other categories; public search, vendor selection with demo emails, visible invitation shortlist, compliance-aware RFP and simulated distribution | Four-category graph tests, recorded intake repair and eight-candidate/two-recipient replay; controlled model/search responses; live grounding unverified |
 | Completion | Exact approved RFP/recipients and per-recipient receipts; missing evidence keeps the request open | Local simulated receipts; no supplier messages or orders |
-| Buyer UI | Collapsible approved plan, progressive results, typed forms, linked evidence and saved-history recovery | Static API checks and a DOM harness; current DOM rerun blocked by unavailable dependency. Historical DOM passes are separate from current browser acceptance. |
-| Observability | Model/tool events, timing, available token/cost metrics, pinned versions and process build identity | Local trace store; cost rates are never guessed |
+| Buyer UI | Clickable welcome examples, aligned chat/composer, fixed collapsible navigation, progressive results, typed forms, linked evidence, research setup/status and saved-history recovery | 38 DOM checks passed; desktop Chrome verified the earlier layout, 150% zoom, settings and example-to-plan/reject path. The earlier [live report](LIVE_E2E_REVIEW.md) covers the complete laptop happy path; current checks and limits are in [Project Review](PROJECT_REVIEW.md). |
+| Observability | Model/tool events, timing, available token/cost metrics, pinned versions, build identity and full conversation trace copy/export | API/DOM export checks and recorded live-run HTTP/SQLite parity; native clipboard readback was not verified. Cost rates are never guessed |
+| OpenAI configuration | Settings save/remove, environment/`.env` fallback, explicit pre-planning failure and retained draft when missing | Resolver/API/DOM tests and fresh graph restore with a rotated synthetic key; no key in checkpoints/traces. Shared unencrypted owner-only file; fresh backend browser save/remove and live authentication are not established. |
 | Modularity | Thin public runner; separate planning phases, workflow transitions, tool domains, catalog contracts and UI components | Full regression suite, unchanged catalog comparison, build/hash and source-bundle checks |
 
 ## Priority work before an operational demonstration
 
-1. Run the live-model and browser acceptance cases against reachable services. Verify planner selection, current legal/source grounding, all approval stages, refreshing a pending review, dropped-stream recovery and mobile layout. Model/search probes previously failed with connection errors and browser access was unavailable.
+1. Extend live-model/browser acceptance beyond the [completed laptop journey](LIVE_E2E_REVIEW.md). Its plan, confirmation, shortlist/RFP approvals, saved review reloads and simulated receipts passed. Generic research/legal grounding, live failure/replan and dropped-stream recovery, mobile layout and accessibility remain outstanding.
 2. Restart the intended server build and verify `/api/health` before the demonstration. A test that creates a fresh graph instance is not an OS-process crash test.
 3. Publish and execute the supplied `.github/workflows/check.yml`, inspect its actual results, and configure branch protection. The CI definition now exists; no remote CI pass or enforced release gate is implied. Add dependency locking and a repeatable deployment artifact before operational use.
 

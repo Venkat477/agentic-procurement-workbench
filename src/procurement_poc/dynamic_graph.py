@@ -144,7 +144,7 @@ class DynamicWorkflowGraph(
 
     def _get_base_model(self, config_snapshot: dict[str, Any] | None = None) -> Any:
         snapshot = config_snapshot or asdict(self.model_config.load())
-        return configured_model(snapshot, max_retries=self.max_retries)
+        return configured_model(snapshot, max_retries=self.max_retries, credentials=self.model_config.credentials)
 
     def _build(self, checkpointer: AsyncSqliteSaver) -> Any:
         graph = StateGraph(GraphState)

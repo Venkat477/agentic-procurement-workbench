@@ -45,13 +45,14 @@ const BuyerUI = (() => {
   }
   function nearBottom() { return chat.scrollHeight - chat.clientHeight - chat.scrollTop < 100; }
   function scrollIfFollowing(following) { if (following) chat.scrollTop = chat.scrollHeight; }
-  function summary(id, result) {
+  function summary(id, result, inputConfirmed = false) {
     if (!result || typeof result !== 'object') return '';
     const number = value => Number.isFinite(value) ? value : null;
-    if (id === 'procurement_requirements_researcher') return `Requirements ready for confirmation. ${result.missing_requirements?.length ?? 0} missing details to answer. ${result.research_complete === false ? 'Compliance research remains unresolved and must be resolved before final RFP approval.' : 'Review the proposed requirements and sources.'}`;
+    if (id === 'procurement_requirements_researcher') return `${inputConfirmed ? 'Your details are confirmed and saved.' : `Requirements ready for confirmation. ${result.missing_requirements?.length ?? 0} missing details to answer.`} ${result.research_complete === false ? 'Compliance research remains unresolved and must be resolved before final RFP approval.' : 'Review the proposed requirements and sources.'}`;
     if (id === 'procurement_supplier_researcher') return `${result.candidates?.length ?? 0} potential suppliers found. Review their contacts and outstanding evidence; qualification is still pending.`;
     if (id === 'procurement_rfp_author') return result.requires_buyer_approval ? `RFP prepared for ${result.selected_suppliers?.length ?? 0} recipients. Review the document before approving simulated distribution.` : 'More evidence is needed before the RFP can be approved.';
     if (id === 'sop_requirements_analyst') {
+      if (inputConfirmed) return 'Purchasing policy checked. Your details are confirmed and saved.';
       const missing = result.missing_requirements?.length;
       return missing ? `Purchasing policy checked. ${missing} details need your confirmation.` : 'Purchasing policy checked. Review the proposed requirements before we continue.';
     }
@@ -92,7 +93,7 @@ const BuyerUI = (() => {
         const state = element('span', 'step-state', 'Waiting'); const detail = element('p', 'step-output');
         row.append(name, state, detail);
         if (step) step.row.replaceWith(row); else list.appendChild(row);
-        step = {row, name, state, detail, generation, done: new Set(), expected: null, failed: new Set()}; steps.set(id, step);
+        step = {row, name, state, detail, generation, agentId: event.agent_id, response: null, inputConfirmed: false, done: new Set(), expected: null, failed: new Set()}; steps.set(id, step);
       }
       return step;
     };
@@ -119,7 +120,7 @@ const BuyerUI = (() => {
           const step = stepFor(event);
           if (step) {
             const item = event.fan_out_index ?? 'single';
-            if (event.event === 'agent_completed') { step.done.add(item); step.failed.delete(item); step.detail.textContent = summary(event.agent_id, event.response); }
+            if (event.event === 'agent_completed') { step.done.add(item); step.failed.delete(item); step.response = event.response; step.detail.textContent = summary(event.agent_id, step.response, step.inputConfirmed); }
             if (event.event === 'agent_failed') step.failed.add(item);
             const multiple = event.fan_out_index != null;
             const all = !multiple ? step.done.has('single') : step.expected != null && step.done.size === step.expected;
@@ -131,6 +132,13 @@ const BuyerUI = (() => {
             for (const item of wrapper.querySelectorAll('.plan [data-step-id]')) {
               if (item.dataset.stepId === event.step_id) { const state = item.querySelector('.plan-state'); if (state) state.textContent = step.state.textContent; }
             }
+          }
+        }
+        if (event.event === 'external_input_received') {
+          const step = steps.get(event.step_id || event.agent_id);
+          if (step && (event.step_generation == null || event.step_generation === step.generation)) {
+            step.inputConfirmed = true;
+            step.detail.textContent = summary(step.agentId, step.response, true);
           }
         }
         const messages = {

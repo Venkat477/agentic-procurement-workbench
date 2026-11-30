@@ -4,6 +4,10 @@ This inventory describes source behavior, not live-service certification. The ru
 
 `available` means the local implementation is usable for its declared scope. `conditional` means inputs, approval or external dependencies are required. Neither label means production-ready or independently validated in a live deployment.
 
+## Immediate planned capability: decision-model integration
+
+**TypeSafe / Jev or OpenAI Decisions integration is the P0 next workstream, not a registered or connected capability.** Review every decision/classification site and migrate suitable bounded request routing, requirement/evidence classification, supplier-role and workflow outcome/recovery judgments. A common adapter, per-task provider evaluation, abstention/fallback, credentials and trace metrics are planned. The 17-agent catalog is unchanged. Deterministic scoring/validation, approval authority and open-ended generation keep their existing responsibilities. See [scope and acceptance](DECISION_MODELS_PLAN.md).
+
 ## Sample procurement capabilities
 
 These nine entries are restricted to the declared laptop/computer sample scope. The catalog guard applies to downstream capabilities as well as intake; selecting a later agent cannot bypass category eligibility.
@@ -58,7 +62,8 @@ They are registered, referenced by tests and documented enterprise scenarios, so
 | Recovery | Saved typed inputs, clarification/replan, retry/stop, fresh graph-instance restore | Complete OS-process crash matrix, multi-process resume ownership |
 | Evidence | Source membership, quotes, missing-text handling and exact confirmed-value projection | Deterministic legal reasoning, universal semantic/numeric consistency |
 | Memory | Local bounded conversation context and verified approval artifacts for allowed same-scope replans | Authenticated long-term user/tenant preferences and unlimited history |
-| Observability | Local event APIs/UI, build identity, available latency/tokens and configured price estimates | Automatic cost/rate discovery, full redaction, metrics backend or retention policy |
-| UI | Local chat, graph/progress, typed gates, candidate selection, history and settings | File upload, production user management, verified mobile/accessibility acceptance |
+| Observability | Local event APIs/UI, full conversation trace copy/export, build identity, available latency/tokens and configured price estimates | Automatic cost/rate discovery, full redaction, metrics backend or retention policy |
+| UI | Clickable welcome examples, aligned chat/composer, fixed collapsible navigation, graph/progress, typed gates, candidate selection and saved-history recovery | File upload, production user management, comprehensive mobile/accessibility acceptance |
+| Configuration | Write-only OpenAI key save/remove, environment/`.env` fallback, model connection test, missing-key request failure with retained draft, research provider/status | Shared unencrypted local key file; no authenticated per-user vault or Tavily key-entry UI. Live browser save/remove and authentication with the new backend remain unverified |
 
 No paid purchase, supplier contact, contract, ERP write, telemetry integration, certificate validation or real supplier qualification occurs. See [requirements](POC_SPEC.md), [architecture](ARCHITECTURE.md) and [current validation](PROJECT_REVIEW.md) for evidence and remaining work.

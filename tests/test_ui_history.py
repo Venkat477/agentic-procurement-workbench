@@ -99,6 +99,45 @@ class UIHistoryTests(unittest.TestCase):
         # Existing full export remains available for diagnostic clients.
         self.assertIn('data', self.request('/api/traces/events?run_id=run')[1]['events'][0])
 
+    def test_conversation_export_keeps_all_runs_and_full_payloads_without_paging_or_mutation(self):
+        expected = [self.saved(status='cancelled')]
+        for index in range(135):
+            expected.append(self.event('agent_model_completed', prompt='full prompt ' * 1000,
+                                       response={'index': index, 'text': '<script>untrusted</script>温度'},
+                                       usage={'input_tokens': index, 'output_tokens': 10}))
+        second = self.store.record_event({'kind': 'workflow_result', 'data': {
+            'run_id': 'second', 'status': 'completed', 'outputs': {'document': {'body': 'entire document'}},
+        }}, 'conversation')
+        self.store.record_event({'kind': 'trace_event', 'event': 'agent_completed', 'run_id': 'unrelated',
+                                 'response': 'must not leak'}, 'another-conversation')
+        before = self.store.list_runs('conversation')
+        status, trace = self.request('/api/traces/export?conversation_id=conversation')
+        self.assertEqual(status, 200)
+        self.assertEqual(trace['schema_version'], 1)
+        self.assertEqual(trace['export_scope'], 'conversation')
+        self.assertEqual(trace['conversation_id'], 'conversation')
+        self.assertEqual(trace['run_count'], 2)
+        self.assertEqual(trace['event_count'], 137)
+        self.assertEqual([run['run_id'] for run in trace['runs']], ['run', 'second'])
+        self.assertEqual(trace['runs'][0]['event_count'], 136)
+        self.assertEqual([event['payload'] for event in trace['runs'][0]['events']], expected)
+        self.assertEqual(trace['runs'][1]['events'][0]['payload'], second)
+        ids = [event['event_id'] for run in trace['runs'] for event in run['events']]
+        self.assertEqual(ids, sorted(set(ids)))
+        self.assertEqual(trace['runs'][0]['status'], 'cancelled')
+        self.assertEqual(trace['runs'][1]['status'], 'completed')
+        self.assertEqual(self.store.list_runs('conversation'), before)
+        self.assertNotIn('must not leak', json.dumps(trace))
+        self.assertEqual(json.loads(json.dumps(trace)), trace)
+
+    def test_conversation_export_requires_an_existing_exact_conversation_id(self):
+        self.saved()
+        for url in ['/api/traces/export', '/api/traces/export?conversation_id=%20%20']:
+            self.assertEqual(self.request(url)[0], 400)
+        for value in ['missing', 'run', 'conversation%27%20OR%201%3D1--']:
+            self.assertEqual(self.request('/api/traces/export?conversation_id=' + value)[0], 404)
+        self.assertIsNone(self.store.get_conversation_trace('missing'))
+
     def test_static_assets_are_allowlisted_and_revalidated(self):
         template = (Path(__file__).resolve().parents[1] / 'web/shell.html').read_text()
         scripts = re.findall(r'<script defer src="/([a-z-]+\.js)"></script>', template)

@@ -213,9 +213,10 @@ class ResearchedRFP(StrictModel):
 def compile_brief(request, context, brief: ProcurementBrief, research, *, missing_organization_identity=False):
     sources = source_catalog(research)
     inventory = context.get('organization_assets', [])
-    inventory_text = json.dumps(inventory, ensure_ascii=False).casefold()
+    inventory_names = {str(asset[key]).casefold() for asset in inventory if isinstance(asset, dict)
+                       for key in ('name', 'id') if asset.get(key)}
     context_text = json.dumps(context, ensure_ascii=False).casefold()
-    properties, values, questions = {}, {}, []
+    properties, values, questions, omitted_options = {}, {}, [], []
     for field in brief.fields:
         if field.field_id in properties:
             raise ValueError('Research generated duplicate requirement identifiers.')
@@ -243,10 +244,18 @@ def compile_brief(request, context, brief: ProcurementBrief, research, *, missin
         elif field.required:
             questions.append(field.question)
         options = []
-        for option in field.options:
+        # Boolean controls already offer true/false. Model-supplied suggestions
+        # cannot add choices or establish evidence and are never rendered. Ignore
+        # this redundant metadata without weakening validation of the field itself
+        # or of inventory/citation-backed choices for other field types.
+        for option in ([] if field.value_type == 'boolean' else field.options):
+            if option.basis == 'organization_inventory' and option.value.casefold() not in inventory_names:
+                # Optional UI suggestions are not buyer answers. Discard unsupported
+                # choices without inventing a different provenance or blocking intake.
+                if field.field_id not in omitted_options:
+                    omitted_options.append(field.field_id)
+                continue
             validate_sources(option.source_ids, sources)
-            if option.basis == 'organization_inventory' and option.value.casefold() not in inventory_text:
-                raise ValueError('A suggested organization asset is not present in its supplied inventory.')
             if option.basis == 'public_reference' and not option.source_ids:
                 raise ValueError('A public option requires a retrieved citation.')
             options.append({'value': option.value, 'basis': option.basis, 'source_ids': option.source_ids})
@@ -268,6 +277,10 @@ def compile_brief(request, context, brief: ProcurementBrief, research, *, missin
         if obligation.get('kind') == 'buyer_requirement' and all(field in values for field in obligation['buyer_field_ids']):
             obligation.update(confirmed_requirement(obligation, values))
     evidence_gaps = ['Some sources have citations only. Their contents could not be retrieved; compliance claims using them still need review.'] if any(not s.get('excerpt') for s in sources.values()) else []
+    if omitted_options:
+        evidence_gaps.append('Unverified inventory suggestions were omitted for: ' +
+                             '; '.join(properties[key]['title'] for key in omitted_options) +
+                             ' Confirm your actual requirements; no matching asset was supplied.')
     unresolved = [o for o in obligations if applicability_gap(o)]
     if unresolved:
         evidence_gaps.append('Confirm your scope now. Some researched compliance claims remain unresolved; final RFP approval is blocked until their applicability is resolved.')

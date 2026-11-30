@@ -1,6 +1,39 @@
 # GitHub handoff and manager review
 
-Recommended repository/folder name: **`agentic-procurement-workbench`**. The Python distribution uses that name; the import package remains `procurement_poc` for compatibility. Start with a private repository for review. Repository visibility, licensing and collaborator access are owner decisions.
+Repository/folder name: **`agentic-procurement-workbench`**. The Python distribution uses that name; the import package remains `procurement_poc` for compatibility. Repository visibility, licensing and collaborator access are owner decisions.
+
+## Update the existing repository
+
+The local Git checkout is `artifacts/agentic-procurement-workbench/` in the original PoC workspace. Its configured `origin` is `https://github.com/Venkat477/agentic-procurement-workbench.git`, and the local branch is `main`. Source/documentation changes are synchronized there; local databases, `.env` and saved credentials remain excluded. Remote availability, current permissions and CI results are not established by inspecting this local checkout.
+
+The current change set covers welcome examples and chat/navigation consistency, saved-progress messaging, full conversation trace copy/export, OpenAI key configuration with environment/`.env` fallback, and recovery from unsupported inventory suggestions in generated intake forms. Setup, usage, architecture, security, acceptance and review documents describe the resulting behavior and remaining live checks.
+
+The documentation also adds an **immediate P0 plan for TypeSafe / Jev or OpenAI Decisions integration** across decision/classification tasks. Include [Decision Models Plan](DECISION_MODELS_PLAN.md) in the review. No decision-model adapter or measured speedup is part of this change set; the roadmap defines the inventory, provider comparison, fallback and acceptance work still to implement.
+
+From the Git checkout, inspect the changes and run the checks using an installed project environment:
+
+```sh
+git status --short
+git diff --stat
+git diff --check
+make check
+make test-ui
+```
+
+The most recent implementation pass recorded **178 Python tests and 38 DOM tests passed**, plus browser completion of all three default examples through final-RFP approval and simulated distribution; see [Project Review](PROJECT_REVIEW.md) for run IDs, builds and scope. The review records a remaining clinical certification-classification wording limitation. UI key save/remove remains a separate acceptance case; existing configured credentials successfully supported the live model journeys. Before a demonstration, restart the backend and refresh the browser.
+
+After reviewing the files, the current change set can be committed and pushed with:
+
+```sh
+git add -u
+git add docs/LIVE_E2E_REVIEW.md docs/DECISION_MODELS_PLAN.md src/procurement_poc/credentials.py tests/test_credentials.py tests/fixtures/trace_207f5589.json
+git diff --cached --stat
+git diff --cached --check
+git commit -m "Improve procurement setup and UX, fix intake recovery, and document decision-model plan"
+git push origin HEAD
+```
+
+Inspect staged contents before committing. `*.credentials.json`, temporary `.credential-*` files, `.env`, databases and raw traces must stay out of Git. These commands are instructions for the next publication step; updating documentation does not commit, push or establish a remote CI result. Do not reinitialize this checkout or recreate its repository.
 
 ## Prepare a clean source copy
 
@@ -25,9 +58,9 @@ Inspect the resulting file list and content. The guard does not prove all confid
 
 Move the clean named directory to your preferred development location, or rename the original working directory after stopping its server. Do not copy `.venv` between paths: recreate it and install the project in the new location. Keep local history backups separate from GitHub. If the original working folder is renamed, its `.data` remains local and must continue to be ignored.
 
-## Initialize and publish
+## Initialize a new repository only
 
-Run these from the clean named directory. Replace `YOUR_GITHUB_USERNAME` with the intended personal account. Authenticate through the official CLI/browser flow; never paste a token into chat or source files.
+Use this section only for a new destination without an existing Git repository. Run these from a clean named export directory. Replace `YOUR_GITHUB_USERNAME` with the intended account. Authenticate through the official CLI/browser flow; never paste a token into chat or source files.
 
 ```sh
 gh auth login --hostname github.com

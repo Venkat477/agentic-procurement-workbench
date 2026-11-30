@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .sqlite_utils import sqlite_connection
+from .credentials import CredentialStore
 
 
 PROVIDERS: tuple[dict[str, str], ...] = (
@@ -63,6 +64,7 @@ class ModelConfigStore:
 
     def __init__(self, database_path: str | Path) -> None:
         self.path = Path(database_path)
+        self.credentials = CredentialStore(self.path.with_suffix(".credentials.json"))
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with sqlite_connection(self.path) as connection:
             connection.execute("CREATE TABLE IF NOT EXISTS model_config (config_id INTEGER PRIMARY KEY CHECK(config_id = 1), payload TEXT NOT NULL)")
@@ -140,5 +142,12 @@ class ModelConfigStore:
             raise ValueError("Provider options cannot override core model, endpoint, or credential settings")
 
     @staticmethod
-    def public(config: ModelConfig) -> dict[str, Any]:
-        return {**asdict(config), "credential_configured": not config.api_key_env or bool(os.environ.get(config.api_key_env))}
+    def public(config: ModelConfig, credentials: CredentialStore | None = None) -> dict[str, Any]:
+        credentials = credentials or CredentialStore()
+        name = config.api_key_env or ("OPENAI_API_KEY" if config.provider == "openai" else "")
+        status = credentials.status(name)
+        if config.provider == "openai" and credentials.status()["source"] == "saved":
+            status = credentials.status()
+        if config.provider != "openai" and name == "OPENAI_API_KEY":
+            status = CredentialStore(dotenv_path=credentials.dotenv_path).status(name)
+        return {**asdict(config), "credential_configured": status["configured"], "credential_source": status["source"]}

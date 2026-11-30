@@ -112,6 +112,12 @@ For each evaluation, specify:
 
 Prefer measurable pass criteria: exact normalized numbers or stated rounding tolerance; zero unauthorized rows; no invented values; complete fan-out count; correct citation for each critical field; no unsupported winner; and explicit error/clarification where evidence is inadequate. Keep expected outputs outside the runtime input corpus.
 
+### Planned decision-model benchmark fixtures
+
+For the immediate P0 [TypeSafe / Jev or OpenAI Decisions workstream](DECISION_MODELS_PLAN.md), build reviewed examples for each inventoried decision/classification family. Each example should identify task/contract version, input evidence and provenance, permitted labels, reviewed expected label or abstention, rationale and error severity. Include balanced negative/ambiguous cases and adversarial source instructions; model-generated labels alone are not ground truth.
+
+Keep calibration/tuning and held-out evaluation sets separate, grouped by source/request so near-duplicates do not leak across splits. Record provider/model/task versions and benchmark conditions alongside quality, latency and fallback results. Use synthetic or sanitized procurement content; never embed API keys or private traces. No benchmark files are added by the roadmap update, and existing supplier/compliance fixtures do not certify real-world truth.
+
 ## 7. Adding a new procurement example
 
 Use this sequence when the category or scenario changes:

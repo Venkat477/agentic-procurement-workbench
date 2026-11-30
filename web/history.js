@@ -1,6 +1,47 @@
 /* History requests use selection generations so late responses cannot replace current work. */
 let historyGeneration = 0, runsGeneration = 0, traceGeneration = 0, recoveryGeneration = 0;
 let selectedHistoryRun = '', selectedHistoryConversation = '', recoveryLoading = false;
+let traceCopyGeneration = 0;
+const traceCopyId = document.getElementById('trace-copy-conversation-id');
+const traceCopyButton = document.getElementById('history-copy-trace');
+const traceCopyStatus = document.getElementById('trace-copy-status');
+const traceCopyFallback = document.getElementById('trace-copy-fallback');
+const traceCopyText = document.getElementById('trace-copy-text');
+function resetTraceCopy(id = traceCopyId.value) {
+  ++traceCopyGeneration; traceCopyId.value = id;
+  traceCopyButton.disabled = !id.trim(); traceCopyButton.textContent = 'Copy entire conversation trace';
+  traceCopyStatus.textContent = ''; traceCopyFallback.hidden = true; traceCopyText.value = '';
+}
+async function copyConversationTrace() {
+  const id = traceCopyId.value.trim();
+  if (!id || traceCopyButton.disabled) return;
+  const generation = ++traceCopyGeneration;
+  const current = () => generation === traceCopyGeneration && traceCopyId.value.trim() === id;
+  traceCopyButton.disabled = true; traceCopyButton.textContent = 'Copying…';
+  traceCopyStatus.textContent = 'Loading every saved run and event…';
+  traceCopyFallback.hidden = true; traceCopyText.value = '';
+  try {
+    const trace = await BuyerUI.get(`/api/traces/export?conversation_id=${encodeURIComponent(id)}`);
+    if (!current()) return;
+    if (trace.conversation_id !== id || !Array.isArray(trace.runs)) throw new Error('The returned trace does not match this conversation.');
+    const text = JSON.stringify(trace, null, 2);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      if (current()) traceCopyStatus.textContent = `Copied ${trace.run_count} runs and ${trace.event_count} events for ${id}. Includes everything saved at export time.`;
+    } catch {
+      if (!current()) return;
+      traceCopyFallback.hidden = false; traceCopyText.value = text; traceCopyText.focus(); traceCopyText.select();
+      traceCopyStatus.textContent = 'Clipboard access is unavailable. Press Ctrl+C or Command+C to copy the selected full trace below.';
+    }
+  } catch (error) {
+    if (current()) traceCopyStatus.textContent = error.message === 'Not found'
+      ? 'This server needs to restart before full trace export is available. Restart the local app and reload this page.'
+      : `Could not copy the trace: ${error.message} Check the conversation ID and try again.`;
+  } finally {
+    if (current()) { traceCopyButton.disabled = false; traceCopyButton.textContent = 'Copy entire conversation trace'; }
+  }
+}
 async function loadTraceHistory(preferredConversationId) {
   const generation = ++historyGeneration; ++runsGeneration; ++traceGeneration;
   historyStatus.textContent = 'Loading…';
@@ -14,6 +55,7 @@ async function loadTraceHistory(preferredConversationId) {
       option.value = conversation.conversation_id; historyConversation.append(option);
     }
     if (!conversations.length) {
+      selectedHistoryConversation = ''; resetTraceCopy('');
       showHistoryEmpty(historyRuns, 'No saved requests yet.'); showHistoryEmpty(historyDetail, 'Your request history will appear here.');
       historyStatus.textContent = 'No history yet'; return;
     }
@@ -28,6 +70,7 @@ async function loadConversationRuns(id) {
   if (!id) return;
   const prior = selectedHistoryConversation === id ? selectedHistoryRun : '';
   selectedHistoryConversation = id;
+  resetTraceCopy(id);
   showHistoryEmpty(historyRuns, 'Loading requests…'); if (!prior) showHistoryEmpty(historyDetail, 'Select a request to inspect its events.');
   try {
     const data = await BuyerUI.get(`/api/traces/runs?conversation_id=${encodeURIComponent(id)}`);

@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 from ..model_config import ModelConfigStore, PROVIDERS
 from ..web_search import WebSearch
+from ..credentials import CredentialConfigurationError
 from ..supervisor import ProcurementSupervisor
 from ..runtime_identity import BUILD_ID
 from pathlib import Path
@@ -112,7 +113,7 @@ def handler_for(
                             )
                         except Exception:
                             logging.exception("Could not persist the workflow failure event")
-                    body = json.dumps({"message": str(error), "error_type": type(error).__name__}, ensure_ascii=False)
+                    body = json.dumps({"message": str(error), "error_type": type(error).__name__, "code": getattr(error, "code", None)}, ensure_ascii=False)
                     try:
                         await asyncio.to_thread(send_frame, f"event: error\ndata: {body}\n\n")
                     except (BrokenPipeError, ConnectionResetError):
@@ -154,13 +155,22 @@ def handler_for(
             if path == "/api/model-config":
                 config = supervisor.model_config.load()
                 try:
-                    research = {**WebSearch().configuration(), "connection_verified": False}
-                except ValueError:
+                    research = {**WebSearch(credentials=supervisor.model_config.credentials).configuration(), "connection_verified": False}
+                except (ValueError, CredentialConfigurationError):
                     research = {"provider": "invalid configuration", "credential_configured": False, "connection_verified": False}
-                self._json(200, {"config": ModelConfigStore.public(config), "public_research": research})
+                self._json(200, {"config": ModelConfigStore.public(config, supervisor.model_config.credentials), "public_research": research,
+                                 "credential_settings_supported": True, "openai_credential": supervisor.model_config.credentials.status()})
                 return
             if path == "/api/traces/conversations":
                 self._json(200, {"conversations": supervisor.trace_store.list_conversations()})
+                return
+            if path == "/api/traces/export":
+                conversation_id = str((query.get("conversation_id") or [""])[0]).strip()
+                if not conversation_id:
+                    self._json(400, {"error": "conversation_id is required"})
+                    return
+                trace = supervisor.trace_store.get_conversation_trace(conversation_id)
+                self._json(200 if trace else 404, trace or {"error": "No saved trace found for this conversation ID."})
                 return
             if path == "/api/traces/runs":
                 conversation_id = str((query.get("conversation_id") or [""])[0]).strip()
@@ -247,14 +257,25 @@ def handler_for(
                 except Exception as error:
                     self._json(500, {"error": f"Request failed: {error}"})
                 return
-            if path not in {"/api/chat", "/api/chat/stream", "/api/chat/resume", "/api/chat/resume/stream", "/api/model-config", "/api/model-config/test"}:
+            if path not in {"/api/chat", "/api/chat/stream", "/api/chat/resume", "/api/chat/resume/stream", "/api/model-config", "/api/model-config/test", "/api/credentials/openai"}:
                 self._json(404, {"error": "Not found"})
                 return
             try:
                 payload = self._payload()
+                if path == "/api/credentials/openai":
+                    origin = self.headers.get("Origin")
+                    if (self.headers.get_content_type() != "application/json"
+                            or (origin and (urlparse(origin).scheme not in {"http", "https"} or urlparse(origin).netloc != self.headers.get("Host")))):
+                        self._json(403, {"error": "Save credentials from this application's Settings page using JSON."})
+                        return
+                    if set(payload) != {"api_key"}:
+                        raise ValueError("Supply api_key, or null to remove the saved key.")
+                    supervisor.model_config.credentials.save_openai(payload["api_key"])
+                    self._json(200, {"openai_credential": supervisor.model_config.credentials.status()})
+                    return
                 if path == "/api/model-config":
                     saved = supervisor.model_config.save(payload)
-                    self._json(200, {"config": ModelConfigStore.public(saved)})
+                    self._json(200, {"config": ModelConfigStore.public(saved, supervisor.model_config.credentials)})
                     return
                 if path == "/api/model-config/test":
                     result = runtime.run(supervisor.test_model())
@@ -282,6 +303,7 @@ def handler_for(
                     raise ValueError("Enter a procurement requirement first")
                 if not isinstance(context, dict):
                     raise ValueError("Context must be a JSON object")
+                supervisor.model_config.credentials.require_model(supervisor.model_config.load())
                 if path == "/api/chat/stream":
                     conversation_id = str(payload.get("conversation_id", "")).strip()
                     if not conversation_id:
@@ -298,6 +320,8 @@ def handler_for(
                     return
                 result = runtime.run(supervisor.handle(request, context=context, run_id=payload.get("run_id")))
                 self._json(200, result)
+            except CredentialConfigurationError as error:
+                self._json(409, {"error": str(error), "code": error.code})
             except (ValueError, TypeError, json.JSONDecodeError) as error:
                 self._json(400, {"error": str(error)})
             except Exception as error:

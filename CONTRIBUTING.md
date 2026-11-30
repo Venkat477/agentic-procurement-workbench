@@ -14,6 +14,8 @@ Start with [README](README.md), [requirements](docs/POC_SPEC.md), [architecture]
 
 ## Required checks
 
+The immediate planned TypeSafe / Jev or OpenAI Decisions integration must follow the [decision-model plan](docs/DECISION_MODELS_PLAN.md) and future [E2E-18 checks](docs/E2E_ACCEPTANCE_SPEC.md#e2e-18--decision-model-routing-planned). Inventory all decision/classification sites, keep deterministic/approval controls authoritative, and require measured task-level quality and latency before activation. A new provider or model label alone is not evidence of a faster or equivalent workflow.
+
 ```sh
 make build-web
 make check

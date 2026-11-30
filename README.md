@@ -57,6 +57,12 @@ flowchart LR
 
 The LLM selects and interprets. Application code owns arithmetic, validation, scheduling, provenance checks and approval enforcement. Buyers own business inputs and approval decisions. Legal/source interpretation remains imperfect model-assisted research and needs review.
 
+## Immediate planned work: decision models
+
+**P0 / next implementation priority:** integrate **TypeSafe / Jev or OpenAI Decisions** to speed up decision and classification tasks across the project. Inventory every task, covering request/category routing, capability relevance, requirement and evidence classification, supplier roles, and workflow outcome/recovery decisions; migrate suitable bounded judgments through a common provider interface.
+
+This integration is **planned, not implemented**. Select providers using measured latency, accuracy and cost, with explicit abstention and fallback to the existing model path. Deterministic calculations, evidence checks and buyer approvals remain enforced by application code. No speed improvement is claimed until procurement benchmarks establish it. See the [decision-model integration plan](docs/DECISION_MODELS_PLAN.md) and [roadmap](docs/BUILD_ROADMAP.md).
+
 ## Quick start
 
 Use a source checkout with **Python 3.11+**; Python 3.13 is the locally exercised environment. Node.js is needed for JavaScript/DOM checks, not to serve the application; CI specifies Node 24.
@@ -65,17 +71,27 @@ Use a source checkout with **Python 3.11+**; Python 3.13 is the locally exercise
 cd agentic-procurement-workbench
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
-export OPENAI_API_KEY="your-key"
 make run
 ```
 
-Open **http://127.0.0.1:8000**, review **Model settings**, and test the connection. The configurable default workflow model is `gpt-4.1-mini`. Interactive planning requires a compatible structured-output model and reachable service, including for the sample laptop journey.
+Open **http://127.0.0.1:8000**, save your key under **Settings → OpenAI API key**, then use **Workflow model configuration → Save and test**. The configurable default workflow model is `gpt-4.1-mini`. Interactive planning requires a compatible structured-output model and reachable service, including for the sample laptop journey. **Settings → Web research** explains Tavily key setup and shows the active search provider's credential status.
 
-The application **does not automatically load `.env` files**. [.env.example](.env.example) documents settings without credentials. Saved model settings override shell defaults after initialization. [Setup](docs/SETUP.md) covers providers, search, state paths and troubleshooting.
+OpenAI credentials use **saved Settings key → server environment → `.env`**. Without a key, a new OpenAI request stops before planning with an “OpenAI configuration is required” message and a Settings action; the draft is retained. Saved keys are shared by this local app, stored in a separate unencrypted file with owner-only permissions, and excluded from traces/Git/export. Credential values can fall back to `.env` in the server's working directory; other settings in [.env.example](.env.example) still need shell exports. Saved model settings override shell defaults after initialization. [Setup](docs/SETUP.md) covers providers, search, storage and troubleshooting.
+
+## Workspace controls
+
+| Screen | Getting started |
+|---|---|
+| Chat | Click a welcome example or enter your requirement. Review the proposed plan before agents run; confirmation forms collect missing details. The composer uses plain language, with no advanced JSON tab. |
+| Navigation | Collapse or expand the fixed sidebar; its preference survives reload. Chat messages, review cards and the composer share the same content width. |
+| Settings | Save/replace/remove an OpenAI key, configure the workflow model and use **Save and test**. Web research shows the active provider and credential source; Tavily still requires its own environment/`.env` key. |
+| History | Reopen a saved request or use **Copy entire conversation trace** for a selected/pasted conversation ID. Export includes all persisted runs and full event payloads, with a manual-copy fallback. Review sensitive contents before sharing. |
+
+After updating the code, restart the backend and refresh the browser. An older backend disables OpenAI key entry with a restart notice. [Usage](docs/USAGE.md) explains recovery and full trace export.
 
 ## Try example requests
 
-After setup, open **Chat**, choose **New conversation**, and paste one request below. Start with laptops to explore the sample quote comparison; packaging and clinical logistics use public research and also need a configured search provider. See [Setup](docs/SETUP.md) for search configuration.
+After setup, open **Chat**, choose **New conversation**, and click an example card to start planning, or enter your own requirement. The same example requests are listed below for copying. Start with laptops to explore the sample quote comparison; packaging and clinical logistics use public research and also need a configured search provider. See [Setup](docs/SETUP.md) for search configuration.
 
 ### 1. Developer laptops — sample quote comparison
 
@@ -141,7 +157,7 @@ One async event loop serves the threaded HTTP transport. The graph is domain-ind
 | Operations | Single-process server and SQLite; no HA, distributed resume lock, production action-idempotency guarantee, load benchmark or availability SLA. |
 | Observability | Local events, available usage and optional cost estimates; no Langfuse/OpenTelemetry integration or guaranteed cost accounting. |
 
-**Unresolved acceptance:** fresh live-model research success, current legal applicability, real-browser layout/recovery, external Hub integration and crash/restart behavior remain separate from deterministic tests. Earlier traces include real failures; sanitized cases and [historical investigations](docs/history/TRACE_INVESTIGATIONS.md) are retained. The [current review](docs/PROJECT_REVIEW.md) states what ran and what did not.
+**Validation boundary:** the recorded [desktop Chrome laptop journey](docs/LIVE_E2E_REVIEW.md) completed with a live model and simulated distribution. The latest implementation checks passed **175 Python tests and 38 DOM tests**. Browser checks also covered the updated chat layout, navigation and example-to-plan/reject path. Fresh live packaging/clinical research, legal applicability, failure recovery, mobile/accessibility, external Hub and process-crash acceptance remain open. The new OpenAI key controls still need browser save/remove and live authentication checks against a restarted backend. The [current review](docs/PROJECT_REVIEW.md) separates these results from [historical investigations](docs/history/TRACE_INVESTIGATIONS.md).
 
 ## Requirements and assumptions
 

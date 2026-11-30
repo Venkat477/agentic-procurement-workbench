@@ -15,6 +15,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from .tools import _traced_tool_call
 from .public_sources import read_public_source
 from .model_runtime import observed_model_call
+from .credentials import current_credentials
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -41,18 +42,28 @@ def public_url(value: str) -> str:
 
 class WebSearch:
     """Provider endpoints are fixed infrastructure; queries/jurisdictions come from the model."""
-    def __init__(self, provider=None, transport=None, source_reader=None):
-        self.provider = provider or os.getenv('PROCUREMENT_WEB_SEARCH_PROVIDER', 'auto')
-        if self.provider == 'auto':
-            self.provider = 'tavily' if os.getenv('TAVILY_API_KEY') else 'openai'
-        if self.provider not in {'tavily', 'openai'}:
+    def __init__(self, provider=None, transport=None, source_reader=None, credentials=None):
+        self._provider = provider or os.getenv('PROCUREMENT_WEB_SEARCH_PROVIDER', 'auto')
+        self._credentials = credentials
+        if self._provider not in {'auto', 'tavily', 'openai'}:
             raise ValueError('Unsupported web-search provider. Choose auto, tavily, or openai.')
         self.transport = transport or self._post
         self.source_reader = source_reader or read_public_source
 
+    @property
+    def credentials(self):
+        return self._credentials or current_credentials()
+
+    @property
+    def provider(self):
+        if self._provider == 'auto':
+            return 'tavily' if self.credentials.resolve('TAVILY_API_KEY')[0] else 'openai'
+        return self._provider
+
     def configuration(self):
         env = 'TAVILY_API_KEY' if self.provider == 'tavily' else os.getenv('PROCUREMENT_WEB_SEARCH_KEY_ENV', 'OPENAI_API_KEY')
-        return {'provider': self.provider, 'credential_configured': bool(os.getenv(env)),
+        status = self.credentials.status(env)
+        return {'provider': self.provider, 'credential_configured': status['configured'], 'credential_source': status['source'],
                 'model': os.getenv('PROCUREMENT_WEB_SEARCH_MODEL', 'gpt-4.1-mini') if self.provider == 'openai' else None}
 
     @staticmethod
@@ -109,7 +120,7 @@ class WebSearch:
         if not config['credential_configured']:
             raise RuntimeError('Public web research is not configured. Set TAVILY_API_KEY or the OpenAI web-search credential.')
         if self.provider == 'tavily':
-            response = self.transport('https://api.tavily.com/search', os.environ['TAVILY_API_KEY'],
+            response = self.transport('https://api.tavily.com/search', self.credentials.resolve('TAVILY_API_KEY')[0],
                                       {'query': query, 'search_depth': 'advanced', 'max_results': 6,
                                        'include_answer': False, 'include_raw_content': False})
             records = response.get('results', [])
@@ -117,7 +128,7 @@ class WebSearch:
         elif self.provider == 'openai':
             with observed_model_call('openai', config['model'], 'Public web search', [{'role':'user','content':query}]) as span:
                 response = self.transport('https://api.openai.com/v1/responses',
-                    os.environ[os.getenv('PROCUREMENT_WEB_SEARCH_KEY_ENV', 'OPENAI_API_KEY')], {
+                    self.credentials.resolve(os.getenv('PROCUREMENT_WEB_SEARCH_KEY_ENV', 'OPENAI_API_KEY'))[0], {
                         'model': config['model'], 'store': False, 'tools': [{'type': 'web_search'}], 'tool_choice': 'required',
                         'include': ['web_search_call.action.sources'], 'max_output_tokens': 1800,
                         'input': 'Search public sources for this question. Prefer original official sources. Cite factual statements. '

@@ -26,6 +26,8 @@ htmlcov/
 *.db-*
 *.pem
 *.key
+*.credentials.json
+.credential-*
 .aws/
 .ssh/
 coverage/

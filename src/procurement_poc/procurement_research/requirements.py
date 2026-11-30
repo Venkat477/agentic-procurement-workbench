@@ -31,6 +31,7 @@ service-level limits and other constraints; do not re-ask already answered quest
 Provide relevant options only from the supplied inventory, cited public references, or explicitly illustrative
 suggestions. Do not invent 'available' dimensions, sites, warehouses, temperatures, campus area or contract years.
 For an organization inventory option use its exact supplied name or identifier. Explain any incomplete coverage.
+For boolean fields return options: []; the form supplies Yes/No choices. True and false are not inventory assets.
 Never supply a default for a missing clinical/technical safety requirement. Classify each obligation by kind:
 legal_requirement needs applicable legal evidence; buyer_requirement comes from identified buyer_field_ids;
 recommendation is an optional suggested practice, not an established legal mandate. Use unclassified only
@@ -41,6 +42,7 @@ options. Cite only returned source IDs; a commercial blog is not a legal authori
 A location alone does not identify an organization's campus. Ask for its company/site before researching its area.
 Public campus area needs explicit buyer confirmation of identity, footprint, units, usable versus built-up area.
 For fields provided by the request/context, include the exact supporting excerpt in provided_evidence.
+Prefer the shortest exact supporting clause; never join non-adjacent request fragments into a purported quote.
 Return each field's actual typed value, not a JSON-encoded string. For multi-select answers use string_list
 and an array in value. Use literal null for missing answers. Preserve units in question labels.
 Mark the scope organization_asset for any field describing an organization's own campus, site, warehouse or

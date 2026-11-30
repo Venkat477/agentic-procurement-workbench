@@ -9,8 +9,8 @@
 :root { color-scheme: light; --ink: #142b3b; --muted: #667985; --line: #dce5e8; --paper: #f5f8f8; --teal: #087e78; --teal-dark: #06645f; --blue-pale: #e9f3f4; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.shell { min-height: 100vh; display: grid; grid-template-columns: 270px minmax(0, 1fr); }
-aside { background: #102e3b; color: #edf7f6; padding: 26px 16px; min-height: 100vh; }
+.shell { --sidebar-width: 270px; --conversation-width: 850px; min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+aside { background: #102e3b; color: #edf7f6; padding: 22px 16px; min-height: 100vh; }
 .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: .01em; font-size: 17px; }
 .mark { width: 34px; height: 34px; border-radius: 10px; background: #31b9a8; color: #083b3b; display: grid; place-items: center; font-weight: 900; }
 .side-nav { display: grid; gap: 6px; margin-top: 34px; }
@@ -111,14 +111,7 @@ button { font: inherit; }
 .send { border: 0; border-radius: 9px; padding: 9px 15px; color: white; background: var(--teal); cursor: pointer; font-weight: 650; }
 .send:hover { background: var(--teal-dark); }
 .send:disabled { opacity: .55; cursor: wait; }
-.advanced { margin-top: 10px; }
-.advanced summary { font-size: 12px; color: #607680; }
-.advanced-grid { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; margin-top: 10px; align-items: start; }
-.advanced-grid label { color: #5d717a; font-size: 12px; }
 .field-help { display: block; color: var(--muted); font-size: 11px; line-height: 1.45; margin-top: 4px; }
-.advanced-grid input, .advanced-grid textarea { border: 1px solid var(--line); border-radius: 7px; width: 100%; padding: 8px; margin-top: 4px; font-size: 12px; }
-.advanced-grid textarea { min-height: 90px; font-family: ui-monospace, monospace; }
-.advanced-grid label:last-child { grid-column: 1 / -1; }
 .sample { border: 1px solid #b8d5d2; background: white; color: var(--teal-dark); padding: 6px 9px; border-radius: 7px; cursor: pointer; font-size: 11px; }
 .error { color: #a73535; }
 .settings-button { border: 1px solid #b7d8d5; color: var(--teal-dark); background: #e9f7f5; padding: 7px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
@@ -184,6 +177,14 @@ button { font: inherit; }
 .history-toolbar { display: flex; align-items: end; gap: 12px; margin: 16px 0 12px; }
 .history-toolbar label { flex: 1; color: var(--muted); font-size: 12px; }
 .history-toolbar select { display: block; width: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 9px; color: var(--ink); background: white; font: inherit; font-size: 13px; }
+.history-export { margin-bottom: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.history-export-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.history-export-actions label { flex: 1 1 280px; min-width: 0; }
+.history-export-actions button { max-width: 100%; white-space: normal; }
+.history-export label, .history-export p { font-size: 12px; }
+.history-export p { margin: 8px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.history-export input, .history-export textarea { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.history-export textarea { font-family: monospace; font-size: 12px; resize: vertical; }
 .history-layout { display: grid; grid-template-columns: minmax(220px, 310px) minmax(0, 1fr); gap: 12px; min-height: 300px; }
 .history-runs, .history-detail { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: auto; }
 .history-runs { max-height: 68vh; padding: 8px; }
@@ -205,7 +206,7 @@ button { font: inherit; }
 .history-event details { margin: 7px 0 0; }
 .history-event pre { max-height: 260px; }
 @media (max-width: 760px) { .settings-grid { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .shell { display: block; } aside { display: flex; align-items: center; gap: 14px; min-height: auto; padding: 9px 12px; position: sticky; top: 0; z-index: 10; } .brand { flex: 0 0 auto; font-size: 13px; } .mark { width: 30px; height: 30px; } .side-nav { display: flex; overflow-x: auto; gap: 3px; margin: 0; } .side-nav button { white-space: nowrap; padding: 7px 8px; font-size: 11px; } .side-nav .nav-icon { width: auto; margin-right: 4px; } .side-note { display: none; } main { min-height: 100dvh; padding-top: 20px; } header { align-items: flex-start; } .badge { display: none; } .bubble { max-width: 94%; } .advanced-grid { grid-template-columns: 1fr; } .history-layout { grid-template-columns: 1fr; } .agent-card-grid { grid-template-columns: 1fr; } .requirements-form, .requirements-form fieldset { grid-template-columns: 1fr; } .approval-actions { justify-content: stretch; } .approval-actions button { flex: 1 1 auto; } .history-runs { max-height: 30vh; } .history-detail { max-height: none; } .hub-agent-detail { min-height: 320px; padding: 16px; } }
+@media (max-width: 760px) { header { align-items: flex-start; } .badge { display: none; } .bubble { max-width: 94%; } .history-layout { grid-template-columns: 1fr; } .agent-card-grid { grid-template-columns: 1fr; } .requirements-form, .requirements-form fieldset { grid-template-columns: 1fr; } .approval-actions { justify-content: stretch; } .approval-actions button { flex: 1 1 auto; } .history-runs { max-height: 30vh; } .history-detail { max-height: none; } .hub-agent-detail { min-height: 320px; padding: 16px; } }
 
 /* Consistent buyer workspace: one scroll surface, one decision card, optional diagnostics. */
 [hidden] { display: none !important; }
@@ -217,7 +218,6 @@ header { flex-shrink: 0; padding-bottom: 16px; }
 #chat { min-height: 0; overscroll-behavior: contain; padding: 12px 4px 24px; scrollbar-gutter: stable; }
 #agents-view, #settings-view, #history-view { overflow: auto; }
 .composer { flex-shrink: 0; margin-top: 8px; }
-.composer .advanced { margin: 4px 6px 10px; }
 .message { max-width: 850px; gap: 10px; margin: 20px auto; }
 .assistant .bubble { max-width: 100%; background: transparent; border: 0; box-shadow: none; padding: 0 2px; font-size: 14px; color: #405b64; }
 .result-card, .trace-panel, .buyer-progress { width: 100%; margin-top: 0; }
@@ -273,9 +273,6 @@ header { flex-shrink: 0; padding-bottom: 16px; }
 button:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #87c6bd; outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: wait; }
 @media (max-width: 760px) {
-  .shell { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  aside { position: static; min-width: 0; padding: 10px; }
-  .brand > span:last-child { display: none; }
   main { height: 100%; min-height: 0; padding: 14px 12px 12px; }
   .subtitle { font-size: 12px; }
   header { gap: 8px; }
@@ -290,6 +287,52 @@ button:disabled { opacity: .55; cursor: wait; }
   .buyer-step { grid-template-columns: 1fr; }
   .step-state { grid-row: 2; }
   .bubble { max-width: 95%; }
+}
+/* Matching columns keep welcome, conversation, and composer aligned, including scrollbar space. */
+#chat, .composer-region { padding-left: 12px; padding-right: 12px; overflow-y: auto; scrollbar-gutter: stable both-edges; }
+.composer-region { flex-shrink: 0; padding-top: 8px; padding-bottom: 4px; }
+.message, .welcome, .composer { width: 100%; max-width: var(--conversation-width); margin-left: auto; margin-right: auto; }
+.composer { margin-top: 0; }
+#message-input { max-height: 28dvh; }
+.sample-requests { display: grid; gap: 12px; margin-top: 24px; text-align: left; }
+.sample-request { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 16px; width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--ink); text-align: left; cursor: pointer; }
+.sample-request:hover { background: #f0f9f7; border-color: #81b8a3; }
+.sample-request strong { font-size: 15px; }
+.sample-request-copy { grid-column: 1 / -1; font-size: 13px; color: #405b64; }
+.sample-request small { font-size: 11px; color: var(--muted); }
+.sample-request-action { grid-column: 2; grid-row: 1; align-self: center; font-size: 12px; color: var(--teal-dark); }
+.sidebar-heading { display: flex; align-items: center; gap: 8px; }
+.brand { min-width: 0; flex: 1; font-size: 15px; }
+.mark { flex-shrink: 0; }
+.brand-label { line-height: 1.3; }
+#sidebar-toggle { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 36px; border: 1px solid #315b65; border-radius: 8px; background: #1b4652; color: #edf7f6; font-size: 26px; cursor: pointer; }
+#workspace-sidebar { position: sticky; top: 0; height: 100dvh; align-self: start; overflow: auto; }
+.sidebar-backdrop { display: none; }
+.sidebar-collapsed { --sidebar-width: 76px; }
+.sidebar-collapsed aside { padding-left: 12px; padding-right: 12px; }
+.sidebar-collapsed .brand, .sidebar-collapsed .nav-label, .sidebar-collapsed .side-note { display: none; }
+.sidebar-collapsed .sidebar-heading { justify-content: center; }
+.sidebar-collapsed .side-nav button { text-align: center; padding: 12px 8px; }
+.sidebar-collapsed .nav-icon { width: auto; font-size: 19px; }
+.research-settings { flex-shrink: 0; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 18px; font-size: 13px; }
+.research-settings h3 { margin: 0; font-size: 16px; }
+.research-settings pre { font-size: 12px; }
+.research-settings a { color: var(--teal-dark); }
+#openai-api-key { display: block; width: 100%; max-width: 560px; margin-top: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+#openai-key-feedback:empty { display: none; }
+#settings-panel { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .shell, .shell.sidebar-collapsed { --sidebar-width: 60px; }
+  #workspace-sidebar { position: fixed; left: 0; top: 0; width: min(270px, calc(100vw - 48px)); z-index: 20; }
+  .sidebar-collapsed #workspace-sidebar { width: var(--sidebar-width); padding-left: 6px; padding-right: 6px; }
+  .shell:not(.sidebar-collapsed) .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 19; border: 0; background: #102e3b66; }
+  main { grid-column: 2; min-width: 0; padding-left: 8px; padding-right: 8px; }
+  h1 { font-size: 20px; }
+  #chat, .composer-region { padding-left: 2px; padding-right: 2px; }
+  .sample-request { padding: 12px; grid-template-columns: 1fr; }
+  .sample-request-action { grid-column: 1; grid-row: auto; }
+  .composer-tools { flex-wrap: wrap; }
+  .composer-tools .send { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 .structured-input fieldset { min-width: 0; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
@@ -318,13 +361,14 @@ button:disabled { opacity: .55; cursor: wait; }
 </head>
 <body>
   <div class="shell">
-    <aside>
-      <div class="brand"><span class="mark">P</span><span>Procurement Workbench</span></div>
-      <nav class="side-nav" aria-label="Session workspace">
-        <button class="active" data-view="chat" type="button"><span class="nav-icon">⌂</span>Chat</button>
-        <button data-view="agents" type="button"><span class="nav-icon">◈</span>Agent Hub</button>
-        <button data-view="settings" type="button"><span class="nav-icon">⚙</span>Model settings</button>
-        <button data-view="history" type="button"><span class="nav-icon">◷</span>History</button>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
+    <aside id="workspace-sidebar">
+      <div class="sidebar-heading"><div class="brand"><span class="mark">P</span><span class="brand-label">Procurement Workbench</span></div><button id="sidebar-toggle" type="button" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true" aria-controls="workspace-navigation"><span aria-hidden="true">‹</span></button></div>
+      <nav class="side-nav" id="workspace-navigation" aria-label="Session workspace">
+        <button class="active" data-view="chat" type="button" aria-label="Chat" title="Chat"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Chat</span></button>
+        <button data-view="agents" type="button" aria-label="Agent Hub" title="Agent Hub"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Agent Hub</span></button>
+        <button data-view="settings" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span></button>
+        <button data-view="history" type="button" aria-label="History" title="History"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">History</span></button>
       </nav>
       <div class="side-note">Saved progress is local. Configured model and research services receive request content.</div>
     </aside>
@@ -339,16 +383,10 @@ button:disabled { opacity: .55; cursor: wait; }
         <section id="chat" aria-label="Procurement conversation">
           <div class="welcome" id="welcome"><span class="welcome-mark">✳</span><h2>What outcome do you need?</h2><p>Tell me what you need to buy. I’ll prepare a plan, compare available suppliers, and ask for your approval at each decision.</p></div>
         </section>
-        <form class="composer" id="chat-form">
+        <div class="composer-region"><form class="composer" id="chat-form">
           <textarea id="message-input" aria-label="Your procurement request" placeholder="What do you need, how many, and by when?" required></textarea>
-          <details class="advanced">
-            <summary>Advanced · structured details</summary>
-            <div class="advanced-grid">
-              <label>Extra details (JSON)<small class="field-help">Most users can leave this blank and describe their needs in chat. Use it for structured values such as quantity or delivery locations. This field does not upload files.</small><textarea id="context-input" placeholder='{"quantity":500,"locations":["Hyderabad","Bengaluru"]}'></textarea></label>
-            </div>
-          </details>
           <div class="composer-tools"><div class="left-tools"><span>Enter to send · Shift+Enter for a new line</span></div><button class="send" id="send-button" type="submit">Send request ↑</button></div>
-        </form>
+        </form></div>
       </section>
       <section id="agents-view" class="view-panel" hidden>
         <section id="agent-list-page">
@@ -361,7 +399,16 @@ button:disabled { opacity: .55; cursor: wait; }
         </section>
       </section>
       <section id="settings-view" class="view-panel" hidden>
-        <div class="workspace-heading"><div><h2>Model settings</h2><p>Configure the model used by the workflow planner and response synthesizer for this workspace.</p></div></div>
+        <div class="workspace-heading"><div><h2>Settings</h2><p>Configure the workflow model and check public web research setup.</p></div></div>
+        <section class="research-settings" aria-labelledby="openai-key-heading">
+          <h3 id="openai-key-heading">OpenAI API key</h3>
+          <p id="openai-key-status" role="status" aria-live="polite">Loading credential status…</p>
+          <label for="openai-api-key">New or replacement API key</label>
+          <input id="openai-api-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="Paste your OpenAI API key" aria-describedby="openai-key-help" disabled>
+          <p id="openai-key-help" class="settings-note">Leave blank to keep the current key. A saved key takes priority over the server environment and .env. It is used for OpenAI workflow models and default OpenAI web search. This local demo stores the key unencrypted in a separate file readable only by the server's OS user; it is never displayed again or included in model settings or traces.</p>
+          <div class="settings-actions"><button id="save-openai-key" type="button" class="send" disabled>Save API key</button><button id="remove-openai-key" type="button" class="sample" disabled>Remove saved key</button></div>
+          <p id="openai-key-feedback" role="status" aria-live="polite"></p>
+        </section>
         <section id="settings-panel">
         <strong>Workflow model configuration</strong>
         <div class="settings-grid" style="margin-top:10px">
@@ -375,15 +422,34 @@ button:disabled { opacity: .55; cursor: wait; }
           <label>Cached input rate (USD / 1M tokens)<input id="model-cached-rate" type="number" min="0" step="0.0001" placeholder="Optional"></label>
           <label>Provider-specific options (JSON)<textarea id="model-options" placeholder='{"api_version":"...", "region_name":"..."}'></textarea></label>
         </div>
-        <div class="settings-note">Provider, model, endpoint, token rates, options, and credential variable name are saved in local SQLite. Token rates are optional USD estimates per million tokens; add your provider's current rates to show estimated cost. The API key stays in the server environment. Planning uses structured output, so the selected model must support structured responses.</div>
+        <div class="settings-note">Model settings and credential variable names are saved in SQLite; API key values are kept separately. For OpenAI, save a key above or use the named variable in the server environment or .env. Other providers use their named variable. Token rates are optional USD estimates per million tokens. Planning requires structured-output support.</div>
         <div class="settings-actions"><button class="send" id="save-model" type="button">Save and test</button><span id="model-status" class="notice"></span></div>
-        <p id="research-status" class="notice">Public research configuration loads with model settings.</p>
+        </section>
+        <section class="research-settings" aria-labelledby="research-heading">
+          <h3 id="research-heading">Web research · Tavily or OpenAI</h3>
+          <p id="research-status" class="notice" role="status">Loading public research configuration…</p>
+          <button id="refresh-research" class="sample" type="button">Refresh research status</button>
+          <p>Tavily needs an API key for this integration. Configure it as <code>TAVILY_API_KEY</code> in the server environment or .env. For OpenAI search, you can save an OpenAI key above.</p>
+          <ol>
+            <li>Get an API key from the <a href="https://app.tavily.com/" target="_blank" rel="noopener noreferrer">Tavily dashboard</a>.</li>
+            <li>In the terminal that starts this app, set these variables with your own key:</li>
+          </ol>
+          <pre aria-label="Tavily server configuration">export TAVILY_API_KEY="your-tavily-key"
+export PROCUREMENT_WEB_SEARCH_PROVIDER="tavily"</pre>
+          <p>Restart the app when changing its environment or provider. Credential values in .env are read as a fallback without restarting. Then refresh the status above.</p>
+          <p class="settings-note">With provider <code>auto</code>, the server selects Tavily when its key is present, otherwise OpenAI. Key detection does not test the search connection. The model’s “Save and test” button tests only the workflow model.</p>
         </section>
       </section>
       <section id="history-view" class="history-view" hidden>
         <div class="history-heading"><div><h2>Request history</h2><p>Reopen a saved request or inspect its technical activity.</p></div><button class="sample" id="history-refresh" type="button">Refresh</button></div>
         <div class="notice">Trace payloads may contain procurement requests and vendor data. This PoC stores them locally in the configured SQLite database.</div>
         <div class="history-toolbar"><label>Conversation<select id="history-conversation"><option value="">Loading conversations…</option></select></label><span id="history-status" class="notice"></span></div>
+        <div class="history-export">
+          <div class="history-export-actions"><label for="trace-copy-conversation-id">Conversation ID<input id="trace-copy-conversation-id" type="text" placeholder="Select a conversation above or paste its ID" autocomplete="off" spellcheck="false" aria-describedby="trace-copy-help"></label><button id="history-copy-trace" class="sample" type="button" disabled>Copy entire conversation trace</button></div>
+          <p id="trace-copy-help">Copies all saved runs and full event payloads as JSON, including prompts and responses. Review the contents before sharing externally.</p>
+          <p id="trace-copy-status" role="status" aria-live="polite"></p>
+          <div id="trace-copy-fallback" hidden><label for="trace-copy-text">Full trace JSON — select and copy</label><textarea id="trace-copy-text" readonly spellcheck="false" rows="8"></textarea></div>
+        </div>
         <div class="history-layout"><div class="history-runs" id="history-runs"><div class="history-empty">Select a conversation to see its runs.</div></div><section class="history-detail" id="history-detail"><div class="history-empty">Select a run to inspect its trace events.</div></section></div>
       </section>
     </main>
@@ -436,10 +502,12 @@ function setView(view) {
   if (view === 'history') loadTraceHistory(conversationId);
   if (view === 'agents') loadAgents();
   if (view === 'settings') loadModelSettings();
+  if (window.matchMedia('(max-width: 760px)').matches) setSidebarCollapsed(true);
 }
 function setRequestBusy(busy) {
   sendButton.disabled = busy;
   document.getElementById('new-conversation').disabled = busy;
+  chat.querySelectorAll('.sample-request').forEach(button => { button.disabled = busy; });
   form.setAttribute('aria-busy', String(busy));
   chat.querySelectorAll('.approval-callout button, .recovery-actions button').forEach(button => {
     if (busy) { if (button.dataset.wasDisabled === undefined) button.dataset.wasDisabled = String(button.disabled); button.disabled = true; }
@@ -645,13 +713,14 @@ const BuyerUI = (() => {
   }
   function nearBottom() { return chat.scrollHeight - chat.clientHeight - chat.scrollTop < 100; }
   function scrollIfFollowing(following) { if (following) chat.scrollTop = chat.scrollHeight; }
-  function summary(id, result) {
+  function summary(id, result, inputConfirmed = false) {
     if (!result || typeof result !== 'object') return '';
     const number = value => Number.isFinite(value) ? value : null;
-    if (id === 'procurement_requirements_researcher') return `Requirements ready for confirmation. ${result.missing_requirements?.length ?? 0} missing details to answer. ${result.research_complete === false ? 'Compliance research remains unresolved and must be resolved before final RFP approval.' : 'Review the proposed requirements and sources.'}`;
+    if (id === 'procurement_requirements_researcher') return `${inputConfirmed ? 'Your details are confirmed and saved.' : `Requirements ready for confirmation. ${result.missing_requirements?.length ?? 0} missing details to answer.`} ${result.research_complete === false ? 'Compliance research remains unresolved and must be resolved before final RFP approval.' : 'Review the proposed requirements and sources.'}`;
     if (id === 'procurement_supplier_researcher') return `${result.candidates?.length ?? 0} potential suppliers found. Review their contacts and outstanding evidence; qualification is still pending.`;
     if (id === 'procurement_rfp_author') return result.requires_buyer_approval ? `RFP prepared for ${result.selected_suppliers?.length ?? 0} recipients. Review the document before approving simulated distribution.` : 'More evidence is needed before the RFP can be approved.';
     if (id === 'sop_requirements_analyst') {
+      if (inputConfirmed) return 'Purchasing policy checked. Your details are confirmed and saved.';
       const missing = result.missing_requirements?.length;
       return missing ? `Purchasing policy checked. ${missing} details need your confirmation.` : 'Purchasing policy checked. Review the proposed requirements before we continue.';
     }
@@ -692,7 +761,7 @@ const BuyerUI = (() => {
         const state = element('span', 'step-state', 'Waiting'); const detail = element('p', 'step-output');
         row.append(name, state, detail);
         if (step) step.row.replaceWith(row); else list.appendChild(row);
-        step = {row, name, state, detail, generation, done: new Set(), expected: null, failed: new Set()}; steps.set(id, step);
+        step = {row, name, state, detail, generation, agentId: event.agent_id, response: null, inputConfirmed: false, done: new Set(), expected: null, failed: new Set()}; steps.set(id, step);
       }
       return step;
     };
@@ -719,7 +788,7 @@ const BuyerUI = (() => {
           const step = stepFor(event);
           if (step) {
             const item = event.fan_out_index ?? 'single';
-            if (event.event === 'agent_completed') { step.done.add(item); step.failed.delete(item); step.detail.textContent = summary(event.agent_id, event.response); }
+            if (event.event === 'agent_completed') { step.done.add(item); step.failed.delete(item); step.response = event.response; step.detail.textContent = summary(event.agent_id, step.response, step.inputConfirmed); }
             if (event.event === 'agent_failed') step.failed.add(item);
             const multiple = event.fan_out_index != null;
             const all = !multiple ? step.done.has('single') : step.expected != null && step.done.size === step.expected;
@@ -731,6 +800,13 @@ const BuyerUI = (() => {
             for (const item of wrapper.querySelectorAll('.plan [data-step-id]')) {
               if (item.dataset.stepId === event.step_id) { const state = item.querySelector('.plan-state'); if (state) state.textContent = step.state.textContent; }
             }
+          }
+        }
+        if (event.event === 'external_input_received') {
+          const step = steps.get(event.step_id || event.agent_id);
+          if (step && (event.step_generation == null || event.step_generation === step.generation)) {
+            step.inputConfirmed = true;
+            step.detail.textContent = summary(step.agentId, step.response, true);
           }
         }
         const messages = {
@@ -1124,6 +1200,47 @@ function distributionPresentation(data) {
 /* History requests use selection generations so late responses cannot replace current work. */
 let historyGeneration = 0, runsGeneration = 0, traceGeneration = 0, recoveryGeneration = 0;
 let selectedHistoryRun = '', selectedHistoryConversation = '', recoveryLoading = false;
+let traceCopyGeneration = 0;
+const traceCopyId = document.getElementById('trace-copy-conversation-id');
+const traceCopyButton = document.getElementById('history-copy-trace');
+const traceCopyStatus = document.getElementById('trace-copy-status');
+const traceCopyFallback = document.getElementById('trace-copy-fallback');
+const traceCopyText = document.getElementById('trace-copy-text');
+function resetTraceCopy(id = traceCopyId.value) {
+  ++traceCopyGeneration; traceCopyId.value = id;
+  traceCopyButton.disabled = !id.trim(); traceCopyButton.textContent = 'Copy entire conversation trace';
+  traceCopyStatus.textContent = ''; traceCopyFallback.hidden = true; traceCopyText.value = '';
+}
+async function copyConversationTrace() {
+  const id = traceCopyId.value.trim();
+  if (!id || traceCopyButton.disabled) return;
+  const generation = ++traceCopyGeneration;
+  const current = () => generation === traceCopyGeneration && traceCopyId.value.trim() === id;
+  traceCopyButton.disabled = true; traceCopyButton.textContent = 'Copying…';
+  traceCopyStatus.textContent = 'Loading every saved run and event…';
+  traceCopyFallback.hidden = true; traceCopyText.value = '';
+  try {
+    const trace = await BuyerUI.get(`/api/traces/export?conversation_id=${encodeURIComponent(id)}`);
+    if (!current()) return;
+    if (trace.conversation_id !== id || !Array.isArray(trace.runs)) throw new Error('The returned trace does not match this conversation.');
+    const text = JSON.stringify(trace, null, 2);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      if (current()) traceCopyStatus.textContent = `Copied ${trace.run_count} runs and ${trace.event_count} events for ${id}. Includes everything saved at export time.`;
+    } catch {
+      if (!current()) return;
+      traceCopyFallback.hidden = false; traceCopyText.value = text; traceCopyText.focus(); traceCopyText.select();
+      traceCopyStatus.textContent = 'Clipboard access is unavailable. Press Ctrl+C or Command+C to copy the selected full trace below.';
+    }
+  } catch (error) {
+    if (current()) traceCopyStatus.textContent = error.message === 'Not found'
+      ? 'This server needs to restart before full trace export is available. Restart the local app and reload this page.'
+      : `Could not copy the trace: ${error.message} Check the conversation ID and try again.`;
+  } finally {
+    if (current()) { traceCopyButton.disabled = false; traceCopyButton.textContent = 'Copy entire conversation trace'; }
+  }
+}
 async function loadTraceHistory(preferredConversationId) {
   const generation = ++historyGeneration; ++runsGeneration; ++traceGeneration;
   historyStatus.textContent = 'Loading…';
@@ -1137,6 +1254,7 @@ async function loadTraceHistory(preferredConversationId) {
       option.value = conversation.conversation_id; historyConversation.append(option);
     }
     if (!conversations.length) {
+      selectedHistoryConversation = ''; resetTraceCopy('');
       showHistoryEmpty(historyRuns, 'No saved requests yet.'); showHistoryEmpty(historyDetail, 'Your request history will appear here.');
       historyStatus.textContent = 'No history yet'; return;
     }
@@ -1151,6 +1269,7 @@ async function loadConversationRuns(id) {
   if (!id) return;
   const prior = selectedHistoryConversation === id ? selectedHistoryRun : '';
   selectedHistoryConversation = id;
+  resetTraceCopy(id);
   showHistoryEmpty(historyRuns, 'Loading requests…'); if (!prior) showHistoryEmpty(historyDetail, 'Select a request to inspect its events.');
   try {
     const data = await BuyerUI.get(`/api/traces/runs?conversation_id=${encodeURIComponent(id)}`);
@@ -1691,7 +1810,7 @@ function renderResult(wrapper, data) {
   const title = document.createElement('span'); title.className = 'card-title'; title.textContent = 'Your procurement request';
   const status = document.createElement('span'); status.className = 'status';
   const statusLabels = {awaiting_plan_approval:'Plan review', awaiting_agent_approval:'Approval needed', awaiting_external_input:'Input needed', awaiting_clarification:'Your answer needed', awaiting_user_decision:'Your decision needed', needs_clarification:'Your answer needed', planning:'Planning', planned:'Plan ready', completed:'Complete', failed:'Retry needed', cancelled:'Stopped'};
-  status.textContent = data.approval?.origin === 'planner_validation' ? 'Try again' : statusLabels[data.status] || data.status || 'Complete';
+  status.textContent = requiresSavedDetailsRetry(data) ? 'Retry needed' : statusLabels[data.status] || data.status || 'Complete';
   head.append(title, status);
   const agents = document.createElement('div'); agents.className = 'agents';
   const plannedAgentNames = [...new Set((data.plan || []).map(step => step.agent?.name || availableAgents.find(candidate => candidate.agent_id === step.agent_id)?.name || step.agent_id))];
@@ -1723,7 +1842,7 @@ function renderResult(wrapper, data) {
   const isPlannerFailure = isClarification && data.approval?.origin === 'planner_failure';
   const isAgentFailure = isClarification && data.approval?.origin === 'agent_failure';
   const retrySavedApprovals = isClarification && data.approval?.retry_saved_approvals === true;
-  const plannerRetryOnly = isPlannerValidation || isPlannerFailure || isAgentFailure;
+  const plannerRetryOnly = requiresSavedDetailsRetry(data);
   const hasSavedContextRetry = isClarification && data.approval?.can_retry_with_confirmed_context === true;
   const answer = document.createElement('div'); answer.className = 'answer'; answer.textContent = data.answer || (data.approval?.type === 'plan_approval' ? 'Execution is paused until you approve this plan.' : isPlannerFailure ? 'The planner could not reach the configured model. Retry when the connection is available; your requirements remain saved.' : isPlannerValidation ? 'The supervisor tried to repair the workflow automatically, but an agent-contract issue remains. Your request and confirmed requirements are saved; no new input is needed.' : retrySavedApprovals ? 'I can check saved approvals, or you can answer the question below.' : hasSavedContextRetry ? 'Your confirmed requirements are saved. Answer only if a new detail is needed; otherwise retry planning with them.' : isClarification ? 'I need your answer before I can update the workflow.' : data.approval?.type === 'workflow_continue' ? 'The requested goal is not complete yet. Choose whether I should keep working.' : data.approval?.type === 'external_input' ? 'Additional input is needed to continue.' : (data.approval_required ? 'Waiting for approval to continue.' : ''));
   const planSummary = document.createElement('div'); planSummary.className = 'plan-summary'; planSummary.textContent = data.plan_summary || '';
@@ -2014,8 +2133,15 @@ function renderResult(wrapper, data) {
   </script>
   <script>
 /* Streaming requests, resume decisions and saved-state recovery. */
+function requiresSavedDetailsRetry(data) {
+  return data.approval?.type === 'clarification'
+    && ['planner_validation', 'planner_failure', 'agent_failure'].includes(data.approval.origin);
+}
 function workflowPendingMessage(data) {
   const type = data.approval?.type;
+  if (requiresSavedDetailsRetry(data)) return data.approval.origin === 'agent_failure'
+    ? 'This step needs another attempt. Your details are saved.'
+    : 'The plan needs another attempt. Your details are saved.';
   if (type === 'plan_approval') return data.approval?.replan ? 'Updated workflow awaiting your review.' : 'Your plan is ready to review.';
   if (type === 'clarification') return data.plan?.length ? 'I need your answer before I revise the remaining workflow.' : 'I need one more detail before I can draft the workflow.';
   if (type === 'workflow_continue') return 'Choose whether I should keep working toward the goal.';
@@ -2079,14 +2205,14 @@ async function resumeDynamicWorkflow(runId, decision) {
 async function sendJson(path, payload) {
   const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'The workflow could not be completed.');
+  if (!response.ok) throw Object.assign(new Error(data.error || 'The workflow could not be completed.'), {code:data.code});
   return data;
 }
 async function sendStream(path, payload, onTrace) {
   const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || `Request failed (${response.status}).`);
+    throw Object.assign(new Error(data.error || `Request failed (${response.status}).`), {code:data.code});
   }
   if (!response.body) throw new Error('This browser does not support streamed workflow events.');
   const reader = response.body.getReader();
@@ -2104,7 +2230,7 @@ async function sendStream(path, payload, onTrace) {
     const data = JSON.parse(dataLines.join('\n'));
     if (eventName === 'trace') onTrace(data);
     else if (eventName === 'result') result = data.data;
-    else if (eventName === 'error') throw new Error(data.message || 'Workflow stream failed.');
+    else if (eventName === 'error') throw Object.assign(new Error(data.message || 'Workflow stream failed.'), {code:data.code});
   }
   while (true) {
     const {value, done} = await reader.read();
@@ -2313,7 +2439,7 @@ function renderProviders(providers, config) {
   document.getElementById('model-cached-rate').value = config.cached_input_cost_per_1m_tokens ?? '';
   document.getElementById('model-options').value = JSON.stringify(config.provider_options || {}, null, 2);
   providerSelect.value = config.provider;
-  modelStatus.textContent = config.credential_configured ? 'Credential is available or not required for this provider.' : 'No credential detected in the server environment.';
+  modelStatus.textContent = config.credential_configured ? `Credential available (${credentialSourceLabel(config.credential_source)}). Connection has not been tested.` : 'Model configuration is required. Configure the API key above for OpenAI, or the provider credential in the server environment or .env.';
 }
 providerSelect.addEventListener('change', () => {
   const provider = providerCatalog.find(item => item.id === providerSelect.value);
@@ -2361,6 +2487,65 @@ document.getElementById('save-model').addEventListener('click', async () => {
   } finally { button.dataset.configSaved = 'false'; button.disabled = false; }
 });
 let agentsLoaded = false, agentsLoading = false, modelLoaded = false, modelLoading = false;
+let openaiKeySupported = false, openaiKeySaved = false, openaiKeyBusy = false;
+const openaiKeyInput = document.getElementById('openai-api-key');
+const saveOpenaiKey = document.getElementById('save-openai-key');
+const removeOpenaiKey = document.getElementById('remove-openai-key');
+const keyFeedback = document.getElementById('openai-key-feedback');
+function credentialSourceLabel(source) {
+  return ({saved:'saved in Settings',environment:'server environment',dotenv:'.env file',not_required:'not required',missing:'missing',unavailable:'unavailable'})[source] || 'server configuration';
+}
+function updateKeyControls() {
+  openaiKeyInput.disabled = !openaiKeySupported || openaiKeyBusy;
+  saveOpenaiKey.disabled = !openaiKeySupported || openaiKeyBusy || !openaiKeyInput.value.trim();
+  removeOpenaiKey.disabled = !openaiKeySupported || openaiKeyBusy || !openaiKeySaved;
+}
+function renderOpenaiCredential(status, supported = true) {
+  openaiKeySupported = supported; openaiKeySaved = Boolean(status?.saved);
+  document.getElementById('openai-key-status').textContent = !supported
+    ? 'Restart the server with the updated code to enable API-key configuration.'
+    : status?.configured ? `OpenAI key configured · ${credentialSourceLabel(status.source)}. Connection has not been tested.`
+    : status?.source === 'unavailable' ? 'Saved configuration is unavailable. Replace or remove it, or check the server .env file.'
+    : 'OpenAI configuration is required for OpenAI models and search. Save an API key here or set OPENAI_API_KEY in the server environment or .env.';
+  updateKeyControls();
+}
+openaiKeyInput.addEventListener('input', () => { keyFeedback.textContent = ''; updateKeyControls(); });
+async function saveOpenaiCredential(remove = false) {
+  if (openaiKeyBusy || !openaiKeySupported || (remove ? !openaiKeySaved : !openaiKeyInput.value.trim())) return;
+  openaiKeyBusy = true; updateKeyControls(); keyFeedback.classList.remove('error');
+  keyFeedback.textContent = remove ? 'Removing saved key…' : 'Saving API key…';
+  const value = remove ? null : openaiKeyInput.value.trim();
+  openaiKeyInput.value = '';
+  try {
+    const data = await sendJson('/api/credentials/openai', {api_key:value});
+    renderOpenaiCredential(data.openai_credential);
+    keyFeedback.textContent = remove ? 'Saved key removed. Environment and .env fallback now apply.' : 'API key saved. Use Save and test below to verify the workflow model.';
+    if (providerSelect.value === 'openai') {
+      modelStatus.classList.remove('error');
+      modelStatus.textContent = 'Credential configuration changed. Use Save and test to verify the selected model.';
+    }
+    // Refresh status only; keep unsaved provider/model edits intact.
+    try { const config = await BuyerUI.get('/api/model-config'); renderResearchStatus(config.public_research); }
+    catch { keyFeedback.textContent += ' Research status could not be refreshed.'; }
+  } catch (error) { keyFeedback.textContent = `Could not confirm the credential update: ${error.message} ${remove ? 'Try removing it again.' : 'Re-enter the key to retry.'}`; keyFeedback.classList.add('error'); }
+  finally { openaiKeyBusy = false; updateKeyControls(); }
+}
+saveOpenaiKey.addEventListener('click', () => saveOpenaiCredential());
+removeOpenaiKey.addEventListener('click', () => saveOpenaiCredential(true));
+function renderResearchStatus(research) {
+  const status = document.getElementById('research-status');
+  if (!research) { status.textContent = 'Public research configuration is unavailable from this server.'; return; }
+  if (research.provider === 'invalid configuration') { status.textContent = 'Public research configuration could not be read. Check the server search-provider setting and .env file, then refresh.'; return; }
+  const provider = research.provider === 'tavily' ? 'Tavily' : research.provider === 'openai' ? 'OpenAI' : research.provider;
+  status.textContent = `Active search provider: ${provider}. ${research.credential_configured ? `Credential detected (${credentialSourceLabel(research.credential_source)}). Search connection has not been tested.` : research.provider === 'tavily' ? 'TAVILY_API_KEY is missing from the server environment and .env. Follow the setup steps below.' : 'OpenAI configuration is required for search. Save an OpenAI key above or configure its server environment/.env credential.'}`;
+}
+document.getElementById('refresh-research').addEventListener('click', async () => {
+  const button = document.getElementById('refresh-research'); button.disabled = true;
+  const status = document.getElementById('research-status'); status.textContent = 'Checking server research configuration…';
+  try { const config = await BuyerUI.get('/api/model-config'); renderResearchStatus(config.public_research); renderOpenaiCredential(config.openai_credential, config.credential_settings_supported === true); }
+  catch { status.textContent = 'Could not read research configuration. Check that the server is running, then refresh again.'; }
+  finally { button.disabled = false; }
+});
 async function loadAgents() {
   if (agentsLoaded || agentsLoading) return; agentsLoading = true;
   try { const agents = await BuyerUI.get('/api/agents'); renderAgents(agents.agents || [], agents.source); agentsLoaded = true; }
@@ -2373,12 +2558,12 @@ async function loadModelSettings() {
   if (modelLoaded || modelLoading) return; modelLoading = true;
   const save = document.getElementById('save-model'); save.disabled = true;
   try { const [providers, config] = await Promise.all([BuyerUI.get('/api/providers'), BuyerUI.get('/api/model-config')]);
-    const research = config.public_research;
-    document.getElementById('research-status').textContent = research
-      ? `Public web research: ${research.provider}. ${research.credential_configured ? 'Credential configured; service connection has not been verified.' : 'Not configured. Set TAVILY_API_KEY or OPENAI_API_KEY on the server.'} Workflow model settings also apply to requirement and RFP drafting.`
-      : 'Public research configuration is unavailable from this server.';
+    renderResearchStatus(config.public_research);
+    renderOpenaiCredential(config.openai_credential, config.credential_settings_supported === true);
     renderProviders(providers.providers || [], config.config || {}); modelLoaded = true; save.disabled = false; }
   catch { modelStatus.textContent = 'Settings could not be loaded. ';
+    document.getElementById('openai-key-status').textContent = 'Credential status could not be loaded. Retry loading Settings.';
+    document.getElementById('research-status').textContent = 'Research configuration could not be loaded. Try refreshing its status.';
     const retry = BuyerUI.element('button', 'sample', 'Try again'); retry.type = 'button'; retry.onclick = loadModelSettings; modelStatus.append(retry); }
   finally { modelLoading = false; }
 }
@@ -2386,6 +2571,45 @@ async function loadModelSettings() {
   </script>
   <script>
 /* Application entry point. Wire interactions only after all components load. */
+const sampleRequirements = [
+  {title:'Developer laptops', scope:'Compare sample quotes · no web research needed', request:'Source 500 developer laptops for Hyderabad & Bangalore delivered within 30 days'},
+  {title:'Custom shipping boxes', scope:'Public research · search configuration required', request:'Request quotes for 2 million custom-printed eco-friendly e-commerce shipping boxes across multiple sizes delivered to regional warehouses in India, with FSC certification and max 10-day replenishment lead time.'},
+  {title:'Clinical sample logistics', scope:'Public research · search configuration required', request:'Source temperature-controlled clinical trial sample logistics across hospital sites in India with real-time IoT temperature telemetry, GDP certification, and < 24-hour excursion replacement.'},
+];
+function renderWelcome() {
+  const welcome = BuyerUI.element('div', 'welcome'); welcome.id = 'welcome';
+  welcome.append(BuyerUI.element('span', 'welcome-mark', '✳'), BuyerUI.element('h2', '', 'What outcome do you need?'),
+    BuyerUI.element('p', '', 'Choose an example to start, or describe your own requirement below. You’ll review the plan before any agents run.'));
+  const examples = BuyerUI.element('div', 'sample-requests'); examples.setAttribute('aria-label', 'Example procurement requests');
+  for (const example of sampleRequirements) {
+    const button = BuyerUI.element('button', 'sample-request'); button.type = 'button';
+    button.disabled = sendButton.disabled || recoveryLoading;
+    button.append(BuyerUI.element('strong', '', example.title), BuyerUI.element('span', 'sample-request-copy', example.request), BuyerUI.element('small', '', example.scope), BuyerUI.element('span', 'sample-request-action', 'Start this request →'));
+    button.addEventListener('click', () => {
+      if (sendButton.disabled || recoveryLoading) return;
+      messageInput.value = example.request; form.requestSubmit();
+    });
+    examples.append(button);
+  }
+  welcome.append(examples);
+  document.getElementById('welcome')?.remove(); chat.append(welcome); chat.scrollTop = 0;
+}
+const workspaceShell = document.querySelector('.shell');
+const sidebarToggle = document.getElementById('sidebar-toggle');
+function setSidebarCollapsed(collapsed) {
+  workspaceShell.classList.toggle('sidebar-collapsed', collapsed);
+  sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+  sidebarToggle.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+  sidebarToggle.title = sidebarToggle.getAttribute('aria-label');
+  sidebarToggle.firstElementChild.textContent = collapsed ? '›' : '‹';
+  try { localStorage.setItem('procurement-sidebar-collapsed', String(collapsed)); } catch {}
+}
+let initialSidebarCollapsed = window.matchMedia('(max-width: 760px)').matches;
+try { const saved = localStorage.getItem('procurement-sidebar-collapsed'); if (saved !== null) initialSidebarCollapsed = saved === 'true'; } catch {}
+setSidebarCollapsed(initialSidebarCollapsed);
+sidebarToggle.addEventListener('click', () => setSidebarCollapsed(!workspaceShell.classList.contains('sidebar-collapsed')));
+document.getElementById('sidebar-backdrop').addEventListener('click', () => { setSidebarCollapsed(true); sidebarToggle.focus(); });
+document.getElementById('workspace-sidebar').addEventListener('keydown', event => { if (event.key === 'Escape') { setSidebarCollapsed(true); sidebarToggle.focus(); } });
 document.getElementById('agent-hub-back').addEventListener('click', () => {
   agentDetailPageOpen = false;
   setView('agents');
@@ -2394,6 +2618,8 @@ document.getElementById('agent-hub-back').addEventListener('click', () => {
 sideNavButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
 document.getElementById('history-refresh').addEventListener('click', () => loadTraceHistory(historyConversation.value || conversationId));
 historyConversation.addEventListener('change', () => { ++historyGeneration; loadConversationRuns(historyConversation.value); });
+traceCopyId.addEventListener('input', () => resetTraceCopy());
+traceCopyButton.addEventListener('click', copyConversationTrace);
 document.getElementById('new-conversation').addEventListener('click', () => {
   if (sendButton.disabled) return;
   const hasPendingReview = [...chat.querySelectorAll('.result-card .approval-callout')].length > 0;
@@ -2403,14 +2629,10 @@ document.getElementById('new-conversation').addEventListener('click', () => {
   conversationId = makeId();
   try { localStorage.setItem('procurement-conversation-id', conversationId); } catch {}
   chat.replaceChildren();
-  const welcome = document.createElement('div'); welcome.className = 'welcome'; welcome.id = 'welcome';
-  const mark = document.createElement('span'); mark.className = 'welcome-mark'; mark.textContent = '✳';
-  const heading = document.createElement('h2'); heading.textContent = 'What outcome do you need?';
-  const paragraph = document.createElement('p'); paragraph.textContent = 'Tell me what you need to buy. I’ll prepare a plan, compare available suppliers, and ask for your approval at each decision.';
-  welcome.append(mark, heading, paragraph); chat.appendChild(welcome);
+  renderWelcome();
   messageInput.value = '';
-  document.getElementById('context-input').value = '';
   setView('chat');
+  messageInput.focus();
 });
 messageInput.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!sendButton.disabled && !recoveryLoading) form.requestSubmit(); } });
 form.addEventListener('submit', async event => {
@@ -2418,9 +2640,6 @@ form.addEventListener('submit', async event => {
   if (sendButton.disabled || recoveryLoading) return;
   const message = messageInput.value.trim();
   if (!message) return;
-  let context = {};
-  try { const raw = document.getElementById('context-input').value.trim(); if (raw) context = JSON.parse(raw); if (!context || typeof context !== 'object' || Array.isArray(context)) throw new Error('Context must be a JSON object.'); }
-  catch (error) { addMessage('assistant', `Please fix the context JSON: ${error.message}`); return; }
   addMessage('user', message);
   const pending = addMessage('assistant', 'Preparing a plan for your request…');
   const trace = createTracePanel(pending.wrapper, pending.bubble);
@@ -2428,17 +2647,24 @@ form.addEventListener('submit', async event => {
   messageInput.value = '';
   try {
     const requestConversationId = conversationId;
-    const data = await sendStream('/api/chat/stream', {message, context, conversation_id:requestConversationId}, trace.add);
+    const data = await sendStream('/api/chat/stream', {message, context:{}, conversation_id:requestConversationId}, trace.add);
     trace.setRunId(data.run_id);
     trace.finish(data.status || 'completed');
     pending.bubble.textContent = workflowPendingMessage(data);
     renderResult(pending.wrapper, data);
   } catch (error) {
     trace.add({event:'request_failed', message:error.message}); trace.finish('failed');
-    showRequestRecovery(pending.wrapper, pending.wrapper.dataset.runId);
+    if (error.code === 'model_configuration_required') {
+      pending.bubble.textContent = error.message;
+      if (!messageInput.value) messageInput.value = message;
+      const actions = BuyerUI.element('div', 'recovery-actions');
+      const settings = BuyerUI.element('button', 'send', 'Configure API key'); settings.type = 'button';
+      settings.onclick = () => setView('settings'); actions.append(settings); pending.wrapper.append(actions);
+    } else showRequestRecovery(pending.wrapper, pending.wrapper.dataset.runId);
     pending.bubble.classList.add('error');
   } finally { setRequestBusy(false); if (!chatView.hidden && BuyerUI.nearBottom()) messageInput.focus(); }
 });
+renderWelcome();
 initializeWorkspace();
 
   </script>

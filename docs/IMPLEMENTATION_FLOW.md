@@ -6,6 +6,8 @@ The planner uses a strict Pydantic structured response with closed object schema
 
 ## Runtime sequence
 
+This sequence assumes model configuration is available. New-chat API calls first resolve credentials; a missing OpenAI key returns `model_configuration_required` before creating a workflow. Chat restores the draft and offers Settings. The browser sends plain-language requirements with empty initial `context`; API/CLI callers may supply structured context. There is no artifact-upload UI.
+
 ```mermaid
 sequenceDiagram
     actor Buyer
@@ -19,7 +21,7 @@ sequenceDiagram
     participant Trace as SQLite Trace History
     participant Presenter as Response Synthesizer
 
-    Buyer->>UI: Requirement + context/artifact references
+    Buyer->>UI: Plain-language requirement
     UI->>API: conversation_id, message, context
     API->>Graph: Start run with new run_id
     Graph->>Store: Load/save run checkpoint
@@ -33,7 +35,7 @@ sequenceDiagram
     Buyer->>UI: Approve or reject plan
     UI->>Graph: Resume checkpoint with plan decision
     alt Plan rejected
-        Graph-->>UI: Stop; no agents executed
+        Graph-->>UI: Stop#59; no agents executed
     else Plan approved
         loop Until goal is evidenced or buyer stops
             par All currently ready steps
@@ -79,6 +81,10 @@ sequenceDiagram
 ```
 
 ## Step-by-step behavior
+
+### 0. Configure model access
+
+Settings saves a write-only OpenAI key through `/api/credentials/openai`, separately from model settings and workflow state. OpenAI calls resolve **saved key → configured server credential variable → working-directory `.env`**; the default variable is `OPENAI_API_KEY`. Key removal restores fallback. Model settings are pinned per run, while credentials are resolved on each call so replacement also applies after checkpoint resume. Worker invocation carries the resolver in a scoped context for model-backed agents and default OpenAI search. Other providers cannot consume the saved key; Tavily uses `TAVILY_API_KEY` from the environment or `.env`. See [Setup](SETUP.md) for custom search-variable overrides and credential-only `.env` parsing.
 
 ### 1. Establish identifiers and trusted context
 
@@ -265,6 +271,14 @@ Planner and response-synthesizer calls emit their own provider/model, latency, p
 
 Without this optional Hub metadata, the trace can measure the overall agent invocation but cannot infer hidden model calls or their token usage. Keep exact prompts and raw responses inspectable in the PoC, but apply access control and redaction before production or external trace export.
 
+## Planned decision-model execution path — immediate P0
+
+Integrate **TypeSafe / Jev or OpenAI Decisions** for suitable decision/classification tasks after a complete call-site inventory. This is future work; the runtime sequence and source mapping in this document describe today's general-model and deterministic paths. See [Decision Models Plan](DECISION_MODELS_PLAN.md) for the migration scope.
+
+At an eligible call site, assemble bounded current evidence and allowed outputs from a versioned task definition, invoke the selected adapter, validate the result and apply task-specific abstention rules. Only then feed the judgment into existing domain/controller checks. Missing credentials, refusal, malformed output, timeout or ambiguity must enter a bounded fallback, without skipping work or repeatedly invoking a side effect. Batch only independent questions sharing available evidence; wait for dependencies before asking dependent questions.
+
+The outcome choice `continue/complete/replan/ask_user` is one migration candidate. `OutcomeAssessment` also carries a reason, question and step references, which still need evidence-backed assembly or model generation. A decision API response alone cannot replace the whole outcome contract. Initial/changed plan approval, fan-out joins, generation checks, unresolved evidence and exact distribution receipts remain authoritative. Record provider/model/task version, applied decision, evidence identity, latency and fallback; preserve the applied choice across checkpoint resume unless its inputs are explicitly invalidated. None of these planned decision-specific controls or trace fields exists yet.
+
 ## Current source mapping
 
 | Component | Ownership |
@@ -283,7 +297,7 @@ Without this optional Hub metadata, the trace can measure the overall agent invo
 | `agents/`, `procurement_research/`, `procurement_*.py` | Procurement agent behavior, qualification, reporting and distribution contracts |
 | `tools/` | Requirements, supplier, evaluation and spend adapters with agent-specific facades |
 | `quote_repository.py` | Sample quote discovery, extraction, normalization and SQLite persistence |
-| `model_runtime.py`, `model_config.py`, `web_search.py` | Pinned model invocation, settings and public search |
+| `credentials.py`, `model_runtime.py`, `model_config.py`, `web_search.py` | Call-time credentials outside snapshots, pinned model settings/invocation and public search |
 | `runtime_identity.py`, `checkpoint.py`, `trace_store.py`, `trace_memory.py`, `agent_profiles.py` | Build identity, local run ownership, persistence and profile overrides |
 | `supervisor.py`, `webapp.py`, `server/` | Application entry points, HTTP/SSE/history API |
 | `web/shell.html`, `web/*.js`, `web/app.css` | Maintained UI sources; template declares load order |

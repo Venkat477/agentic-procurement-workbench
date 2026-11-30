@@ -28,7 +28,7 @@ The public project name is **Agentic Procurement Workbench** (`agentic-procureme
 | `tools/requirements.py`, `suppliers.py`, `evaluation.py`, `spend.py` | Deterministic/local data adapters |
 | `tools/facades.py`, `runtime.py`, `tracing.py` | Restricted agent interfaces, sample-data loading and tool trace wrappers |
 | `quote_repository.py` | Supported corpus formats, normalization/evidence and persisted normalized records |
-| `model_config.py`, `model_runtime.py`, `web_search.py`, `public_sources.py` | Model settings/calls, public search and bounded page reads |
+| `credentials.py`, `model_config.py`, `model_runtime.py`, `web_search.py`, `public_sources.py` | Separate local credential resolution/storage, model settings/calls, public search and bounded page reads |
 | `checkpoint.py`, `sqlite_utils.py`, `runtime_identity.py` | SQLite lifecycle, process build identity and local resume ownership |
 | `trace_store.py`, `trace_memory.py`, `agent_profiles.py` | Event/history persistence, bounded conversation projection and local role overrides |
 
@@ -58,6 +58,7 @@ Frontend paths are relative to `web/`. The server and DOM harness derive asset o
 - `scripts/` contains web bundling, data validation, repository link/known-secret checks and clean export. `repository_files.py` is the shared export inventory policy.
 - `skills/` and `AGENTS.md` are repository contribution/review instructions, not runtime product capabilities.
 - README is the entry point. Setup, usage, requirements, capabilities, architecture, implementation detail, security and acceptance have dedicated owners. `PROJECT_REVIEW.md` is current evidence; `history/TRACE_INVESTIGATIONS.md` preserves historical investigations without claiming they are current passes.
+- `DECISION_MODELS_PLAN.md` owns the immediate P0 TypeSafe / Jev or OpenAI Decisions integration plan, task inventory, rollout and performance/quality gates. It is a design/roadmap document; no decision adapter or benchmark corpus is implemented yet.
 
 ## Removed, replaced, or deliberately retained
 

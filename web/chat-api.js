@@ -1,6 +1,13 @@
 /* Streaming requests, resume decisions and saved-state recovery. */
+function requiresSavedDetailsRetry(data) {
+  return data.approval?.type === 'clarification'
+    && ['planner_validation', 'planner_failure', 'agent_failure'].includes(data.approval.origin);
+}
 function workflowPendingMessage(data) {
   const type = data.approval?.type;
+  if (requiresSavedDetailsRetry(data)) return data.approval.origin === 'agent_failure'
+    ? 'This step needs another attempt. Your details are saved.'
+    : 'The plan needs another attempt. Your details are saved.';
   if (type === 'plan_approval') return data.approval?.replan ? 'Updated workflow awaiting your review.' : 'Your plan is ready to review.';
   if (type === 'clarification') return data.plan?.length ? 'I need your answer before I revise the remaining workflow.' : 'I need one more detail before I can draft the workflow.';
   if (type === 'workflow_continue') return 'Choose whether I should keep working toward the goal.';
@@ -64,14 +71,14 @@ async function resumeDynamicWorkflow(runId, decision) {
 async function sendJson(path, payload) {
   const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'The workflow could not be completed.');
+  if (!response.ok) throw Object.assign(new Error(data.error || 'The workflow could not be completed.'), {code:data.code});
   return data;
 }
 async function sendStream(path, payload, onTrace) {
   const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || `Request failed (${response.status}).`);
+    throw Object.assign(new Error(data.error || `Request failed (${response.status}).`), {code:data.code});
   }
   if (!response.body) throw new Error('This browser does not support streamed workflow events.');
   const reader = response.body.getReader();
@@ -89,7 +96,7 @@ async function sendStream(path, payload, onTrace) {
     const data = JSON.parse(dataLines.join('\n'));
     if (eventName === 'trace') onTrace(data);
     else if (eventName === 'result') result = data.data;
-    else if (eventName === 'error') throw new Error(data.message || 'Workflow stream failed.');
+    else if (eventName === 'error') throw Object.assign(new Error(data.message || 'Workflow stream failed.'), {code:data.code});
   }
   while (true) {
     const {value, done} = await reader.read();

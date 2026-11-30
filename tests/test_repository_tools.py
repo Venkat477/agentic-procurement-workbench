@@ -31,7 +31,7 @@ class RepositoryToolTests(unittest.TestCase):
             self.write(path)
         private = ['.env', '.data/checkpoints.sqlite3', '.venv/lib/private.py', 'src/nested/.env.local',
                    'docs/key.pem', 'data/local.sqlite3-wal', 'src/__pycache__/cached.pyc', '.git/config',
-                   'artifacts/older/source.py', '.DS_Store']
+                   'artifacts/older/source.py', '.DS_Store', 'src/test.credentials.json', 'docs/.credential-pending']
         for path in private: self.write(path, 'private-local-value')
         before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
         target = Path(self.temp.name) / 'agentic-procurement-workbench'

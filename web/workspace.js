@@ -45,10 +45,12 @@ function setView(view) {
   if (view === 'history') loadTraceHistory(conversationId);
   if (view === 'agents') loadAgents();
   if (view === 'settings') loadModelSettings();
+  if (window.matchMedia('(max-width: 760px)').matches) setSidebarCollapsed(true);
 }
 function setRequestBusy(busy) {
   sendButton.disabled = busy;
   document.getElementById('new-conversation').disabled = busy;
+  chat.querySelectorAll('.sample-request').forEach(button => { button.disabled = busy; });
   form.setAttribute('aria-busy', String(busy));
   chat.querySelectorAll('.approval-callout button, .recovery-actions button').forEach(button => {
     if (busy) { if (button.dataset.wasDisabled === undefined) button.dataset.wasDisabled = String(button.disabled); button.disabled = true; }

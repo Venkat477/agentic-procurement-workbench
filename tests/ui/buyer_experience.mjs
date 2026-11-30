@@ -14,9 +14,10 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 const response = value => ({ok:true, json:async()=>value});
 const plan = {run_id:'r1', status:'awaiting_plan_approval', approval_required:true, interrupt_id:'gate-1',
   approval:{type:'plan_approval'}, plan:[{step_id:'quotes', agent_id:'vendor_quote_file_extractor', for_each:{}, agent:{name:'Vendor Quote File Extractor'}, success_criteria:['Read available quote evidence']}], outputs:{}};
-async function setup(t, fetcher) {
+async function setup(t, fetcher, preferences = {}) {
   const w = new Window({url:'http://localhost:8000', settings:{enableJavaScriptEvaluation:true, disableJavaScriptFileLoading:true, disableCSSFileLoading:true}});
   w.document.write(html); const calls = [];
+  for (const [key,value] of Object.entries(preferences)) w.localStorage.setItem(key,value);
   w.fetch = async (url, options) => { calls.push({url, options}); return url === '/api/health' ? response({status:'ok',ui_api_version:2}) : fetcher ? fetcher(url, options) : response({runs:[]}); };
   w.eval(scripts + '\nwindow.check = {BuyerUI, renderResult, addMessage, createTracePanel, resumeDynamicWorkflow, loadConversationRuns, loadRunTrace, restoreConversation, showSavedSnapshot, setView, loadAgents, loadModelSettings, setRequestBusy, sendStream, initializeWorkspace, getConversation:()=>conversationId};');
   await tick(); await tick();
@@ -27,6 +28,139 @@ test('Chat startup restores summaries without loading developer traces or config
   const {calls,d} = await setup(t);
   assert.equal(calls.length,2); assert.equal(calls[0].url,'/api/health'); assert.match(calls[1].url,/^\/api\/traces\/runs/);
   assert.equal(d.querySelector('#send-button').disabled,false);
+});
+test('Plain-language requests submit without an advanced JSON field and keep keyboard submission guarded', async t => {
+  const {w,d,calls}=await setup(t,(_url,options)=>options?Promise.reject(new Error('offline')):response({runs:[]}));
+  assert.equal(d.querySelector('#context-input'),null);
+  assert.equal(d.querySelector('.composer details'),null);
+  const input=d.querySelector('#message-input'); input.value='Source 500 laptops, 32 GB RAM, within 30 days';
+  input.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',shiftKey:true,bubbles:true,cancelable:true}));
+  assert.equal(calls.filter(call=>call.options).length,0);
+  input.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+  input.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+  await tick();await tick();
+  assert.equal(calls.filter(call=>call.options).length,1);
+  const body=JSON.parse(calls.find(call=>call.options).options.body);
+  assert.equal(body.message,'Source 500 laptops, 32 GB RAM, within 30 days');assert.deepEqual(body.context,{});
+  assert.ok(body.conversation_id);
+});
+test('Welcome examples submit the exact request once, stop for plan review, and return on a new conversation', async t => {
+  for (let index=0;index<3;index++) {
+    const {d,api,calls}=await setup(t,(_url,options)=>options?Promise.resolve({ok:true,body:{getReader:()=>{let done=false;return {read:async()=>done?{done:true}:(done=true,{value:new TextEncoder().encode('event: result\ndata: '+JSON.stringify({data:plan})+'\n\n'),done:false})}}}}):response({runs:[]}));
+    const samples=[...d.querySelectorAll('.sample-request')];assert.equal(samples.length,3);
+    const expected=samples[index].querySelector('.sample-request-copy').textContent;
+    api.setRequestBusy(true);samples[index].click();assert.equal(calls.filter(call=>call.options).length,0);
+    api.setRequestBusy(false);samples[index].click();samples[index].click();
+    await tick();await tick();
+    const submissions=calls.filter(call=>call.options);assert.equal(submissions.length,1);
+    assert.equal(JSON.parse(submissions[0].options.body).message,expected);
+    assert.deepEqual(JSON.parse(submissions[0].options.body).context,{});
+    assert.equal(d.querySelector('#welcome'),null);
+    assert.ok(d.querySelector('.approval-callout'));
+    assert.match(d.querySelector('.result-card').textContent,/Approve plan/);
+    // Starting another conversation keeps the pending request in History; the confirmation is explicit.
+    const oldId=api.getConversation();
+    d.querySelector('#chat').scrollTop=500;
+    d.defaultView.confirm=()=>true;d.querySelector('#new-conversation').click();
+    assert.notEqual(api.getConversation(),oldId);assert.equal(d.querySelectorAll('.sample-request').length,3);
+    assert.equal(d.querySelector('#chat').scrollTop,0);
+  }
+});
+test('Sidebar collapse persists, preserves labeled navigation, and supports expansion and Escape', async t => {
+  const {d,w}=await setup(t,undefined,{'procurement-sidebar-collapsed':'true'});
+  const shell=d.querySelector('.shell'),toggle=d.querySelector('#sidebar-toggle');
+  assert.ok(shell.classList.contains('sidebar-collapsed'));assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(toggle.getAttribute('aria-label'),'Expand navigation');
+  assert.deepEqual([...d.querySelectorAll('.side-nav button')].map(b=>b.getAttribute('aria-label')),['Chat','Agent Hub','Settings','History']);
+  toggle.click();assert.equal(shell.classList.contains('sidebar-collapsed'),false);assert.equal(toggle.getAttribute('aria-expanded'),'true');
+  assert.equal(w.localStorage.getItem('procurement-sidebar-collapsed'),'false');
+  d.querySelector('#workspace-sidebar').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.ok(shell.classList.contains('sidebar-collapsed'));assert.equal(d.activeElement,toggle);
+  assert.equal(w.localStorage.getItem('procurement-sidebar-collapsed'),'true');
+  toggle.click();d.querySelector('#sidebar-backdrop').click();assert.ok(shell.classList.contains('sidebar-collapsed'));
+});
+test('Research settings explain server key setup and refresh status without overwriting model edits or testing a service', async t => {
+  let research={provider:'tavily',credential_configured:false},fail=false;
+  const {d,api,calls}=await setup(t,url=>fail?Promise.reject(new Error('offline')):response(url==='/api/model-config'?{config:{provider:'openai'},public_research:research}:{providers:[],runs:[]}));
+  await api.loadModelSettings();
+  const status=d.querySelector('#research-status'),refresh=d.querySelector('#refresh-research');
+  assert.match(status.textContent,/TAVILY_API_KEY is missing/);
+  assert.match(d.querySelector('#research-heading').parentElement.textContent,/server environment or .env/);
+  d.querySelector('#model-name').value='unsaved model edit';
+  research={provider:'tavily',credential_configured:true};refresh.click();assert.equal(refresh.disabled,true);refresh.click();await tick();await tick();
+  assert.match(status.textContent,/Credential detected/);assert.match(status.textContent,/has not been tested/);
+  assert.equal(d.querySelector('#model-name').value,'unsaved model edit');
+  assert.equal(calls.filter(c=>c.url==='/api/model-config').length,2);
+  fail=true;refresh.click();await tick();assert.match(status.textContent,/Could not read/);assert.equal(refresh.disabled,false);
+  fail=false;research={provider:'openai',credential_configured:true};refresh.click();await tick();assert.match(status.textContent,/provider: OpenAI/);
+  research={provider:'invalid configuration',credential_configured:false};refresh.click();await tick();assert.match(status.textContent,/Check the server search-provider setting and .env/);
+  assert.equal(calls.some(c=>c.options),false);
+});
+test('OpenAI key controls save without revealing or retaining the key and remove it to restore fallback', async t => {
+  let saved=false;
+  const credential=()=>({configured:true,source:saved?'saved':'dotenv',saved});
+  const {d,w,api,calls}=await setup(t,(url,options)=>{
+    if(url==='/api/credentials/openai') {saved=JSON.parse(options.body).api_key!==null;return response({openai_credential:credential()});}
+    return response(url==='/api/model-config'?{config:{provider:'openai',model:'configured-model'},credential_settings_supported:true,openai_credential:credential(),public_research:{provider:'openai',credential_configured:true,credential_source:credential().source}}:{providers:[{id:'openai',label:'OpenAI',package:'langchain-openai'}],runs:[]});
+  });
+  await api.loadModelSettings();
+  const input=d.querySelector('#openai-api-key'),save=d.querySelector('#save-openai-key'),remove=d.querySelector('#remove-openai-key');
+  assert.equal(input.type,'password');assert.equal(input.value,'');assert.equal(save.disabled,true);assert.equal(remove.disabled,true);
+  assert.match(d.querySelector('#openai-key-status').textContent,/.env file/);
+  d.querySelector('#model-name').value='unsaved model';
+  input.value='synthetic-secret';input.dispatchEvent(new w.Event('input'));save.click();save.click();
+  assert.equal(input.value,'');assert.equal(save.disabled,true);
+  await tick();await tick();
+  const writes=calls.filter(c=>c.url==='/api/credentials/openai');assert.equal(writes.length,1);assert.equal(JSON.parse(writes[0].options.body).api_key,'synthetic-secret');
+  assert.equal(remove.disabled,false);assert.equal(d.querySelector('#model-name').value,'unsaved model');
+  assert.match(d.querySelector('#openai-key-status').textContent,/saved in Settings/);
+  assert.match(d.querySelector('#model-status').textContent,/Credential configuration changed/);
+  assert.doesNotMatch(d.body.textContent,/synthetic-secret/);
+  assert.equal([...Array(w.localStorage.length)].some((_,i)=>String(w.localStorage.getItem(w.localStorage.key(i))).includes('synthetic-secret')),false);
+  remove.click();await tick();await tick();
+  assert.equal(JSON.parse(calls.filter(c=>c.url==='/api/credentials/openai')[1].options.body).api_key,null);
+  assert.match(d.querySelector('#openai-key-status').textContent,/.env file/);assert.equal(remove.disabled,true);
+});
+test('Key entry is disabled on old backends and failed saves clear the secret and remain retryable', async t => {
+  let supported=false;
+  const {d,w,api,calls}=await setup(t,(url,options)=>options?Promise.reject(new Error('offline')):response(url==='/api/model-config'?{config:{provider:'openai'},credential_settings_supported:supported,openai_credential:{configured:false,source:'missing'}}:{providers:[],runs:[]}));
+  await api.loadModelSettings();
+  const input=d.querySelector('#openai-api-key'),save=d.querySelector('#save-openai-key');
+  assert.equal(input.disabled,true);assert.match(d.querySelector('#openai-key-status').textContent,/Restart the server/);
+  supported=true;d.querySelector('#refresh-research').click();await tick();await tick();
+  assert.equal(input.disabled,false);input.value='synthetic-secret';input.dispatchEvent(new w.Event('input'));save.click();await tick();await tick();
+  assert.equal(input.value,'');assert.equal(save.disabled,true);assert.equal(input.disabled,false);
+  assert.match(d.querySelector('#openai-key-feedback').textContent,/Could not confirm/);
+  assert.doesNotMatch(d.body.textContent,/synthetic-secret/);assert.equal(calls.filter(c=>c.options).length,1);
+});
+test('Missing OpenAI configuration preserves the request and offers Settings without a workflow retry', async t => {
+  const {d,w,calls}=await setup(t,(url,options)=>options?{ok:false,status:409,json:async()=>({code:'model_configuration_required',error:'OpenAI configuration is required. Add your API key in Settings.'})}:response(url==='/api/model-config'?{config:{provider:'openai'},credential_settings_supported:true,openai_credential:{configured:false}}:{providers:[],runs:[]}));
+  const input=d.querySelector('#message-input');input.value='Source laptops for Hyderabad';
+  d.querySelector('#chat-form').dispatchEvent(new w.Event('submit',{cancelable:true}));await tick();await tick();
+  assert.equal(input.value,'Source laptops for Hyderabad');
+  assert.match(d.querySelector('.message.assistant .bubble').textContent,/OpenAI configuration is required/);
+  const settings=d.querySelector('.recovery-actions button');assert.equal(settings.textContent,'Configure API key');
+  assert.equal(d.querySelectorAll('.result-card').length,0);assert.equal(calls.filter(c=>c.options).length,1);
+  settings.click();await tick();assert.equal(d.querySelector('#settings-view').hidden,false);
+  assert.equal(input.value,'Source laptops for Hyderabad');
+});
+test('Saved technical failures request retry consistently while genuine clarifications still ask for an answer', async t => {
+  const {api}=await setup(t);
+  for (const origin of ['planner_validation','planner_failure','agent_failure']) {
+    for (const steps of [[],plan.plan]) {
+      const result={...plan,plan:steps,status:'awaiting_clarification',approval:{type:'clarification',origin,can_retry_planner:origin!=='agent_failure',can_retry_agent:origin==='agent_failure'}};
+      const wrapper=api.showSavedSnapshot({run:{run_id:'r1',requirement:'Saved request'},result});
+      assert.match(wrapper.querySelector('.bubble').textContent,/another attempt|try again/i);
+      assert.doesNotMatch(wrapper.querySelector('.bubble').textContent,/I need|Your answer needed|before I.*workflow/i);
+      assert.equal(wrapper.querySelector('.status').textContent,'Retry needed');
+      assert.equal(wrapper.querySelector('.approval-callout textarea'),null);
+      assert.ok([...wrapper.querySelectorAll('.approval-actions button')].some(button=>/try|again/i.test(button.textContent)));
+    }
+  }
+  const wrapper=api.showSavedSnapshot({run:{run_id:'r1'},result:{...plan,status:'awaiting_clarification',approval:{type:'clarification',question:'Which locations need delivery?'}}});
+  assert.match(wrapper.querySelector('.bubble').textContent,/need your answer/i);
+  assert.equal(wrapper.querySelector('.status').textContent,'Your answer needed');
+  assert.ok(wrapper.querySelector('.approval-callout textarea'));
 });
 test('Approval collapses plan immediately, retains one card, and changed plan reopens review', async t => {
   let resolveStream;
@@ -75,6 +209,33 @@ test('Live quote progress deduplicates workers, respects generations, and avoids
   assert.equal(wrapper.querySelectorAll('.trace-item pre').length,0);
   trace.finish('awaiting_agent_approval');
 });
+test('Confirmed requirements replace stale input guidance across resumes without hiding research gaps', async t => {
+  const {api}=await setup(t);
+  for (const agent_id of ['sop_requirements_analyst','procurement_requirements_researcher']) {
+    const wrapper=api.addMessage('assistant','Working').wrapper;
+    let trace=api.createTracePanel(wrapper,null,'r1');
+    const complete={event:'agent_completed',step_id:'requirements',agent_id,response:{missing_requirements:['profile','cpu','os','gpu'],research_complete:false}};
+    trace.add(complete);trace.finish('awaiting_external_input');
+    assert.match(wrapper.querySelector('.step-output').textContent,/4 (details|missing details)/);
+    trace=api.createTracePanel(wrapper,null,'r1');
+    const received={event:'external_input_received',step_id:'requirements',agent_id,input_key:'confirmed_requirements'};
+    trace.add(received);
+    assert.match(wrapper.querySelector('.step-output').textContent,/Your details are confirmed and saved/);
+    assert.doesNotMatch(wrapper.querySelector('.step-output').textContent,/4 (details|missing details)/);
+    if(agent_id==='procurement_requirements_researcher') assert.match(wrapper.querySelector('.step-output').textContent,/Compliance research remains unresolved/);
+    trace.add(complete); // A repeated completion cannot undo accepted input.
+    assert.match(wrapper.querySelector('.step-output').textContent,/confirmed and saved/);
+    trace.add({...received,step_id:'unknown'});
+    assert.equal(wrapper.querySelectorAll('.buyer-step').length,1);
+    trace.add({...complete,step_generation:1});
+    trace.add({...received,step_generation:0});
+    assert.match(wrapper.querySelector('.step-output').textContent,/4 (details|missing details)/);
+    trace.add(received); // Current server input events omit generation.
+    assert.match(wrapper.querySelector('.step-output').textContent,/confirmed and saved/);
+    assert.equal(complete.response.missing_requirements.length,4);
+    trace.finish('completed');
+  }
+});
 test('History ignores out-of-order conversation and run responses', async t => {
   const pending = new Map();
   const {d,api} = await setup(t,(url)=>url.includes('conversation_id=')&&!url.includes('older')&&!url.includes('current')?response({runs:[]}):new Promise(resolve=>pending.set(url,resolve)));
@@ -86,6 +247,7 @@ test('History ignores out-of-order conversation and run responses', async t => {
   pending.get('/api/traces/runs?conversation_id=older')(response({runs:[{run_id:'old',requirement:'Older selection'}]}));await a;
   assert.match(d.querySelector('#history-runs').textContent,/Current selection/);
   assert.doesNotMatch(d.querySelector('#history-runs').textContent,/Older selection/);
+  assert.equal(d.querySelector('#trace-copy-conversation-id').value,'current');
   const first=api.loadRunTrace({run_id:'old',requirement:'Old'}),second=api.loadRunTrace({run_id:'newer',requirement:'Newer'});
   for(const id of ['newer','old']){
     pending.get('/api/traces/events?summary=1&run_id='+id)(response({events:[],next_after:null}));
@@ -103,6 +265,57 @@ test('History pages events and fetches payload only when expanded', async t => {
   assert.match(disclosure.textContent,/value/);
   const more=[...d.querySelectorAll('#history-detail button')].find(b=>b.textContent==='Load more events');more.click();await tick();
   assert.equal(d.querySelectorAll('.history-event').length,2);assert.equal(more.hidden,true);
+});
+test('Conversation copy exports all runs and full payloads only on demand, including a manually entered ID', async t => {
+  const trace={schema_version:1,conversation_id:'older/id & special',run_count:2,event_count:136,runs:[
+    {run_id:'first',events:Array.from({length:135},(_,i)=>({event_id:i,payload:{prompt:'full '.repeat(2000),response:{index:i,text:'温度'}}}))},
+    {run_id:'second',events:[{event_id:135,payload:{data:{outputs:{document:'complete RFP'}}}}]},
+  ]};
+  let copied,complete;
+  const {w,d,calls}=await setup(t,url=>url.startsWith('/api/traces/export?')?new Promise(resolve=>{complete=resolve}):response({runs:[]}));
+  Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async text=>{copied=text}}});
+  const input=d.querySelector('#trace-copy-conversation-id'),button=d.querySelector('#history-copy-trace');
+  assert.equal(button.disabled,true);assert.equal(calls.some(c=>c.url.includes('/export?')),false);
+  input.value=trace.conversation_id;input.dispatchEvent(new w.Event('input'));button.click();button.click();
+  assert.equal(button.disabled,true);
+  assert.equal(calls.filter(c=>c.url.includes('/export?')).length,1);
+  assert.ok(calls.some(c=>c.url.endsWith('conversation_id=older%2Fid%20%26%20special')));
+  complete(response(trace));await tick();await tick();
+  assert.deepEqual(JSON.parse(copied),trace);assert.equal(button.disabled,false);
+  assert.match(d.querySelector('#trace-copy-status').textContent,/Copied 2 runs and 136 events/);
+  assert.equal(d.querySelector('#trace-copy-fallback').hidden,true);
+});
+test('Changing the trace target ignores an old export and never copies the previous conversation', async t => {
+  let complete;const copied=[];
+  const {w,d,api}=await setup(t,url=>url.includes('/export?')?new Promise(resolve=>{complete=resolve}):response({runs:[]}));
+  Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async text=>copied.push(text)}});
+  const input=d.querySelector('#trace-copy-conversation-id');input.value='old';input.dispatchEvent(new w.Event('input'));
+  d.querySelector('#history-copy-trace').click();
+  await api.loadConversationRuns('new');
+  complete(response({conversation_id:'old',run_count:1,event_count:0,runs:[]}));await tick();await tick();
+  assert.deepEqual(copied,[]);assert.equal(input.value,'new');
+  assert.equal(d.querySelector('#trace-copy-status').textContent,'');
+  assert.equal(d.querySelector('#history-copy-trace').disabled,false);
+});
+test('Clipboard refusal offers the complete selectable JSON and a failed export clears old content', async t => {
+  const trace={conversation_id:'available',run_count:1,event_count:1,runs:[{events:[{payload:{response:'</textarea><script>danger()</script>'}}]}]};
+  const {w,d}=await setup(t,url=>url.includes('/export?')?url.endsWith('available')?response(trace):{ok:false,json:async()=>({error:url.endsWith('old-server')?'Not found':'No saved trace found for this conversation ID.'})}:response({runs:[]}));
+  Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('Permission denied')}}});
+  const input=d.querySelector('#trace-copy-conversation-id'),button=d.querySelector('#history-copy-trace');
+  input.value='available';input.dispatchEvent(new w.Event('input'));button.click();await tick();await tick();
+  const text=d.querySelector('#trace-copy-text');
+  assert.deepEqual(JSON.parse(text.value),trace);assert.equal(text.readOnly,true);
+  assert.equal(text.selectionStart,0);assert.equal(text.selectionEnd,text.value.length);
+  assert.equal(d.querySelector('#trace-copy-fallback').hidden,false);
+  assert.match(d.querySelector('#trace-copy-status').textContent,/Ctrl\+C or Command\+C/);
+  assert.equal(d.querySelector('#trace-copy-fallback script'),null);
+  input.value='missing';input.dispatchEvent(new w.Event('input'));button.click();await tick();await tick();
+  assert.equal(text.value,'');assert.equal(d.querySelector('#trace-copy-fallback').hidden,true);
+  assert.match(d.querySelector('#trace-copy-status').textContent,/Could not copy.*No saved trace/);
+  assert.equal(button.disabled,false);
+  input.value='old-server';input.dispatchEvent(new w.Event('input'));button.click();await tick();await tick();
+  assert.match(d.querySelector('#trace-copy-status').textContent,/server needs to restart/);
+  assert.equal(text.value,'');assert.equal(button.disabled,false);
 });
 test('Reload restores pending action with its interrupt token and no automatic resume', async t => {
   const {d,calls}=await setup(t,url=>response(url.includes('/runs?')?{runs:[{run_id:'r1',status:plan.status}]}:{run:{run_id:'r1',conversation_id:'conversation',status:plan.status},result:plan}));

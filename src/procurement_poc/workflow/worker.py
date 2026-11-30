@@ -98,6 +98,7 @@ class WorkflowWorker:
                     self.hub, agent["agent_id"], task["inputs"], str(agent.get("version") or ""),
                     str(task.get("tool_contract_version") or ""), task.get("llm_config", {}), task.get("clarification_history", []),
                     {"run_id": task.get("run_id", ""), "step_id": step["step_id"], "agent_id": agent["agent_id"]},
+                    credentials=self.model_config.credentials,
                 )
                 result, model_calls = self._unwrap_agent_observability(result)
                 llm_usage.extend(self._record_agent_model_calls(task, model_calls, writer))

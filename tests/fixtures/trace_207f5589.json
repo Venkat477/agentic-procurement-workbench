@@ -1,0 +1,37 @@
+{
+  "run_id": "207f5589-ab2c-4b8c-a9f5-1a75b8cae7fc",
+  "event_id": 6383,
+  "validation_error": "A suggested organization asset is not present in its supplied inventory.",
+  "field": {
+    "field_id": "fsc_certification_required",
+    "question": "Is FSC certification mandatory for the shipping boxes?",
+    "explanation": "Confirm the certification expressly requested by the buyer.",
+    "value_type": "boolean",
+    "value": true,
+    "origin": "request",
+    "scope": "general",
+    "provided_evidence": "Request quotes for 2 million custom-printed eco-friendly e-commerce shipping boxes across multiple sizes delivered to regional warehouses in India, with FSC certification and max 10-day replenishment lead time.",
+    "source_ids": [
+      "web_3f69e382fde5",
+      "web_99528c6ebd0b",
+      "web_abe27bd602d5"
+    ],
+    "required": true,
+    "options": [
+      {
+        "value": "true",
+        "basis": "organization_inventory",
+        "source_ids": [
+          "web_3f69e382fde5"
+        ]
+      },
+      {
+        "value": "false",
+        "basis": "organization_inventory",
+        "source_ids": [
+          "web_3f69e382fde5"
+        ]
+      }
+    ]
+  }
+}

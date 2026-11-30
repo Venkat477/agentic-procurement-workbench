@@ -158,13 +158,78 @@ class GenericProcurementTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(ValueError,'organization and site identity'):
             await ProcurementRequirementsResearcher(ModelDouble(brief),SearchDouble()).run({'request':case[0],'context':{}})
         brief=brief_for(cases()[1]);brief['fields'][2]['options']=[{'value':'Private warehouse X','basis':'organization_inventory','source_ids':[]}]
-        with self.assertRaisesRegex(ValueError,'supplied inventory'):
-            compile_brief(cases()[1][0],{},ProcurementBrief.model_validate(brief),RESEARCH)
+        compiled=compile_brief(cases()[1][0],{},ProcurementBrief.model_validate(brief),RESEARCH)
+        self.assertNotIn('x-options',compiled['confirmation_schema']['properties']['specifications']['properties']['warehouses']['items'])
+        self.assertIn('warehouses',compiled['missing_requirements'])
+        self.assertTrue(any('Unverified inventory suggestions were omitted' in note for note in compiled['limitations']))
         model=ModelDouble(brief)
         result=await ProcurementRequirementsResearcher(model,SearchDouble()).run({'request':cases()[1][0],'context':{'organization_assets':[{'name':'Private warehouse X','country':'India'}]}})
         self.assertEqual(len(result['__agent_result__']['confirmation_schema']['properties']['specifications']['properties']['warehouses']['items']['x-options']),1)
         plan_payload=next(p for s,p in model.calls if s is ResearchPlan)
         self.assertNotIn('organization_assets',plan_payload['context'])
+
+    async def test_inventory_suggestions_require_exact_asset_names_or_ids_without_guessing_basis(self):
+        case=cases()[1];brief=brief_for(case)
+        brief['fields'][2]['options']=[{'value':value,'basis':'organization_inventory','source_ids':[]}
+            for value in ['Private warehouse X','WH-1','warehouse','India','4','Recycled kraft']]
+        context={'organization_assets':[{'id':'WH-1','name':'Private warehouse X','country':'India','printing_colors':4}]}
+        compiled=compile_brief(case[0],context,ProcurementBrief.model_validate(brief),RESEARCH)
+        schema=compiled['confirmation_schema']['properties']['specifications']['properties']['warehouses']['items']
+        self.assertEqual([o['value'] for o in schema['x-options']],['Private warehouse X','WH-1'])
+        self.assertTrue(all(o['basis']=='organization_inventory' for o in schema['x-options']))
+        self.assertNotIn('warehouses',compiled['proposed_requirements']['specifications'])
+        self.assertEqual(sum('Unverified inventory' in note for note in compiled['limitations']),1)
+
+    async def test_recorded_boolean_options_do_not_require_private_inventory(self):
+        recorded=json.loads((Path(__file__).parent/'fixtures/trace_207f5589.json').read_text())
+        case=cases()[1];brief=brief_for(case)
+        field=deepcopy(recorded['field']);field['source_ids']=['web_test']
+        for option in field['options']: option['source_ids']=['web_test']
+        brief['fields'].append(field)
+        model=ModelDouble(brief)
+        result=(await ProcurementRequirementsResearcher(model,SearchDouble()).run({'request':case[0],'context':{}}))['__agent_result__']
+        schema=result['confirmation_schema']['properties']['specifications']['properties']['fsc_certification_required']
+        self.assertEqual(schema['type'],'boolean')
+        self.assertEqual(schema['x-source-ids'],['web_test'])
+        self.assertNotIn('x-options',schema)
+        self.assertIs(result['proposed_requirements']['specifications']['fsc_certification_required'],True)
+        self.assertEqual(set(result['missing_requirements']),{'sizes','warehouses'})
+        self.assertEqual(sum(issubclass(s,ProcurementBrief) for s,p in model.calls),1)
+        # An unanswered boolean still needs confirmation; discarded suggestions cannot supply it.
+        field.update(value=None,origin='missing',provided_evidence='')
+        compiled=compile_brief(case[0],{},ProcurementBrief.model_validate(brief),RESEARCH)
+        self.assertIn('fsc_certification_required',compiled['missing_requirements'])
+        self.assertNotIn('fsc_certification_required',compiled['proposed_requirements']['specifications'])
+        # Actual field evidence still must validate, even though redundant options are ignored.
+        field['source_ids']=['invented']
+        with self.assertRaises(ValueError):
+            compile_brief(case[0],{},ProcurementBrief.model_validate(brief),RESEARCH)
+
+    async def test_recorded_boolean_field_survives_restored_gates_and_demo_dispatch(self):
+        recorded=json.loads((Path(__file__).parent/'fixtures/trace_207f5589.json').read_text())
+        case=cases()[1];brief=brief_for(case)
+        field=deepcopy(recorded['field']);field['source_ids']=['web_test'];brief['fields'].append(field)
+        for option in field['options']: option['source_ids']=['web_test']
+        model=ModelDouble(brief);hub,calls=self.hub(model,SearchDouble())
+        planner=_ModelDouble([generic_plan()],[OutcomeAssessment(decision='complete',reason='Premature') for _ in range(10)])
+        graph=_Harness(hub,planner,self.temp.name);run='recorded-boolean-options'
+        initial=await self.collect(graph.stream(case[0],run_id=run))
+        self.assertEqual(initial['status'],'awaiting_plan_approval');self.assertEqual(calls,[])
+        form=await self.collect(graph.stream_resume(run,True))
+        self.assertEqual(form['approval']['input_key'],'procurement_brief')
+        value=deepcopy(form['approval']['proposed_value']);value['specifications'].update(case[3])
+        graph=_Harness(hub,planner,self.temp.name)
+        recipients=await self.collect(graph.stream_resume(run,{'approved':True,'context_patch':{'procurement_brief':value}}))
+        selected=recipients['approval']['proposed_value']
+        rfp=await self.collect(graph.stream_resume(run,{'approved':True,'context_patch':{'procurement_recipients':selected}}))
+        self.assertEqual(rfp['status'],'awaiting_agent_approval')
+        self.assertIs(rfp['approval']['result']['document']['confirmed_requirements']['specifications']['fsc_certification_required'],True)
+        self.assertNotIn('procurement_rfp_distribution',calls)
+        graph=_Harness(hub,planner,self.temp.name)
+        final=await self.collect(graph.stream_resume(run,True))
+        self.assertEqual(final['status'],'completed')
+        self.assertEqual(final['outputs']['dispatch']['result']['dispatch_status'],'simulated_not_sent')
+        self.assertEqual(calls.count('procurement_rfp_distribution'),1)
 
     async def test_fabricated_citations_defaults_and_request_evidence_are_rejected(self):
         case=cases()[0]
