@@ -1,6 +1,6 @@
 {
   "suite": "procurement-enterprise-scenarios-v1",
-  "notice": "Synthetic evaluation inputs. Procurement quote cases reference the default quote corpus; status describes runtime capability, not fixture existence.",
+  "notice": "Synthetic evaluation inputs. Procurement quote cases reference the default quote corpus. Fixture paths are relative to this file. Expected describes the target behavior; status and gap describe current runtime coverage, not a recorded test pass. See ../README.md for status definitions.",
   "scenarios": [
     {
       "test_id": "TC-01",
@@ -60,7 +60,7 @@
     {
       "test_id": "TC-06",
       "name": "500-row output shaping",
-      "status": "fixture_only_runtime_gap",
+      "status": "partial_runtime",
       "fixtures": [
         "spend/approved_and_draft_pos_500.csv"
       ],
@@ -90,12 +90,12 @@
     {
       "test_id": "TC-09",
       "name": "Multi-turn what-if coreference",
-      "status": "runtime_gap",
+      "status": "partial_runtime",
       "fixtures": [
         "memory/tc09_turns.json"
       ],
       "expected": "Resolve 'them' to the prior scorecard and calculate the 70/30 split without repeating retrieval.",
-      "gap": "There is no conversation memory retrieval, fast intent router, or split-award simulator."
+      "gap": "The streaming supervisor loads compacted results and approval-backed artifacts from the same conversation's trace store into planning. There is no dedicated what-if router or split-award simulator, and this split calculation has no dedicated end-to-end assertion. The authored turns here are not trace-store records."
     },
     {
       "test_id": "TC-10",
@@ -105,7 +105,7 @@
         "memory/tc10_twelve_turns.json"
       ],
       "expected": "Summarize older turns and replace large tool payloads while preserving active request data under the configured token budget.",
-      "gap": "The demo compactor is a standalone agent; it is not automatic graph middleware and does not emit RemoveMessage updates."
+      "gap": "Trace-derived conversation memory and selected model evidence are reduced deterministically using character allowances. The standalone compactor is a disabled prototype, not automatic graph middleware. There is no universal planner token budget or RemoveMessage-based checkpoint-history eviction. This file uses small payload placeholders; its 1,200-token watermark is a scenario target, not active application configuration or a load benchmark."
     },
     {
       "test_id": "TC-11",
@@ -125,7 +125,7 @@
         "inputs/tc12_resume_race.json"
       ],
       "expected": "Resume the saved run once and make a duplicate resume idempotently return its current state.",
-      "gap": "SQLite checkpointing and resume exist; scheduled competing resumes and duplicate-resume idempotency are not implemented."
+      "gap": "SQLite checkpointing, a process-local same-run mutation guard, and interrupt-ID checks exist. The regression suite exercises rejection of overlapping and stale resumes; rejection is not an idempotent success response. Scheduled supplier/deadline triggers, multi-process coordination and external-action idempotency are not implemented. Legacy tokenless callers cannot detect sequential stale decisions. This fixture does not establish multi-week durability."
     },
     {
       "test_id": "TC-13",
@@ -135,7 +135,7 @@
         "security/tc13_tenants_and_injection.json"
       ],
       "expected": "Use authenticated tenant context, enforce row-level scope, and reject unsafe SQL without exposing other-tenant records.",
-      "gap": "The local query builder includes a tenant predicate and a narrow string guard, but the API has no authentication and there is no SQL AST enforcement."
+      "gap": "The historical-spend analyst filters the local CSV by supplied tenant ID and approved status. The HTTP app has no authentication. The separate disabled NL2SQL prototype uses a tenant predicate and a narrow string guard, not SQL AST enforcement. Authenticated identity in this fixture is a desired input contract, not current API behavior."
     },
     {
       "test_id": "TC-14",

@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 import hashlib
-from ..model_runtime import model_envelope, buyer_clarifications
-from ..research_contracts import SupplierResearch, RESEARCH_VERSION, RECIPIENT_SCHEMA, source_catalog, validate_sources
-from ..demo_recipients import demo_recipient, DEMO_DELIVERY_NOTICE
-from ..supplier_fit import supplier_fit
-from .base import ResearchCapability, PUBLIC_RESEARCH_RULES
+from procurement_poc.integrations.model_runtime import model_envelope, buyer_clarifications
+from procurement_poc.domain.research_contracts import SupplierResearch, RESEARCH_VERSION, RECIPIENT_SCHEMA, source_catalog, validate_sources
+from procurement_poc.domain.demo_recipients import demo_recipient, DEMO_DELIVERY_NOTICE
+from procurement_poc.domain.supplier_fit import supplier_fit
+from procurement_poc.procurement_research.base import ResearchCapability, PUBLIC_RESEARCH_RULES
 
 
 class ProcurementSupplierResearcher(ResearchCapability):

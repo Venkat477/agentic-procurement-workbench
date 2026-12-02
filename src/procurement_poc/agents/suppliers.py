@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from typing import Any
-from ..procurement_distribution import approved_recipients, distribution_outcome
-from ..tools import SupplierHistoryFacade, SupplierOutreachFacade
+from procurement_poc.domain.distribution import approved_recipients, distribution_outcome
+from procurement_poc.tools import SupplierHistoryFacade, SupplierOutreachFacade
 
 
 class SupplierOutreachCoordinator:

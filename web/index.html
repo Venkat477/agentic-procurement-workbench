@@ -2053,25 +2053,30 @@ function renderResult(wrapper, data) {
         try {
           const value = isRequirementsGate ? readRequirementsForm(inputEditor) : inputEditor.readValue();
           const validate = (candidate, schema, path) => {
-            if (schema?.enum && !schema.enum.some(option => Object.is(candidate, option) || JSON.stringify(candidate) === JSON.stringify(option))) throw new Error(`${path} must match one of the allowed values.`);
+            const label = schema?.title || requirementLabel(path.split(".").pop().replace(/\[\d+\]/g, ""));
+            if (schema?.enum && !schema.enum.some(option => Object.is(candidate, option) || JSON.stringify(candidate) === JSON.stringify(option))) {
+              throw new Error(isRequirementsGate && schema.type === 'object'
+                ? `${label} must match the policy values proposed above.`
+                : `${label} must match one of the allowed values.`);
+            }
             const type = schema?.type;
             if (type === 'object') {
-              if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error(`${path} must be an object.`);
+              if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error(`${label} must be an object.`);
               const required = schema.required || [];
               const missing = required.filter(key => !(key in candidate));
-              if (missing.length) throw new Error(`${path} needs: ${missing.join(', ')}.`);
+              if (missing.length) throw new Error(`${label} needs: ${missing.join(', ')}.`);
               const properties = schema.properties || {};
               if (schema.additionalProperties === false) {
                 const extra = Object.keys(candidate).filter(key => !(key in properties));
-                if (extra.length) throw new Error(`${path} has unsupported fields: ${extra.join(', ')}.`);
+                if (extra.length) throw new Error(`${label} has unsupported fields: ${extra.join(', ')}.`);
               }
               Object.entries(candidate).forEach(([key, child]) => { if (properties[key]) validate(child, properties[key], `${path}.${key}`); });
               if (schema['x-property-sum']) {
                 const sum = schema['x-property-sum'].properties.reduce((total, key) => total + Number(candidate[key] || 0), 0);
-                if (Math.abs(sum - Number(schema['x-property-sum'].equals ?? 100)) > 0.001) throw new Error(`${path} weights must sum to ${schema['x-property-sum'].equals ?? 100}.`);
+                if (Math.abs(sum - Number(schema['x-property-sum'].equals ?? 100)) > 0.001) throw new Error(`${label} weights must sum to ${schema['x-property-sum'].equals ?? 100}.`);
               }
             } else if (type === 'array') {
-              if (!Array.isArray(candidate)) throw new Error(`${path} must be an array.`);
+              if (!Array.isArray(candidate)) throw new Error(`${label} must be an array.`);
               if (candidate.length < Number(schema.minItems || 0)) throw new Error(`Add at least ${schema.minItems} ${Number(schema.minItems) === 1 ? 'entry' : 'entries'} for ${schema.title || requirementLabel(path.split('.').pop())}.`);
               if (schema.maxItems != null && candidate.length > schema.maxItems) throw new Error(`Keep no more than ${schema.maxItems} entries for ${schema.title || requirementLabel(path.split('.').pop())}.`);
               if (schema.items) candidate.forEach((child, index) => validate(child, schema.items, `${path}[${index}]`));
@@ -2085,13 +2090,13 @@ function renderResult(wrapper, data) {
                 : candidateType === 'array' ? Array.isArray(candidate)
                 : candidateType === 'object' ? candidate !== null && typeof candidate === 'object' && !Array.isArray(candidate)
                 : true;
-              if (!types.some(valid)) throw new Error(`${path} has the wrong type.`);
-              if (typeof candidate === 'string' && candidate.length < Number(schema.minLength || 0)) throw new Error(`${path} must be a non-empty string.`);
-              if (typeof candidate === 'string' && schema.maxLength != null && candidate.length > schema.maxLength) throw new Error(`${path} exceeds its maximum length.`);
-              if (typeof candidate === 'string' && schema.pattern && !new RegExp(schema.pattern).test(candidate)) throw new Error(`Enter a valid ${schema.title || path}.`);
-              if (typeof candidate === 'number' && schema.minimum != null && candidate < schema.minimum) throw new Error(`${path} must be at least ${schema.minimum}.`);
-              if (typeof candidate === 'number' && schema.maximum != null && candidate > schema.maximum) throw new Error(`${path} must be at most ${schema.maximum}.`);
-              if (schema.enum && !schema.enum.includes(candidate)) throw new Error(`${path} must match one of the allowed values.`);
+              if (!types.some(valid)) throw new Error(`${label} has the wrong type.`);
+              if (typeof candidate === 'string' && candidate.length < Number(schema.minLength || 0)) throw new Error(`${label} must be a non-empty string.`);
+              if (typeof candidate === 'string' && schema.maxLength != null && candidate.length > schema.maxLength) throw new Error(`${label} exceeds its maximum length.`);
+              if (typeof candidate === 'string' && schema.pattern && !new RegExp(schema.pattern).test(candidate)) throw new Error(`Enter a valid ${label}.`);
+              if (typeof candidate === 'number' && schema.minimum != null && candidate < schema.minimum) throw new Error(`${label} must be at least ${schema.minimum}.`);
+              if (typeof candidate === 'number' && schema.maximum != null && candidate > schema.maximum) throw new Error(`${label} must be at most ${schema.maximum}.`);
+              if (schema.enum && !schema.enum.includes(candidate)) throw new Error(`${label} must match one of the allowed values.`);
             }
           };
           validate(value, data.approval?.input_schema || {}, data.approval?.input_key || 'input');

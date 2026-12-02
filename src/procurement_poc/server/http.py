@@ -9,13 +9,13 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
-from ..model_config import ModelConfigStore, PROVIDERS
-from ..web_search import WebSearch
-from ..credentials import CredentialConfigurationError
-from ..supervisor import ProcurementSupervisor
-from ..runtime_identity import BUILD_ID
+from procurement_poc.storage.model_config import ModelConfigStore, PROVIDERS
+from procurement_poc.integrations.web_search import WebSearch
+from procurement_poc.storage.credentials import CredentialConfigurationError
+from procurement_poc.supervisor import ProcurementSupervisor
+from procurement_poc.runtime_identity import BUILD_ID
 from pathlib import Path
-from .runtime import AsyncLoopRuntime
+from procurement_poc.server.runtime import AsyncLoopRuntime
 
 WEB_ROOT = Path(__file__).resolve().parents[3] / "web"
 
@@ -63,18 +63,23 @@ def handler_for(
             return payload
 
         def _stream(self, events: Any, conversation_id: str | None = None) -> None:
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-            self.send_header("Cache-Control", "no-cache, no-transform")
-            self.send_header("Connection", "close")
-            self.send_header("X-Accel-Buffering", "no")
-            self.end_headers()
+            client_connected = True
+            try:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-transform")
+                self.send_header("Connection", "close")
+                self.send_header("X-Accel-Buffering", "no")
+                self.end_headers()
+            except ConnectionError:
+                client_connected = False
 
             def send_frame(frame: str) -> None:
                 self.wfile.write(frame.encode("utf-8"))
                 self.wfile.flush()
 
             async def forward() -> None:
+                nonlocal client_connected
                 active_run_id = ""
                 try:
                     async for payload in events:
@@ -92,9 +97,14 @@ def handler_for(
                         kind = payload.get("kind")
                         event_name = "result" if kind == "workflow_result" else "trace"
                         body = json.dumps(payload, ensure_ascii=False, default=str)
-                        await asyncio.to_thread(send_frame, f"event: {event_name}\ndata: {body}\n\n")
-                except (BrokenPipeError, ConnectionResetError):
-                    return
+                        if client_connected:
+                            try:
+                                await asyncio.to_thread(send_frame, f"event: {event_name}\ndata: {body}\n\n")
+                            except ConnectionError:
+                                # Leaving the page detaches the observer, not the approved
+                                # workflow. Drain through its next gate/result so History
+                                # receives the current checkpoint outcome and failures.
+                                client_connected = False
                 except Exception as error:
                     logging.exception("Streamed procurement workflow failed")
                     if active_run_id:
@@ -114,10 +124,11 @@ def handler_for(
                         except Exception:
                             logging.exception("Could not persist the workflow failure event")
                     body = json.dumps({"message": str(error), "error_type": type(error).__name__, "code": getattr(error, "code", None)}, ensure_ascii=False)
-                    try:
-                        await asyncio.to_thread(send_frame, f"event: error\ndata: {body}\n\n")
-                    except (BrokenPipeError, ConnectionResetError):
-                        return
+                    if client_connected:
+                        try:
+                            await asyncio.to_thread(send_frame, f"event: error\ndata: {body}\n\n")
+                        except ConnectionError:
+                            pass
                 finally:
                     close_events = getattr(events, "aclose", None)
                     if callable(close_events):

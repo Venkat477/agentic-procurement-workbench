@@ -1,7 +1,7 @@
 """Compose registered runtimes from the fixed local catalog contracts."""
 from __future__ import annotations
 
-from ..agents import (
+from procurement_poc.agents import (
     AwardAdvisor,
     ComplianceTCOEvaluator,
     ContextMemoryCompactor,
@@ -16,18 +16,18 @@ from ..agents import (
     VendorBidExtractor,
     VendorQuoteFileExtractor,
 )
-from ..models import AgentSpec
-from ..generic_catalog import generic_registrations
-from ..procurement_contracts import (
+from procurement_poc.catalog.models import AgentSpec
+from procurement_poc.catalog.research import generic_registrations
+from procurement_poc.domain.contracts import (
     SUPPLIER_HISTORY_ITEM,
     SUPPLIER_HISTORY_INPUT,
     SHORTLIST_DECISION_SCHEMA,
     SOURCING_COMPLETION,
     LAPTOP_FIXTURE_SCOPE,
 )
-from ..procurement_reporting import SHORTLIST_SCOPE
-from ..procurement_distribution import DISTRIBUTION_SCOPE
-from ..tools import (
+from procurement_poc.domain.reporting import SHORTLIST_SCOPE
+from procurement_poc.domain.distribution import DISTRIBUTION_SCOPE
+from procurement_poc.tools import (
     DemoTools,
     EvaluationFacade,
     ProcurementSpendFacade,
@@ -38,8 +38,8 @@ from ..tools import (
     SupplierHistoryFacade,
     SupplierOutreachFacade,
 )
-from ..models import AgentRegistration
-from .contracts import QUOTE_RECORD_SCHEMA, EXTRACTED_BID_SCHEMA, FILE_EXTRACTED_BID_SCHEMA
+from procurement_poc.catalog.models import AgentRegistration
+from procurement_poc.catalog.contracts import QUOTE_RECORD_SCHEMA, EXTRACTED_BID_SCHEMA, FILE_EXTRACTED_BID_SCHEMA
 
 
 def local_registrations() -> list[AgentRegistration]:

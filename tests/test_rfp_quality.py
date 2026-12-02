@@ -4,6 +4,8 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
+from procurement_poc.agents.requirements import RFPPolicyArchitect
 
 from procurement_poc.model_runtime import ResearchOutputError
 from procurement_poc.procurement_research import ProcurementRFPAuthor, ProcurementSupplierResearcher, ResearchCapability
@@ -16,6 +18,22 @@ FIXTURE = json.loads((Path(__file__).parent / 'fixtures/trace_6cc3bb02.json').re
 
 
 class RFPQualityTests(unittest.IsolatedAsyncioTestCase):
+    async def test_laptop_rfp_does_not_restate_superseded_request_specifications(self):
+        request = "Source 500 developer laptops with 512 GB RAM for Hyderabad."
+        confirmed = {"category": "IT Hardware", "quantity": 500, "minimum_ram_gb": 32,
+                     "locations": ["Hyderabad"], "evaluation_rubric": {"total_cost": 50}}
+        tools = SimpleNamespace(search_policy=lambda _: ["Synthetic policy"],
+                                lookup_active_msa=lambda _: {"status": "demo_match"})
+        result = await RFPPolicyArchitect(tools).run({"request": request,
+            "confirmed_requirements": confirmed,
+            "selected_suppliers": [{"vendor_id": "VND-301", "name": "Quasar Computing"}]})
+        self.assertNotIn("512", json.dumps(result["document"]))
+        self.assertNotIn("512", result["requirements"])
+        self.assertEqual(result["document"]["confirmed_requirements"]["minimum_ram_gb"], 32)
+        self.assertEqual(result["original_request"], request)
+        self.assertEqual(result["status"], "awaiting_buyer_approval")
+        self.assertTrue(result["requires_buyer_approval"])
+
     async def test_recorded_rfp_boundary_is_repaired_once_without_repeating_search(self):
         brief = {'category':'Clinical logistics', 'specifications':deepcopy(FIXTURE['specifications']),
                  'compliance_requirements':brief_for(cases()[0])['obligations'], 'research_sources':[SOURCE]}

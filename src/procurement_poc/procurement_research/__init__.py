@@ -1,7 +1,7 @@
 """Public capability imports; implementations are grouped by responsibility."""
-from .base import ResearchCapability
-from .requirements import ProcurementRequirementsResearcher
-from .suppliers import ProcurementSupplierResearcher
-from .rfp import ProcurementRFPAuthor
+from procurement_poc.procurement_research.base import ResearchCapability
+from procurement_poc.procurement_research.requirements import ProcurementRequirementsResearcher
+from procurement_poc.procurement_research.suppliers import ProcurementSupplierResearcher
+from procurement_poc.procurement_research.rfp import ProcurementRFPAuthor
 
 __all__ = ['ResearchCapability', 'ProcurementRequirementsResearcher', 'ProcurementSupplierResearcher', 'ProcurementRFPAuthor']

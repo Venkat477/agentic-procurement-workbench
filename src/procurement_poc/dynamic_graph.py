@@ -1,4 +1,4 @@
-"""Public workflow runner: graph topology, initial state and routing only."""
+"""Public workflow runner: graph topology, state, routing and planning wiring."""
 from __future__ import annotations
 
 import os
@@ -8,16 +8,16 @@ from typing import Any
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-from .model_config import ModelConfigStore
-from .model_runtime import configured_model
-from .registry import AgentHub, RemoteAgentHub
-from .workflow.validation import WorkflowValidation
-from .workflow.evidence import WorkflowEvidence
-from .workflow.revision import WorkflowRevision
-from .workflow.presentation import WorkflowPresentation
-from .workflow.completion import WorkflowCompletion
-from .runtime_identity import BUILD_ID
-from .workflow.contracts import (
+from procurement_poc.storage.model_config import ModelConfigStore
+from procurement_poc.integrations.model_runtime import configured_model
+from procurement_poc.catalog.hub import AgentHub, RemoteAgentHub
+from procurement_poc.workflow.validation import WorkflowValidation
+from procurement_poc.workflow.evidence import WorkflowEvidence
+from procurement_poc.workflow.human.revision import WorkflowRevision
+from procurement_poc.workflow.presentation import WorkflowPresentation
+from procurement_poc.workflow.completion import WorkflowCompletion
+from procurement_poc.runtime_identity import BUILD_ID
+from procurement_poc.workflow.contracts import (
     PlannedInput,
     PlannedStep,
     WorkflowPlan,
@@ -26,16 +26,23 @@ from .workflow.contracts import (
     MissingPlanInputError,
     GraphState,
 )
-from .workflow.observability import WorkflowObservability
-from .workflow.streaming import WorkflowStreaming
-from .workflow.planning import WorkflowPlanning
-from .workflow.gate_context import WorkflowGateContext
-from .workflow.approvals import WorkflowApprovals
-from .workflow.outcomes import WorkflowOutcomes
-from .workflow.clarification import WorkflowClarification
-from .workflow.state import WorkflowState
-from .workflow.dispatch import WorkflowDispatch
-from .workflow.worker import WorkflowWorker
+from procurement_poc.workflow.observability import WorkflowObservability
+from procurement_poc.workflow.streaming import WorkflowStreaming
+from procurement_poc.workflow.human.gate_context import WorkflowGateContext
+from procurement_poc.workflow.human.approvals import WorkflowApprovals
+from procurement_poc.workflow.outcomes import WorkflowOutcomes
+from procurement_poc.workflow.human.clarification import WorkflowClarification
+from procurement_poc.workflow.execution.state import WorkflowState
+from procurement_poc.workflow.execution.dispatch import WorkflowDispatch
+from procurement_poc.workflow.execution.worker import WorkflowWorker
+
+from procurement_poc.workflow.planning import PlanningPipeline
+from procurement_poc.workflow.prompts import planner_instructions
+from procurement_poc.workflow.planning.context import PlanningContextBuilder
+from procurement_poc.workflow.planning.model import PlanningModel
+from procurement_poc.workflow.planning.review import PlanningReview
+from procurement_poc.workflow.planning.commit import PlanningCommit
+from procurement_poc.workflow.planning.ports import ContextPorts, ModelPorts, ReviewPorts, CommitPorts
 
 
 class DynamicWorkflowGraph(
@@ -46,7 +53,6 @@ class DynamicWorkflowGraph(
     WorkflowCompletion,
     WorkflowObservability,
     WorkflowStreaming,
-    WorkflowPlanning,
     WorkflowGateContext,
     WorkflowApprovals,
     WorkflowOutcomes,
@@ -75,6 +81,56 @@ class DynamicWorkflowGraph(
     def close(self) -> None:
         # Checkpoint connections are scoped to invoke()/resume() and closed there.
         pass
+
+    _planner_instructions = staticmethod(planner_instructions)
+
+    async def _plan(self, state: GraphState) -> dict[str, Any]:
+        # Wire current policies per invocation, preserving subclass overrides and
+        # keeping collaborators out of checkpoint state and graph node identities.
+        pipeline = PlanningPipeline(
+            context=PlanningContextBuilder(ContextPorts(
+                active_plan=self._active_plan,
+                agent_record=self._agent_record,
+                completed_step_ids=self._completed_step_ids,
+                context_outline=self._context_outline,
+                model_outputs=self._model_outputs,
+                planner_confirmed_context=self._planner_confirmed_context,
+                recovered_confirmed_gate_steps=self._recovered_confirmed_gate_steps,
+                request_completion_requirements=self._request_completion_requirements,
+                trace_event=self._trace_event,
+                catalog=self.hub.catalog,
+            )),
+            model=PlanningModel(ModelPorts(
+                planner_instructions=self._planner_instructions,
+                raw_message_details=self._raw_message_details,
+                trace_event=self._trace_event,
+                usage_with_cost=self._usage_with_cost,
+            )),
+            review=PlanningReview(ReviewPorts(
+                clarification_resolved_by_gate=self._clarification_resolved_by_gate,
+                completion_capability_gap=self._completion_capability_gap,
+                completion_criteria_with_requirements=self._completion_criteria_with_requirements,
+                confirmation_gate_step_ids=self._confirmation_gate_step_ids,
+                confirmed_gate_context_keys=self._confirmed_gate_context_keys,
+                confirmed_gate_records=self._confirmed_gate_records,
+                planner_instructions=self._planner_instructions,
+                raw_message_details=self._raw_message_details,
+                trace_event=self._trace_event,
+                usage_with_cost=self._usage_with_cost,
+                validate_completion_coverage=self._validate_completion_coverage,
+                validate_plan=self._validate_plan,
+            )),
+            commit=PlanningCommit(CommitPorts(
+                agent_record=self._agent_record,
+                execution_waves=self._execution_waves,
+                max_concurrency=self._max_concurrency,
+                plan_projection=self._plan_projection,
+                trace_event=self._trace_event,
+            )),
+            model_factory=self._get_base_model,
+            trace_event=self._trace_event,
+        )
+        return await pipeline.plan(state)
 
     def _initial_state(
         self,

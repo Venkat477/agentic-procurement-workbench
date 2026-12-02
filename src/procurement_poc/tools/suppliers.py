@@ -5,9 +5,9 @@ import json
 import uuid
 from typing import Any
 
-from ..quote_repository import SampleVendorQuoteRepository
-from ..procurement_distribution import approved_recipients, rfp_digest
-from .tracing import _traced_tool_call
+from procurement_poc.storage.quote_repository import SampleVendorQuoteRepository
+from procurement_poc.domain.distribution import approved_recipients, rfp_digest
+from procurement_poc.tools.tracing import _traced_tool_call
 
 def _rank_supplier_history(
     suppliers: list[dict[str, Any]], factor_weights: dict[str, Any]

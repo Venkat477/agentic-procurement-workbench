@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from typing import Any
 import uuid
 
-from ..runtime_identity import BUILD_ID
+from procurement_poc.runtime_identity import BUILD_ID
 
 
 class WorkflowObservability:

@@ -2,37 +2,42 @@
 
 The public project name is **Agentic Procurement Workbench** (`agentic-procurement-workbench`). The import namespace stays `procurement_poc` for compatibility. Modules are separated by responsibility; cohesive validators and tests are not split merely to meet an arbitrary line count.
 
+For a first reading, follow [a request's journey through the code](CODEBASE_WALKTHROUGH.md), from browser startup through planning, agents, human review, memory and saved results. Its [code reference](CODE_REFERENCE.md) links every maintained runtime Python declaration and frontend function/callback, plus repository scripts and shared test harnesses. This map is the shorter ownership overview.
+
 ## Runtime source
 
 | Location | Ownership |
 |---|---|
-| `__main__.py`, `webapp.py`, `supervisor.py` | CLI/server entry points and thin application boundary |
-| `server/runtime.py`, `server/http.py` | Async-loop lifetime versus JSON/SSE/routes/assets |
-| `models.py`, `registry.py`, `catalog/`, `generic_catalog.py` | Capability metadata, local/remote Hub and fixed tool/capability registrations |
-| `dynamic_graph.py` | Topology, initial state and route selection |
-| `workflow/planning*.py`, `prompts.py` | Planning context, model calls, validation/review and commitment phases |
-| `workflow/validation.py`, `bindings.py`, `contracts.py` | Plan/input/result schema subset, references and typed state contracts |
-| `workflow/dispatch.py`, `worker.py`, `state.py` | Ready tasks, bounded execution, joins, generations and failure state |
-| `workflow/approvals.py`, `gate_context.py`, `clarification.py`, `revision.py` | Human gates, retained context, clarification and saved-form revision |
-| `workflow/outcomes.py`, `completion.py`, `evidence.py`, `presentation.py` | Evidence shaping, outcome decisions, deterministic endpoint barriers and buyer response |
-| `workflow/streaming.py`, `observability.py` | Checkpoint-backed streams and model/tool/event observability |
-| `agents/requirements.py`, `suppliers.py`, `evaluation.py`, `award.py`, `spend.py` | Local sample capability implementations |
-| `agents/prototypes.py` | Three planner-disabled demonstrations, explicitly not connected integrations |
-| `procurement_research/base.py` | Shared query planning, bounded repair and evidence shaping |
-| `procurement_research/requirements.py`, `suppliers.py`, `rfp.py` | Generic intake, invitation discovery and final RFP stages |
-| `research_contracts.py`, `intake_profiles.py`, `evidence_contract.py` | Typed research/form contracts, clinical profile and source-bound wire schema |
-| `research_evidence.py`, `requirement_policy.py`, `rfp_evidence.py` | Source merging/grounding, condition purpose, correction audit and readiness |
-| `rfp_document.py`, `rfp_constraints.py`, `demo_recipients.py`, `supplier_fit.py` | Issued sections, numeric guard, fictional delivery addresses and candidate role evidence |
-| `procurement_contracts.py`, `procurement_distribution.py` | Sourcing endpoint contracts and receipt/recipient checks |
-| `procurement_requirements.py`, `procurement_gpu.py`, `procurement_qualification.py`, `procurement_reporting.py` | Sample requirements, technical matching, GPU intent and shortlist explanations |
-| `tools/requirements.py`, `suppliers.py`, `evaluation.py`, `spend.py` | Deterministic/local data adapters |
-| `tools/facades.py`, `runtime.py`, `tracing.py` | Restricted agent interfaces, sample-data loading and tool trace wrappers |
-| `quote_repository.py` | Supported corpus formats, normalization/evidence and persisted normalized records |
-| `credentials.py`, `model_config.py`, `model_runtime.py`, `web_search.py`, `public_sources.py` | Separate local credential resolution/storage, model settings/calls, public search and bounded page reads |
-| `checkpoint.py`, `sqlite_utils.py`, `runtime_identity.py` | SQLite lifecycle, process build identity and local resume ownership |
-| `trace_store.py`, `trace_memory.py`, `agent_profiles.py` | Event/history persistence, bounded conversation projection and local role overrides |
+| `__main__.py`, `webapp.py`, `supervisor.py` | Stable CLI/server entry points and application boundary |
+| `dynamic_graph.py`, `runtime_identity.py` | Graph construction/routing, explicit planning wiring, build identity and local resume ownership |
+| `_compat.py` | Finite lazy aliases for legacy module paths; canonical imports share the same module objects |
+| `server/` | HTTP/SSE/routes/assets and the process-long async loop |
+| `catalog/` | Capability models, scope filtering, local/remote Hub, schemas, registrations and fixed tool grants |
+| `workflow/planning/` | Independent context, model, review and commit phases; `pipeline.py` coordinates them and `ports.py` declares their injected dependencies |
+| `workflow/execution/` | Dependency-ready dispatch, bounded workers, joins, generations and failure state |
+| `workflow/human/` | Plan/result approval, input confirmation, clarification and saved-input revision |
+| `workflow/contracts.py`, `workflow/validation.py`, `workflow/bindings.py` | Persisted state, schema subset, references and approval-provenance validation |
+| `workflow/outcomes.py`, `workflow/completion.py` | Goal review, recovery decisions and deterministic completion barriers |
+| `workflow/evidence.py`, `workflow/presentation.py`, `workflow/prompts.py` | Evidence projections, buyer responses and planner instructions |
+| `workflow/streaming.py`, `workflow/observability.py` | Checkpoint-backed invoke/resume/streams and model/event accounting |
+| `agents/` | Local sample capability implementations and three explicitly disabled prototypes |
+| `procurement_research/` | Shared research execution plus intake, supplier and final-RFP capabilities |
+| `domain/` | Procurement/research contracts, requirement policy, qualification, RFP evidence/document/constraints, recipient and receipt rules |
+| `integrations/` | Configured model invocation, public search and bounded source reads |
+| `storage/` | Checkpoint paths, SQLite helpers, quotes, traces/conversation projection, model/profile settings and credentials |
+| `tools/` | Deterministic data operations, restricted agent facades, fixture loading and tool tracing |
 
-All paths in this table are relative to `src/procurement_poc/`. `agents/__init__.py` and `procurement_research/__init__.py` preserve the prior public class imports. `webapp.py` preserves the server command and test/client imports while delegating transport/runtime ownership.
+All locations above are relative to `src/procurement_poc/`. The package root has seven Python files; domain, integration and storage implementations no longer share that flat directory. This reorganization reduces navigation overhead, not total business logic.
+
+### Planning composition and compatibility
+
+The graph constructs `PlanningPipeline` from four phase objects with explicit `ContextPorts`, `ModelPorts`, `ReviewPorts` and `CommitPorts`. Their callbacks are wired on each planning invocation so subclass overrides and current services remain effective. Phases do not inherit the graph. The remaining execution/review/human components still use the existing mixin composition; converting every runtime component is not claimed here.
+
+Planning phases return ordinary dictionary state updates containing data values. Collaborator objects, callback ports and intermediate planning records remain invocation-local; they are not persisted as runtime objects. State itself also contains lists and scalar fields. Node names, state fields/reducers, public runner imports, catalog definitions, HTTP routes and CLI commands remain stable.
+
+Old imports such as `procurement_poc.registry`, `procurement_poc.model_runtime` and `procurement_poc.workflow.worker` are maintained by the explicit table in `_compat.py`. Each alias resolves lazily to the canonical module, preserving class identity, shared context variables and patching through old paths. Internal source imports use the canonical locations. The compatibility layer does not redirect unknown names or eagerly import model libraries. Filesystem tools should use the new paths in this map; aliases are Python imports, not duplicate source files. The former `WorkflowPlanning` import remains an alias for `PlanningPipeline`; its internal mixin/subclass-construction API is not retained.
+
+`agents/__init__.py` and `procurement_research/__init__.py` retain their public class exports. `webapp.py` retains server command and test/client imports while delegating transport/runtime ownership. Source-checkout asset lookup in the moved quote repository still resolves the repository's `data/` directory independently of the current working directory.
 
 ## Frontend
 
@@ -57,7 +62,7 @@ Frontend paths are relative to `web/`. The server and DOM harness derive asset o
 - `data/` contains runtime synthetic procurement fixtures plus explicit enterprise evaluation assets. See [data inventory](../data/README.md) and the [coverage matrix](ENTERPRISE_EVAL_MATRIX.md).
 - `scripts/` contains web bundling, data validation, repository link/known-secret checks and clean export. `repository_files.py` is the shared export inventory policy.
 - `skills/` and `AGENTS.md` are repository contribution/review instructions, not runtime product capabilities.
-- README is the entry point. Setup, usage, requirements, capabilities, architecture, implementation detail, security and acceptance have dedicated owners. `PROJECT_REVIEW.md` is current evidence; `history/TRACE_INVESTIGATIONS.md` preserves historical investigations without claiming they are current passes.
+- README and [the documentation index](README.md) define reading paths and document ownership. The walkthrough owns the execution story; the function reference owns source navigation. `PROJECT_REVIEW.md` summarizes the latest recorded evidence and open limitations; concise dated summaries remain there, while regression scenarios and fixtures stay in the acceptance specification and tests. Superseded narrative reports are not maintained separately.
 - `DECISION_MODELS_PLAN.md` owns the immediate P0 TypeSafe / Jev or OpenAI Decisions integration plan, task inventory, rollout and performance/quality gates. It is a design/roadmap document; no decision adapter or benchmark corpus is implemented yet.
 
 ## Removed, replaced, or deliberately retained
@@ -72,6 +77,6 @@ Frontend paths are relative to `web/`. The server and DOM harness derive asset o
 | `.venv/`, `.data/` | Kept locally to preserve environment and buyer state; excluded from export/Git |
 | Generated `web/index.html` | Retained because the HTTP server serves it; parity is checked |
 | Disabled prototypes and enterprise fixture-only cases | Retained because catalog/tests/coverage documents reference them; explicitly labelled as prototypes or gaps |
-| Historical trace fixtures/reports | Retained for defect provenance; old counts/paths are historical, not current proof |
+| Historical trace fixtures | Sanitized regression inputs retained in `tests/fixtures/`; acceptance cases explain their purpose. Superseded narrative reports were removed after consolidating useful verification summaries in `PROJECT_REVIEW.md` |
 
 No buyer checkpoints, saved approvals, model configuration or real supplier messages were edited for cleanup. Unknown files are not assumed useless merely because static import analysis cannot find a reference. The clean export uses explicit maintained directories rather than copying the entire working folder.

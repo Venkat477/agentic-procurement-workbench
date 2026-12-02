@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..procurement_qualification import (
+from procurement_poc.domain.qualification import (
     technical_requirement_findings as _technical_requirement_findings,
     qualification_checklist,
 )
-from .tracing import _traced_tool_call
-from .suppliers import _rank_supplier_history
+from procurement_poc.tools.tracing import _traced_tool_call
+from procurement_poc.tools.suppliers import _rank_supplier_history
 
 
 class EvaluationTools:

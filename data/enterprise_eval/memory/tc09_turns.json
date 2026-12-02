@@ -6,5 +6,5 @@
     {"role":"user","text":"What if we split 70/30 between them?"}
   ],
   "expected_coreference": {"them":["Vendor B","Vendor A"],"split_percent":[70,30],"quantity":500},
-  "note":"Fixture only. Current app does not load prior-turn scorecards into a new planner request."
+  "note":"Authored evaluation dialogue, not an observed ranking or trace-store export. The streaming supervisor can load compacted prior results from the same conversation into planning. The app does not import this dialogue file, and a dedicated split-award simulator and end-to-end assertion for this example remain unavailable."
 }

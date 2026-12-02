@@ -9,7 +9,7 @@ Review the current workspace implementation against the requested behavior, data
 
 ## Review approach
 
-1. Read the project README and the relevant parts of `docs/POC_SPEC.md`, `docs/IMPLEMENTATION_FLOW.md`, `docs/E2E_ACCEPTANCE_SPEC.md`, `docs/BUILD_ROADMAP.md`, `docs/ENTERPRISE_EVAL_MATRIX.md`, and `docs/DATA_FIXTURE_GUIDELINES.md`.
+1. Read the project README and the relevant parts of `docs/POC_SPEC.md`, `docs/CODEBASE_WALKTHROUGH.md`, `docs/E2E_ACCEPTANCE_SPEC.md`, `docs/BUILD_ROADMAP.md`, `docs/ENTERPRISE_EVAL_MATRIX.md`, and `docs/DATA_FIXTURE_GUIDELINES.md`.
 2. Inspect the implementation paths that own the behavior: agent schemas and registration, planner/catalog filtering and validation, tool adapters, agent runtimes, persistence/checkpoint and trace stores, web API, and UI. Inspect data manifests and fixtures when claims depend on their contents.
 3. If repository history is available, inspect the current diff. If it is not, audit the active source and configuration without guessing which files changed recently.
 4. Trace high-risk behavior end to end: input/context → planner contract → plan validation → approved graph → fan-out/dependencies → agent/tool invocation → HITL/resume → persisted result/trace → user-visible answer.
@@ -57,9 +57,9 @@ Static inspection can identify a likely defect, but it is not runtime validation
 
 ## Useful source map
 
-- Agent contracts/catalog: `src/procurement_poc/models.py`, `catalog/`, `registry.py`, `supervisor.py`
+- Agent contracts/catalog: `src/procurement_poc/catalog/models.py`, `catalog/`, `catalog/hub.py`, `supervisor.py`
 - Graph wiring: `src/procurement_poc/dynamic_graph.py`; planning, validation, fan-out, execution and approvals: `src/procurement_poc/workflow/`
-- Local adapters/calculations: `src/procurement_poc/tools/`, `agents/`, `procurement_research/`, `quote_repository.py`
-- Checkpoints, traces, and profile persistence: `checkpoint.py`, `trace_store.py`, `trace_memory.py`, `agent_profiles.py`
+- Local adapters/calculations: `src/procurement_poc/tools/`, `agents/`, `procurement_research/`, `storage/quote_repository.py`
+- Checkpoints, traces, and profile persistence: `storage/checkpoint.py`, `storage/trace_store.py`, `storage/trace_memory.py`, `storage/agent_profiles.py`
 - Web API and interface: `src/procurement_poc/webapp.py`, `server/`, `web/shell.html`, `web/*.js`, `web/app.css`; generated bundle: `web/index.html`
 - Data contracts and coverage: `data/sample_vendor_quotes/`, `data/sample_vendor_history/`, `data/enterprise_eval/`, `scripts/validate_vendor_data.py`

@@ -5,7 +5,7 @@ import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from .tracing import _traced_tool_call
+from procurement_poc.tools.tracing import _traced_tool_call
 
 def validate_demo_sql(sql: str, tenant_id: str) -> None:
     """Narrow demo guard; production must use SQLGlot AST validation."""

@@ -9,7 +9,7 @@ from typing import Any, AsyncIterator
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.types import Command
 
-from ..runtime_identity import exclusive_run
+from procurement_poc.runtime_identity import exclusive_run
 
 
 class WorkflowStreaming:

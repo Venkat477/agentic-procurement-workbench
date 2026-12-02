@@ -2,14 +2,14 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from ..model_runtime import model_envelope, buyer_clarifications
-from ..research_contracts import ResearchedRFP, source_catalog
-from ..demo_recipients import demo_recipient, DEMO_DELIVERY_NOTICE
-from ..rfp_constraints import validate_rfp_constraints
-from ..rfp_evidence import assess_rfp_evidence, brief_with_requirement_ids, research_feedback
-from ..requirement_policy import requirement_kind, buyer_condition_texts
-from ..rfp_document import rendered_sections, solicitation_sections
-from .base import ResearchCapability, PUBLIC_RESEARCH_RULES
+from procurement_poc.integrations.model_runtime import model_envelope, buyer_clarifications
+from procurement_poc.domain.research_contracts import ResearchedRFP, source_catalog
+from procurement_poc.domain.demo_recipients import demo_recipient, DEMO_DELIVERY_NOTICE
+from procurement_poc.domain.rfp_constraints import validate_rfp_constraints
+from procurement_poc.domain.rfp_evidence import assess_rfp_evidence, brief_with_requirement_ids, research_feedback
+from procurement_poc.domain.requirement_policy import requirement_kind, buyer_condition_texts
+from procurement_poc.domain.rfp_document import rendered_sections, solicitation_sections
+from procurement_poc.procurement_research.base import ResearchCapability, PUBLIC_RESEARCH_RULES
 
 
 class ProcurementRFPAuthor(ResearchCapability):

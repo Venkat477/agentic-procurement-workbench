@@ -9,8 +9,8 @@ from typing import Any
 
 from langgraph.config import get_stream_writer
 
-from .contracts import FinalResponse, GraphState
-from ..runtime_identity import BUILD_ID
+from procurement_poc.workflow.contracts import FinalResponse, GraphState
+from procurement_poc.runtime_identity import BUILD_ID
 
 class WorkflowPresentation:
     @staticmethod

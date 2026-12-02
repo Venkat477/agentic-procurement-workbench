@@ -7,11 +7,11 @@ import re
 from pathlib import Path
 from typing import Any
 
-from ..quote_repository import SampleVendorQuoteRepository
-from .requirements import RequirementsTools
-from .suppliers import SupplierTools
-from .evaluation import EvaluationTools
-from .spend import SpendTools
+from procurement_poc.storage.quote_repository import SampleVendorQuoteRepository
+from procurement_poc.tools.requirements import RequirementsTools
+from procurement_poc.tools.suppliers import SupplierTools
+from procurement_poc.tools.evaluation import EvaluationTools
+from procurement_poc.tools.spend import SpendTools
 
 
 class DemoTools(RequirementsTools, SupplierTools, EvaluationTools, SpendTools):

@@ -8,8 +8,8 @@ from typing import Any
 
 from langgraph.config import get_stream_writer
 
-from ..registry import RemoteAgentHub
-from .contracts import OutcomeAssessment, GraphState
+from procurement_poc.catalog.hub import RemoteAgentHub
+from procurement_poc.workflow.contracts import OutcomeAssessment, GraphState
 
 
 class WorkflowOutcomes:

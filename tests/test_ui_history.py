@@ -10,6 +10,9 @@ from types import SimpleNamespace
 
 from procurement_poc.trace_store import WorkflowTraceStore
 from procurement_poc.webapp import handler_for
+from procurement_poc.server.runtime import AsyncLoopRuntime
+from procurement_poc.dynamic_graph import OutcomeAssessment
+from support.workflow import _Harness, _HubDouble, _ModelDouble, _agent, _plan, _step
 
 
 class UIHistoryTests(unittest.TestCase):
@@ -85,6 +88,80 @@ class UIHistoryTests(unittest.TestCase):
         handler._json = lambda status, body: responses.append((status, body))
         handler.do_GET()
         return responses[0]
+
+    def disconnected_handler(self, stage, runtime):
+        handler = object.__new__(handler_for(SimpleNamespace(trace_store=self.store), runtime))
+        handler.send_response = lambda *_: None
+        handler.send_header = lambda *_: None
+        attempts = []
+
+        def disconnect(where):
+            attempts.append(where)
+            if where == stage:
+                raise {"headers": ConnectionAbortedError, "write": BrokenPipeError,
+                       "flush": ConnectionResetError}[stage]("browser left the page")
+
+        handler.end_headers = lambda: disconnect("headers")
+        handler.wfile = SimpleNamespace(write=lambda _: disconnect("write"),
+                                        flush=lambda: disconnect("flush"))
+        return handler, attempts
+
+    def test_disconnected_browser_keeps_checkpoint_gates_and_saved_results(self):
+        runtime = AsyncLoopRuntime()
+        self.addCleanup(runtime.close)
+        for stage in ("headers", "write", "flush"):
+            with self.subTest(disconnect=stage):
+                folder = Path(self.temp.name) / stage
+                folder.mkdir()
+                hub = _HubDouble([_agent(approval_after=True)])
+                model = _ModelDouble([_plan(_step("work"))], [
+                    OutcomeAssessment(decision="complete", reason="Approved work is complete.")])
+                graph = _Harness(hub, model, str(folder))
+                run_id = "disconnected-" + stage
+
+                def disconnected_stream(events):
+                    handler, attempts = self.disconnected_handler(stage, runtime)
+                    handler._stream(events, "conversation")
+                    self.assertEqual(attempts.count(stage), 1)
+                    return self.store.get_run_snapshot(run_id)["result"]
+
+                plan = disconnected_stream(graph.stream("Review work", run_id=run_id))
+                self.assertEqual(plan["status"], "awaiting_plan_approval")
+                self.assertFalse(hub.invocations)
+                review = disconnected_stream(graph.stream_resume(run_id, {
+                    "approved": True, "expected_interrupt_id": plan["interrupt_id"]}))
+                self.assertEqual(review["status"], "awaiting_agent_approval")
+                self.assertEqual(len(hub.invocations), 1)
+                # A fresh graph resumes the current gate, without repeating the worker.
+                restored = _Harness(hub, model, str(folder))
+                final = disconnected_stream(restored.stream_resume(run_id, {
+                    "approved": True, "expected_interrupt_id": review["interrupt_id"]}))
+                self.assertEqual(final["status"], "completed")
+                self.assertEqual(len(hub.invocations), 1)
+                self.assertEqual(self.store.get_run_snapshot(run_id)["run"]["status"], "completed")
+
+    def test_disconnected_browser_still_records_execution_failure_and_closes_iterator(self):
+        runtime = AsyncLoopRuntime()
+        self.addCleanup(runtime.close)
+        closed = []
+
+        async def events():
+            try:
+                yield {"kind": "trace_event", "event": "workflow_started", "run_id": "run"}
+                raise RuntimeError("controlled failure after disconnect")
+            finally:
+                closed.append(True)
+
+        handler, attempts = self.disconnected_handler("write", runtime)
+        with self.assertLogs(level="ERROR"):
+            handler._stream(events(), "conversation")
+        self.assertEqual(closed, [True])
+        self.assertEqual(attempts.count("write"), 1)
+        snapshot = self.store.get_run_snapshot("run")
+        self.assertEqual(snapshot["run"]["status"], "failed")
+        self.assertIsNone(snapshot["result"])
+        self.assertFalse(snapshot["retryable"])
+        self.assertEqual(self.store.get_run_events("run")[-1]["event"], "request_failed")
 
     def test_api_paging_validates_cursors_and_does_not_cross_run_boundaries(self):
         self.saved()

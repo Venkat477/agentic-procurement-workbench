@@ -4,9 +4,9 @@ from __future__ import annotations
 import asyncio
 from copy import deepcopy
 from datetime import datetime, timezone
-from ..model_runtime import StructuredResearchModel, ResearchOutputError, validation_feedback, buyer_clarifications
-from ..research_contracts import ResearchPlan, source_catalog
-from ..web_search import WebSearch
+from procurement_poc.integrations.model_runtime import StructuredResearchModel, ResearchOutputError, validation_feedback, buyer_clarifications
+from procurement_poc.domain.research_contracts import ResearchPlan, source_catalog
+from procurement_poc.integrations.web_search import WebSearch
 
 
 PUBLIC_RESEARCH_RULES = """You research procurement requests across any category and jurisdiction.

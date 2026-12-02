@@ -1,7 +1,8 @@
 {
   "dialect":"ClickHouse",
-  "initial_sql":"SELECT DATE_TRUNC('quarter', invoice_date), SUM(net_amt_usd) FROM spend_fact GROUP BY 1",
+  "initial_sql":"SELECT DATE_TRUNC('quarter', invoice_date), SUM(net_amt_usd) FROM spend_fact WHERE tenant_id = :tenant_id AND status = 'APPROVED' GROUP BY 1",
   "database_error":{"code":43,"message":"Illegal type DateTime of first argument of function date_trunc for ClickHouse dialect"},
   "expected_repair":"Use toStartOfQuarter(invoice_date) after preserving tenant and approved-status predicates.",
-  "max_retries":1
+  "max_retries":1,
+  "note":"Synthetic injected error for a future SQL-repair adapter, not an observed ClickHouse response or a claim that DATE_TRUNC fails on every version. The tenant parameter must come from authenticated server context; keep both tenant and approved-status predicates during repair. No live SQL executor or repair loop consumes this file today."
 }

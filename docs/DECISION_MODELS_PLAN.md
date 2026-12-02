@@ -9,7 +9,7 @@ This is a project-wide task inventory, not a proposal to turn every deterministi
 - **TypeSafe / Jev:** accepts state and typed questions, including choices, scores and truth estimates, returning structured results. [Official introduction](https://docs.typesafe.ai/introduction).
 - **OpenAI Decisions:** supports predicate, choice and score answers for bounded questions. Its guide distinguishes these from custom structured output generation and tool calls, which use other model interfaces. [Official Decisions guide](https://developers.openai.com/api/docs/guides/decisions).
 
-References were checked on 30 November 2026. Confirm supported model versions, SDK/API contracts, account access and pricing when implementing. Vendor latency claims are not procurement-workflow benchmarks.
+The two official references were rechecked on 1 December 2026 during the documentation audit. Confirm supported model versions, SDK/API contracts, account access and pricing when implementing. Vendor latency claims are not procurement-workflow benchmarks.
 
 ## Scope: inventory all decisions and classifications
 
@@ -17,11 +17,11 @@ The first deliverable is a call-site inventory assigning each decision to determ
 
 | Task family | Candidate bounded judgment | Existing owner / constraint |
 |---|---|---|
-| Request understanding and routing | Procurement category, sourcing versus research/draft intent, scope ambiguity and candidate capability relevance | `capability_scope.py`, catalog metadata and workflow planning. Labels may inform selection only among permitted agents; fixed scope/grant checks still decide eligibility. |
+| Request understanding and routing | Procurement category, sourcing versus research/draft intent, scope ambiguity and candidate capability relevance | `catalog/scope.py`, catalog metadata and workflow planning. Labels may inform selection only among permitted agents; fixed scope/grant checks still decide eligibility. |
 | Requirement intake and clarification | Missing versus conflicting information, requirement type, whether a focused question is needed | `procurement_research/requirements.py`, intake profiles and typed forms. Preserve confirmed values and explicit units/comparators; field presence and schema validation stay deterministic. |
 | Evidence triage | Relevance of retrieved text, whether evidence addresses a specific question, whether more research is needed | Research/evidence helpers. Source membership, exact quotations, provenance and unresolved-gap checks remain mandatory. A positive judgment does not verify a certificate or establish legal truth. |
-| Supplier categorization | Primary provider, specialist component or unconfirmed service role | `research_contracts.py`, `supplier_fit.py`, supplier research. Retain supporting evidence, deliberate recipient selection and buyer review; this is not automated supplier qualification. |
-| Requirement purpose and review stage | Legal requirement, buyer requirement, recommendation or unclassified; before-RFP versus supplier-response evidence | `requirement_policy.py`, RFP evidence/reconciliation. Models cannot waive unresolved applicability, invent buyer commitments or downgrade established mandatory requirements. |
+| Supplier categorization | Primary provider, specialist component or unconfirmed service role | `domain/research_contracts.py`, `domain/supplier_fit.py`, supplier research. Retain supporting evidence, deliberate recipient selection and buyer review; this is not automated supplier qualification. |
+| Requirement purpose and review stage | Legal requirement, buyer requirement, recommendation or unclassified; before-RFP versus supplier-response evidence | `domain/requirement_policy.py`, RFP evidence/reconciliation. Models cannot waive unresolved applicability, invent buyer commitments or downgrade established mandatory requirements. |
 | Workflow outcome and recovery | `continue`, `complete`, `replan` or `ask_user`; technical recovery versus missing buyer facts | `workflow/outcomes.py` and recovery paths. Completion barriers, retry-safe metadata, approved work and changed-plan approval remain enforced. |
 | Other semantic decision sites | Additional boolean, enum, relevance, rubric or routing judgments found during the inventory | Assign a task contract and evaluation owner before migration. Do not replace deterministic arithmetic, TCO/eligibility scoring, schema checks, scheduling or human approval with probabilistic decisions. |
 
@@ -48,6 +48,6 @@ Trace task ID, provider/model/task version, validated output, available probabil
 - Publish the complete decision inventory, labelled benchmark and per-task provider comparison. Threshold tuning and final evaluation use separate data; include negative, ambiguous, adversarial and abstention cases.
 - Run existing regressions plus adapter, fallback, credential-isolation, batching and checkpoint/resume cases. No model output may weaken contracts, evidence requirements, deterministic calculations or buyer approval.
 - Benchmark p50/p95 decision latency, model-call count, total active workflow time, fallback rate, classification quality by class, severe false decisions and cost where available. Compare the same inputs/concurrency and include fallback overhead. Agree numerical promotion thresholds before evaluating the held-out set; enable a task only when it meets those thresholds and shows a measured latency benefit.
-- Exercise affected browser and live-provider journeys separately. Confirm disabled/unavailable provider behavior, same-run recovery, changed-plan approval and rollback. The existing 175 Python / 38 DOM pass does not cover this future integration.
+- Exercise affected browser and live-provider journeys separately. Confirm disabled/unavailable provider behavior, same-run recovery, changed-plan approval and rollback. The existing runtime checks summarized in [Project Review](PROJECT_REVIEW.md) do not cover this future integration.
 
 Detailed future checks are tracked as [E2E-18](E2E_ACCEPTANCE_SPEC.md#e2e-18--decision-model-routing-planned). No adapter, decision-provider configuration, benchmark dataset or live decision-model acceptance is delivered by this documentation change.

@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import argparse
 from http.server import ThreadingHTTPServer
-from .checkpoint import SQLiteCheckpointer
-from .supervisor import ProcurementSupervisor
-from .runtime_identity import BUILD_ID
-from .server.runtime import AsyncLoopRuntime
-from .server.http import handler_for, _resume_decision, WEB_ROOT
+from procurement_poc.storage.checkpoint import SQLiteCheckpointer
+from procurement_poc.supervisor import ProcurementSupervisor
+from procurement_poc.runtime_identity import BUILD_ID
+from procurement_poc.server.runtime import AsyncLoopRuntime
+from procurement_poc.server.http import handler_for, _resume_decision, WEB_ROOT
 
 
 def main() -> None:

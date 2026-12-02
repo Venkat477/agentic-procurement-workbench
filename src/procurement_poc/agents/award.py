@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from typing import Any
-from ..procurement_reporting import shortlist_decision_summary, shortlist_buyer_report, no_qualified_supplier_recovery
+from procurement_poc.domain.reporting import shortlist_decision_summary, shortlist_buyer_report, no_qualified_supplier_recovery
 
 
 class AwardAdvisor:

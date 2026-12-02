@@ -1,12 +1,8 @@
 # Capability catalog and honest scope
 
-This inventory describes source behavior, not live-service certification. The runtime catalog is defined in [local registrations](../src/procurement_poc/catalog/local.py) and [generic registrations](../src/procurement_poc/generic_catalog.py). It contains 17 entries: 14 planner-enabled and three disabled prototypes. Workspace allowlists and request scope can reduce the available set further.
+This inventory describes source behavior, not live-service certification. The runtime catalog is defined in [local registrations](../src/procurement_poc/catalog/local.py) and [generic registrations](../src/procurement_poc/catalog/research.py). It contains 17 entries: 14 planner-enabled and three disabled prototypes. Workspace allowlists and request scope can reduce the available set further.
 
 `available` means the local implementation is usable for its declared scope. `conditional` means inputs, approval or external dependencies are required. Neither label means production-ready or independently validated in a live deployment.
-
-## Immediate planned capability: decision-model integration
-
-**TypeSafe / Jev or OpenAI Decisions integration is the P0 next workstream, not a registered or connected capability.** Review every decision/classification site and migrate suitable bounded request routing, requirement/evidence classification, supplier-role and workflow outcome/recovery judgments. A common adapter, per-task provider evaluation, abstention/fallback, credentials and trace metrics are planned. The 17-agent catalog is unchanged. Deterministic scoring/validation, approval authority and open-ended generation keep their existing responsibilities. See [scope and acceptance](DECISION_MODELS_PLAN.md).
 
 ## Sample procurement capabilities
 

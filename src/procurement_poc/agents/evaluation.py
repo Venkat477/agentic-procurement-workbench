@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import asyncio
 from typing import Any
-from ..procurement_requirements import evaluation_requirements
-from ..tools import EvaluationFacade, QuoteExtractionFacade
+from procurement_poc.domain.requirements import evaluation_requirements
+from procurement_poc.tools import EvaluationFacade, QuoteExtractionFacade
 
 
 class VendorBidExtractor:

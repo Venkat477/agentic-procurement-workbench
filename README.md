@@ -8,11 +8,14 @@ A buyer describes an outcome in chat. The application proposes a dependency grap
 
 ## Start here
 
+The [documentation guide](docs/README.md) explains the reading order and separates current reference, planned work and historical evidence.
+
 | Reader | Suggested reading |
 |---|---|
 | Manager / product reviewer | This README → [capabilities and gaps](docs/CAPABILITIES.md) → [current review and validation status](docs/PROJECT_REVIEW.md) |
 | Person running a demo | [Setup and configuration](docs/SETUP.md) → [example requests](#try-example-requests) → [usage and recovery](docs/USAGE.md) |
-| Engineer / architect | [Architecture and diagrams](docs/ARCHITECTURE.md) → [implementation flow](docs/IMPLEMENTATION_FLOW.md) → [repository map](docs/REPOSITORY_MAP.md) |
+| First-time code reader | [A request's journey through the code](docs/CODEBASE_WALKTHROUGH.md) → [file/function reference](docs/CODE_REFERENCE.md). Start with the story; use the reference to open individual definitions. |
+| Engineer / architect | [Architecture and diagrams](docs/ARCHITECTURE.md) → [code walkthrough](docs/CODEBASE_WALKTHROUGH.md) → [repository map](docs/REPOSITORY_MAP.md) |
 | Requirements / security reviewer | [Functional and non-functional requirements](docs/POC_SPEC.md) → [security](SECURITY.md) → [acceptance coverage](docs/E2E_ACCEPTANCE_SPEC.md) |
 | Contributor / repository owner | [Contribution workflow](CONTRIBUTING.md) → [GitHub handoff](docs/GITHUB_HANDOFF.md) |
 
@@ -157,7 +160,7 @@ One async event loop serves the threaded HTTP transport. The graph is domain-ind
 | Operations | Single-process server and SQLite; no HA, distributed resume lock, production action-idempotency guarantee, load benchmark or availability SLA. |
 | Observability | Local events, available usage and optional cost estimates; no Langfuse/OpenTelemetry integration or guaranteed cost accounting. |
 
-**Validation boundary:** the recorded [desktop Chrome laptop journey](docs/LIVE_E2E_REVIEW.md) completed with a live model and simulated distribution. The latest implementation checks passed **175 Python tests and 38 DOM tests**. Browser checks also covered the updated chat layout, navigation and example-to-plan/reject path. Fresh live packaging/clinical research, legal applicability, failure recovery, mobile/accessibility, external Hub and process-crash acceptance remain open. The new OpenAI key controls still need browser save/remove and live authentication checks against a restarted backend. The [current review](docs/PROJECT_REVIEW.md) separates these results from [historical investigations](docs/history/TRACE_INVESTIGATIONS.md).
+**Validation boundary:** [Project Review](docs/PROJECT_REVIEW.md) is the current evidence summary. The 2 December pass exercised regular, edge and negative browser cases, corrected three defects, and rechecked the fixes on the restarted build. Laptop sourcing completed; clinical and packaging research remained blocked on compliance evidence. Broader crash recovery, credential save/remove, physical mobile devices/accessibility and remote integrations remain incomplete. The review lists exact builds, runs and unresolved research-interpretation issues.
 
 ## Requirements and assumptions
 
@@ -193,15 +196,20 @@ Edit UI sources and `web/shell.html`, then run `make build-web`. The generated `
 
 ```text
 src/procurement_poc/
-  workflow/             Planning, bindings, scheduling, approvals and recovery
-  catalog/              Registered contracts and tool grants
+  workflow/             Planning, execution and human-review subpackages; lifecycle contracts
+  catalog/              Capability models, scope, Hub, registrations and tool grants
   agents/               Sample capabilities and disabled prototypes
   procurement_research/ Shared research, intake, suppliers and final RFP
   server/               HTTP/SSE routes and async loop ownership
   tools/                Deterministic adapters and restricted facades
   supervisor.py         Application boundary
   webapp.py             Compatible server entry point
-  other domain modules  Evidence, qualification, documents and persistence
+  domain/               Procurement rules, research contracts and RFP evidence
+  integrations/         Model invocation, search and public source retrieval
+  storage/              Checkpoints, traces, quotes, settings and credentials
+  dynamic_graph.py      Stable runner and explicit planning dependency wiring
+  runtime_identity.py   Build identity and local run ownership
+  _compat.py            Lazy compatibility for previous Python module paths
 web/                    UI modules, stylesheet, template and generated bundle
 data/                   Synthetic runtime and enterprise-evaluation fixtures
 tests/                  Regressions, trace cases, shared support and DOM checks

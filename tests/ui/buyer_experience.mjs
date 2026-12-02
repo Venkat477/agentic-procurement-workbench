@@ -188,6 +188,24 @@ test('Approval collapses plan immediately, retains one card, and changed plan re
   api.renderResult(wrapper,{...plan,approval:{type:'plan_approval',replan:true}});
   assert.equal(wrapper.querySelector('.workflow-disclosure').open,true);
 });
+test('Form validation uses buyer labels for numeric limits and fixed policy weights', async t => {
+  const {api,calls}=await setup(t);
+  const cases=[
+    {key:'confirmed_requirements',field:'quantity',spec:{type:'integer',minimum:1},value:0,message:'Quantity must be at least 1.'},
+    {key:'confirmed_requirements',field:'maximum_delivery_days',spec:{type:'integer',maximum:30},value:31,message:'Maximum delivery time (days) must be at most 30.'},
+    {key:'confirmed_requirements',field:'evaluation_rubric',spec:{type:'object',properties:{total_cost:{type:'number'}},enum:[{total_cost:50}]},value:{total_cost:60},message:'Evaluation weights must match the policy values proposed above.'},
+    {key:'procurement_brief',field:'term',spec:{type:'integer',title:'Contract duration (months)',minimum:1},value:0,message:'Contract duration (months) must be at least 1.'},
+  ];
+  for(const item of cases){
+    const wrapper=api.addMessage('assistant','Review').wrapper;
+    api.renderResult(wrapper,{...plan,status:'awaiting_external_input',approval:{type:'external_input',input_key:item.key,
+      input_schema:{type:'object',properties:{[item.field]:item.spec},required:[item.field]},proposed_value:{[item.field]:item.value}}});
+    wrapper.querySelector('.approval-actions button.send').click();
+    assert.ok(wrapper.textContent.includes(item.message),wrapper.textContent);
+    assert.ok(!wrapper.textContent.includes(item.key+'.'+item.field));
+  }
+  assert.equal(calls.filter(call=>call.options).length,0);
+});
 test('Live quote progress deduplicates workers, respects generations, and avoids premature qualification', async t => {
   const {api,w} = await setup(t);const wrapper=api.addMessage('assistant','Working').wrapper;
   const trace=api.createTracePanel(wrapper,null,'r1');

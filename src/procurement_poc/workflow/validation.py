@@ -5,10 +5,10 @@ import os
 import re
 from typing import Any
 
-from ..models import AgentSpec
-from ..capability_scope import validate_request_scope
-from .contracts import MissingPlanInputError, PlannedStep
-from .bindings import WorkflowBindings
+from procurement_poc.catalog.models import AgentSpec
+from procurement_poc.catalog.scope import validate_request_scope
+from procurement_poc.workflow.contracts import MissingPlanInputError, PlannedStep
+from procurement_poc.workflow.bindings import WorkflowBindings
 
 
 class WorkflowValidation(WorkflowBindings):

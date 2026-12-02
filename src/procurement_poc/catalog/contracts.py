@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..generic_catalog import GENERIC_TOOL_CONTRACTS
-from ..procurement_contracts import SUPPLIER_HISTORY_INPUT
+from procurement_poc.catalog.research import GENERIC_TOOL_CONTRACTS
+from procurement_poc.domain.contracts import SUPPLIER_HISTORY_INPUT
 
 
 QUOTE_RECORD_SCHEMA: dict[str, Any] = {

@@ -4,11 +4,11 @@ import sys
 import os
 from typing import Any, AsyncIterator
 
-from .agent_profiles import AgentProfileStore
-from .checkpoint import SQLiteCheckpointer
-from .model_config import ModelConfigStore
-from .registry import build_agent_hub
-from .trace_store import WorkflowTraceStore
+from procurement_poc.storage.agent_profiles import AgentProfileStore
+from procurement_poc.storage.checkpoint import SQLiteCheckpointer
+from procurement_poc.storage.model_config import ModelConfigStore
+from procurement_poc.catalog.hub import build_agent_hub
+from procurement_poc.storage.trace_store import WorkflowTraceStore
 
 
 class ProcurementSupervisor:
@@ -27,7 +27,7 @@ class ProcurementSupervisor:
             self.hub.set_profile_store(self.agent_profiles)
         self.model_config = ModelConfigStore(self.checkpointer.path)
         try:
-            from .dynamic_graph import DynamicWorkflowGraph
+            from procurement_poc.dynamic_graph import DynamicWorkflowGraph
             self.dynamic_graph = DynamicWorkflowGraph(
                 self.hub,
                 self.model_config,

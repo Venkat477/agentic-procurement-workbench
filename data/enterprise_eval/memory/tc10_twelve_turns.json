@@ -15,5 +15,6 @@
     {"turn":11,"role":"user","text":"Use the same requirements for the follow-up."},
     {"turn":12,"role":"assistant","text":"Understood."}
   ],
-  "expected":"Preserve confirmed requirements and scorecard references; archive large raw quote payloads; keep recent turns available."
+  "expected":"Preserve confirmed requirements and scorecard references; archive large raw quote payloads; keep recent turns available.",
+  "note":"Authored scenario outline. Raw x/y/z values and artifact names are placeholders, not bulky payloads or resolvable stored artifacts. The 1,200-token watermark is a proposed acceptance target, not runtime configuration. Current trace-memory and evidence reduction uses character allowances; automatic token-budget middleware and checkpoint-history eviction are not implemented. This file alone is not a compaction load test."
 }

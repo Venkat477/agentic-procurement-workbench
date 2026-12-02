@@ -5,8 +5,8 @@ import asyncio
 import json
 from pathlib import Path
 
-from .checkpoint import SQLiteCheckpointer
-from .supervisor import ProcurementSupervisor
+from procurement_poc.storage.checkpoint import SQLiteCheckpointer
+from procurement_poc.supervisor import ProcurementSupervisor
 
 
 async def main() -> None:

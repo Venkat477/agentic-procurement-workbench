@@ -5,8 +5,8 @@ import re
 import math
 from typing import Any
 
-from ..models import AgentSpec
-from .contracts import MissingPlanInputError, PlannedInput, PlannedStep
+from procurement_poc.catalog.models import AgentSpec
+from procurement_poc.workflow.contracts import MissingPlanInputError, PlannedInput, PlannedStep
 
 
 class WorkflowBindings:

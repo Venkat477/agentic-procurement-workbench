@@ -73,8 +73,8 @@ An invalid intake citation no longer discards usable buyer fields. Its claim rem
 - A missing/conflicting buyer fact leads to a focused question or typed form. Confirmed values remain available and should not be requested again without a new conflict.
 - Malformed model output gets a bounded repair. Exhaustion offers retry with saved details or stop; it is not a business question about relaxing requirements.
 - Unresolved RFP applicability gets one focused research pass, then retry/stop with the invitation shortlist retained. A research failure must not be shown as completed agent work.
-- Retry/replanning invalidates failed work and its affected descendants, retains current valid context, and returns through plan approval. Repeating a side effect is not automatically assumed safe.
-- History reopens current saved approvals and developer traces. Browser reconnect does not automatically replay a resume POST. Use the current gate after a lost connection.
+- Retry has several paths. A supported failed planner/outcome/finalization node can resume from its checkpoint; it does not rerun completed agents. A replan can invalidate failed/affected work while preserving valid context. Changed graphs require renewed plan approval; an unchanged eligible graph can retain approval. Repeating a side effect is not automatically assumed safe.
+- History reopens current saved approvals and developer traces. After a browser disconnect, accepted work continues on the running server until the next gate, result or failure. Use **Check for updates** or reopen saved progress to recover it. Reconnect does not automatically replay a resume POST or approve another gate. A server crash is a separate recovery case; this behavior does not repair older stranded traces.
 - Reopening a saved run differs from starting a fresh request. A prior completed conversation result does not satisfy a new run's required endpoint/approvals.
 - Stopping a run means the requested goal remains incomplete. Approval in this unauthenticated demo is not a legally signed or corporate authorization record.
 
@@ -104,10 +104,6 @@ Chat uses ordinary requirement text and the workflow's typed confirmation forms.
 ```
 
 At most 100 relevant inventory records are accepted. The list may be incomplete; no enterprise directory or live availability service is connected. A city or a public hospital list is not proof of the buyer's sites. Editable tenant fields do not authenticate the buyer or authorize data access.
-
-## Planned faster decisions
-
-The immediate P0 plan is to integrate **TypeSafe / Jev or OpenAI Decisions** for suitable routing, classification and workflow-decision tasks. It is not available in the current UI. The intended buyer journey keeps the same requirement confirmation, evidence review and approvals, while evaluated decision tasks use a faster path with fallback when uncertain or unavailable. Latency improvement is an objective awaiting measurement. See [the integration plan](DECISION_MODELS_PLAN.md) for scope and future acceptance.
 
 ## What a reviewer should inspect
 

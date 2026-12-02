@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
-from ..tools import RFPPolicyFacade, SOPRequirementsFacade
+from procurement_poc.tools import RFPPolicyFacade, SOPRequirementsFacade
 
 
 class RFPPolicyArchitect:
@@ -27,9 +27,15 @@ class RFPPolicyArchitect:
             key: value for key, value in confirmed.items()
             if key not in {"evaluation_rubric", "evidence", "policy_version"}
         }
+        # The initial request is audit context; a later confirmation can revise
+        # its specifications. Do not repeat superseded terms in the supplier RFP.
+        purpose = (
+            f"Request proposals for the buyer-confirmed {confirmed['category']} requirement. "
+            "Use the current specifications and evaluation criteria below."
+        )
         document = {
             "title": "Final policy-compliant RFP",
-            "purpose": request,
+            "purpose": purpose,
             "confirmed_requirements": requirements,
             "evaluation_rubric": rubric,
             "submission_instructions": [
@@ -52,7 +58,8 @@ class RFPPolicyArchitect:
             "status": "awaiting_buyer_approval",
             "requires_buyer_approval": True,
             "approval_message": "Review the final requirements, disclosed evaluation rubric, and invited supplier list. Approval authorizes the configured distribution step; the local PoC records a simulated dispatch only.",
-            "requirements": request,
+            "requirements": purpose,
+            "original_request": request,
             "confirmed_requirements": confirmed,
             "policy_evidence": policies,
             "msa_reference": msa,

@@ -5,11 +5,11 @@ import json
 import re
 from typing import Any
 
-from ..procurement_contracts import CPU_REQUIREMENT_SCHEMA, LAPTOP_FIXTURE_SCOPE
-from ..capability_scope import validate_request_scope
-from ..procurement_gpu import GPU_REQUIREMENT_SCHEMA, GPU_QUESTION
-from ..procurement_requirements import FORM_FACTOR_SCHEMA, explicit_form_factor
-from .tracing import _traced_tool_call
+from procurement_poc.domain.contracts import CPU_REQUIREMENT_SCHEMA, LAPTOP_FIXTURE_SCOPE
+from procurement_poc.catalog.scope import validate_request_scope
+from procurement_poc.domain.gpu import GPU_REQUIREMENT_SCHEMA, GPU_QUESTION
+from procurement_poc.domain.requirements import FORM_FACTOR_SCHEMA, explicit_form_factor
+from procurement_poc.tools.tracing import _traced_tool_call
 
 
 class RequirementsTools:

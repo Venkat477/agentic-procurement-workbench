@@ -5,7 +5,7 @@ from copy import deepcopy
 import re
 from typing import Any
 
-from ..capability_scope import request_in_scope
+from procurement_poc.catalog.scope import request_in_scope
 
 
 class WorkflowCompletion:

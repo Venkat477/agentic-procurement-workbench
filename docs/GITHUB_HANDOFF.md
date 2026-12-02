@@ -2,38 +2,34 @@
 
 Repository/folder name: **`agentic-procurement-workbench`**. The Python distribution uses that name; the import package remains `procurement_poc` for compatibility. Repository visibility, licensing and collaborator access are owner decisions.
 
-## Update the existing repository
+## Check the target checkout before publishing
 
-The local Git checkout is `artifacts/agentic-procurement-workbench/` in the original PoC workspace. Its configured `origin` is `https://github.com/Venkat477/agentic-procurement-workbench.git`, and the local branch is `main`. Source/documentation changes are synchronized there; local databases, `.env` and saved credentials remain excluded. Remote availability, current permissions and CI results are not established by inspecting this local checkout.
+The maintained source is the working folder you are editing. `artifacts/agentic-procurement-workbench/` is an export destination and may also contain a separately initialized Git checkout from an earlier handoff. It is **not automatically synchronized** when source or documentation changes. Do not assume its files, branch, remote or publication status are current.
 
-The current change set covers welcome examples and chat/navigation consistency, saved-progress messaging, full conversation trace copy/export, OpenAI key configuration with environment/`.env` fallback, and recovery from unsupported inventory suggestions in generated intake forms. Setup, usage, architecture, security, acceptance and review documents describe the resulting behavior and remaining live checks.
-
-The documentation also adds an **immediate P0 plan for TypeSafe / Jev or OpenAI Decisions integration** across decision/classification tasks. Include [Decision Models Plan](DECISION_MODELS_PLAN.md) in the review. No decision-model adapter or measured speedup is part of this change set; the roadmap defines the inventory, provider comparison, fallback and acceptance work still to implement.
-
-From the Git checkout, inspect the changes and run the checks using an installed project environment:
+In the intended Git checkout, inspect its identity and changes:
 
 ```sh
+git rev-parse --show-toplevel
+git branch --show-current
+git remote -v
 git status --short
 git diff --stat
 git diff --check
-make check
-make test-ui
 ```
 
-The most recent implementation pass recorded **178 Python tests and 38 DOM tests passed**, plus browser completion of all three default examples through final-RFP approval and simulated distribution; see [Project Review](PROJECT_REVIEW.md) for run IDs, builds and scope. The review records a remaining clinical certification-classification wording limitation. UI key save/remove remains a separate acceptance case; existing configured credentials successfully supported the live model journeys. Before a demonstration, restart the backend and refresh the browser.
+If the working folder is not a Git repository, use the clean-export workflow below or deliberately copy reviewed changes into the intended checkout, including renamed/deleted paths. Preserve its `.git` history and local configuration. Compare source and destination before treating an older export as the latest build. This documentation audit did not synchronize an export, commit or push.
 
-After reviewing the files, the current change set can be committed and pushed with:
+Run `make check` and `make test-ui` from the actual checkout you intend to publish, using its installed dependencies. Review [Project Review](PROJECT_REVIEW.md) for recorded evidence and remaining acceptance; previous test results do not certify a different copied tree. Include the unimplemented [decision-model plan](DECISION_MODELS_PLAN.md) as planned work, not delivered functionality.
+
+Stage the reviewed changes deliberately. `git add -p` can select tracked edits; add intended new paths explicitly and account for removals/renames. Then inspect staged content:
 
 ```sh
-git add -u
-git add docs/LIVE_E2E_REVIEW.md docs/DECISION_MODELS_PLAN.md src/procurement_poc/credentials.py tests/test_credentials.py tests/fixtures/trace_207f5589.json
 git diff --cached --stat
 git diff --cached --check
-git commit -m "Improve procurement setup and UX, fix intake recovery, and document decision-model plan"
-git push origin HEAD
+git diff --cached
 ```
 
-Inspect staged contents before committing. `*.credentials.json`, temporary `.credential-*` files, `.env`, databases and raw traces must stay out of Git. These commands are instructions for the next publication step; updating documentation does not commit, push or establish a remote CI result. Do not reinitialize this checkout or recreate its repository.
+Commit with a message describing the actual staged changes, then push using the verified branch/remote's normal workflow. `*.credentials.json`, temporary `.credential-*` files, `.env`, databases and raw traces must stay out of Git. Do not reinitialize an existing repository or assume that a local commit implies a successful push or remote CI pass.
 
 ## Prepare a clean source copy
 

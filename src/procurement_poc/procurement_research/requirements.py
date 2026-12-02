@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from ..model_runtime import model_envelope, buyer_clarifications
-from ..research_contracts import source_catalog
-from ..tools import _traced_tool_call
-from ..intake_profiles import select_intake_profile, profile_instructions, intake_response_schema, compile_profiled_brief
-from .base import ResearchCapability, PUBLIC_RESEARCH_RULES
+from procurement_poc.integrations.model_runtime import model_envelope, buyer_clarifications
+from procurement_poc.domain.research_contracts import source_catalog
+from procurement_poc.tools import _traced_tool_call
+from procurement_poc.domain.intake_profiles import select_intake_profile, profile_instructions, intake_response_schema, compile_profiled_brief
+from procurement_poc.procurement_research.base import ResearchCapability, PUBLIC_RESEARCH_RULES
 
 
 class ProcurementRequirementsResearcher(ResearchCapability):

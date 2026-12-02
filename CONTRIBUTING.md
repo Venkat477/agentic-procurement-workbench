@@ -35,7 +35,7 @@ The [CI definition](.github/workflows/check.yml) runs deterministic/data/asset/r
 
 ## Review evidence
 
-Describe the trigger, behavior before/after, relevant contract/domain boundaries, tests actually run and remaining acceptance gaps. Update the current review/status documents when supported behavior changes. Keep historical incident details under `docs/history/`; do not present an old passing count or ephemeral local log as current proof.
+Describe the trigger, behavior before/after, relevant contract/domain boundaries, tests actually run and remaining acceptance gaps. Update the current review/status documents when supported behavior changes. Keep concise dated verification summaries in `docs/PROJECT_REVIEW.md` and regression assertions/fixtures in `tests/`; avoid a separate archive of superseded narrative reports. Do not present an old passing count or ephemeral local log as current proof.
 
 Avoid purely cosmetic splits of cohesive modules. Split at responsibilities such as planning, persistence, evidence interpretation, transport and presentation. Compare the catalog when reorganizing capabilities and rerun lifecycle tests whenever imports, scheduling or resume paths could be affected.
 

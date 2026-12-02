@@ -49,10 +49,6 @@ If the app is already running, stop it and restart from that configured terminal
 
 The `auto` search provider selects Tavily when its key is present, otherwise OpenAI. The sample laptop corpus does not need public web research; packaging and clinical research examples require a configured search provider. The workflow model still needs its own configuration for all examples.
 
-## Planned decision-provider configuration — immediate P0
-
-TypeSafe / Jev or OpenAI Decisions integration is the next planned workstream for faster decision/classification tasks. **There is currently no decision-provider selector, adapter or setup step to enable it.** The workflow-model setting alone does not activate a Decisions API. Future configuration will distinguish workflow, search and decision providers, include a capability/connection test and per-task enablement, and preserve fallback to the current path. OpenAI should use the existing credential resolver; TypeSafe must use a separately configured key. Exact settings and supported versions will be documented when implemented. See [Decision Models Plan](DECISION_MODELS_PLAN.md).
-
 ## Configuration reference
 
 | Setting | Default / behavior |
@@ -120,7 +116,7 @@ The DOM harness uses Happy DOM 20.9.0. You may instead set `HAPPY_DOM_PATH` to a
 PYTHONPATH=src .venv/bin/python -m procurement_poc "Source 500 developer laptops" --context-file context.json
 ```
 
-The optional context file must contain a JSON object. The CLI starts a run and prints its current result; it is not a full interactive approval client. Use the browser to review/resume gates. Starting a new request is not equivalent to resuming an existing run.
+The optional context file must contain a JSON object. The CLI starts a run and prints its current result, often a pending plan approval. It has **no resume flag or interactive approval loop**. Direct CLI invocation saves the workflow checkpoint but does not use the HTTP stream’s trace recorder/conversation-memory path, so do not expect that run to appear automatically in browser History. For the complete visual journey, start in the browser. Programmatic clients can resume the returned `run_id` through `ProcurementSupervisor.resume()` or the resume API using the same checkpoint database. Starting another CLI request, even with the same text, is not a resume; reusing an existing `--run-id` for a new invocation is rejected.
 
 The local JSON/SSE API is documented in [Architecture](ARCHITECTURE.md). It is an unauthenticated demonstration interface, not a public service contract.
 

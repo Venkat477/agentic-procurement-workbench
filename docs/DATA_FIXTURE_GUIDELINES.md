@@ -51,7 +51,7 @@ Keep at least one end-to-end happy-path cohort large enough for the demo's state
 
 ### Canonical quote concepts
 
-The local extraction contracts currently include vendor name/ID, quote reference, quoted price, pack size, normalized unit price, currency, RAM, SSD, lead time in days, warranty years and extension, tax rate/inclusion, freight, machine profile, CPU, operating system, GPU, sub-supplier, general citation, per-field citations, verbatim source text, source file/hash, and extraction status. See the schemas in `src/procurement_poc/catalog/contracts.py` and normalization in `src/procurement_poc/quote_repository.py` before adding fields.
+The local extraction contracts currently include vendor name/ID, quote reference, quoted price, pack size, normalized unit price, currency, RAM, SSD, lead time in days, warranty years and extension, tax rate/inclusion, freight, machine profile, CPU, operating system, GPU, sub-supplier, general citation, per-field citations, verbatim source text, source file/hash, and extraction status. See the schemas in `src/procurement_poc/catalog/contracts.py` and normalization in `src/procurement_poc/storage/quote_repository.py` before adding fields.
 
 When adding a new concept, update the source fixture, manifest if needed, canonical schema, parser/normalizer, evidence citations, persistence mapping, and expected evaluation together. If the runtime does not support the field or format, document the fixture as a planned case or runtime gap rather than implying successful extraction.
 
